@@ -1,0 +1,164 @@
+{
+  "useCases": [
+    {
+      "name": "Realizar Empréstimo de Livros",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário apresenta cadastro ativo na Biblioteca [Fonte: Art. 15].",
+          "source": "Art. 15",
+          "generatedId": "8ef13c72-696d-4180-be23-dadac46e8114"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema verifica se o usuário não possui restrições [Fonte: Art. 15].",
+          "source": "Art. 15",
+          "generatedId": "7b24977c-2150-411c-87e9-97f9bcb496fc"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Usuário seleciona até 3 livros para empréstimo [Fonte: Art. 16].",
+          "source": "Art. 16",
+          "generatedId": "b34aa609-9a44-4cd0-8d90-c9040ba0dd1b"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema registra o empréstimo dos livros por 8 dias corridos [Fonte: Art. 16].",
+          "source": "Art. 16",
+          "generatedId": "084fec37-0893-47dc-96fa-10f45854098f"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Usuário com Restrições",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica restrições no cadastro do usuário [Fonte: Art. 15].",
+              "source": "Art. 15",
+              "generatedId": "f9f044c0-6e7f-42ac-9a00-162ae61422b1"
+            },
+            {
+              "text": "Sistema bloqueia o empréstimo e notifica o usuário sobre a restrição [Fonte: Art. 15].",
+              "source": "Art. 15",
+              "generatedId": "fa837c5f-b14c-4b4f-ad0f-7bf87e9a11b4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Renovar Empréstimo de Livros",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita renovação do empréstimo [Fonte: Art. 17].",
+          "source": "Art. 17",
+          "generatedId": "bd20c49d-4a29-42d6-8134-f58015cb7e14"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema verifica se o empréstimo pode ser renovado [Fonte: Art. 17].",
+          "source": "Art. 17",
+          "generatedId": "05b0d5fb-bb3c-4fbe-9d61-88074fff04c1"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema renova o empréstimo por mais 8 dias corridos [Fonte: Art. 17].",
+          "source": "Art. 17",
+          "generatedId": "cbce4aa1-ea02-4bc0-bf5f-d483b64edabf"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Limite de Renovações Atingido",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o limite de 2 renovações foi atingido [Fonte: Art. 17].",
+              "source": "Art. 17",
+              "generatedId": "ac76934b-9d65-4c7b-9172-f208ddc45160"
+            },
+            {
+              "text": "Sistema bloqueia a renovação e notifica o usuário [Fonte: Art. 17].",
+              "source": "Art. 17",
+              "generatedId": "b9175c0a-bd31-4b4d-a37d-0f8d2a8ac46e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Devolver Livros Emprestados",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário devolve os livros emprestados [Fonte: Art. 18].",
+          "source": "Art. 18",
+          "generatedId": "3a9c6012-2776-4992-9970-b7ee7da4d585"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema verifica as condições dos livros devolvidos [Fonte: Art. 18].",
+          "source": "Art. 18",
+          "generatedId": "a8a56585-d0ab-415a-9cb3-b39fdccd4873"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra a devolução dos livros [Fonte: Art. 18].",
+          "source": "Art. 18",
+          "generatedId": "bf67e411-5891-42e3-9157-186368c65471"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Livro Danificado",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica danos nos livros devolvidos [Fonte: Art. 18].",
+              "source": "Art. 18",
+              "generatedId": "b1219c2f-0fcf-4ded-aa51-b7c4f65ac936"
+            },
+            {
+              "text": "Sistema aplica restrição de empréstimos e notifica o usuário [Fonte: Art. 18].",
+              "source": "Art. 18",
+              "generatedId": "f62e6336-54f5-4902-8f9d-4baa2ef007ce"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_info": [],
+  "ambiguous_info": [],
+  "extracted_rules": [
+    {
+      "rule_id": "RULE_01",
+      "name": "Limite de Livros por Empréstimo",
+      "value": 3,
+      "unit": "items",
+      "condition": "por usuário",
+      "source": "Art. 16"
+    },
+    {
+      "rule_id": "RULE_02",
+      "name": "Prazo de Empréstimo",
+      "value": 8,
+      "unit": "days",
+      "condition": "por empréstimo",
+      "source": "Art. 16"
+    },
+    {
+      "rule_id": "RULE_03",
+      "name": "Limite de Renovações",
+      "value": 2,
+      "unit": "times",
+      "condition": "por empréstimo",
+      "source": "Art. 17"
+    }
+  ]
+}

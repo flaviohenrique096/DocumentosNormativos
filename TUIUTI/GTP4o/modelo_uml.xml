@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="5ae70066-1145-4d12-8a21-598676a3b5cc">
+    Realizar Empréstimo de Livro
+    <main_flow>
+      <phrase id="8a1b274d-fd89-421d-8c7d-2fa5985ca561">Usuário solicita empréstimo de livro na biblioteca [Fonte: Art. 13, Inc. IV].</phrase>Ok
+      <phrase id="11e7b5fe-aaa7-4e70-b115-177a1299c14c">Sistema verifica se o usuário possui pendências de multas, materiais extraviados ou atrasos [Fonte: Art. 18].</phrase>Ok
+      <phrase id="5537d43f-df29-45ac-9883-4b9b034ef37e">Sistema registra o empréstimo e emite comprovante [Fonte: Art. 13, Inc. VI].</phrase>OK
+    </main_flow>
+    <alternative_flow id="15d30a3e-f337-4943-94be-fbd136a85aab" ext:parent_phrase_id="11e7b5fe-aaa7-4e70-b115-177a1299c14c" ext:kind="alternative">
+      Exceção: Usuário com Pendências
+      <flow id="7d948987-5d74-47b8-b281-f8375ad04cc2">Sistema identifica pendências e bloqueia o empréstimo [Fonte: Art. 18].</flow>OK -- Pendência um pouco genérico documento mostra as pendencias.
+    </alternative_flow>
+    <alternative_flow id="525d3683-7a2e-4e85-aa5f-6ffc10cbbd0f" ext:parent_phrase_id="8a1b274d-fd89-421d-8c7d-2fa5985ca561" ext:kind="variation">
+      Variação: Aluno de Graduação
+      <flow id="ad9e08d2-0798-4acf-be3d-dc5e73eac737">Sistema aplica prazo de 7 dias para empréstimo de livros [Fonte: Anexo I].</flow>
+    </alternative_flow>
+    <alternative_flow id="a7a77dd5-80e5-4b8d-bbac-dac8fb902d39" ext:parent_phrase_id="8a1b274d-fd89-421d-8c7d-2fa5985ca561" ext:kind="variation">
+      Variação: Aluno de Especialização
+      <flow id="90927bb2-edc0-4125-b714-edd29b39c9ae">Sistema aplica prazo de 15 dias para empréstimo de livros [Fonte: Anexo I].</flow>
+    </alternative_flow>
+    <alternative_flow id="3545679e-529a-489b-97ac-4cbc40521988" ext:parent_phrase_id="8a1b274d-fd89-421d-8c7d-2fa5985ca561" ext:kind="variation">
+      Variação: Professor
+      <flow id="44695653-7459-4bd7-8ccf-6b0c37ac3256">Sistema aplica prazo de 15 dias para empréstimo de livros [Fonte: Anexo I].</flow>
+    </alternative_flow>
+    <alternative_flow id="79b85191-787a-4cb1-b1c0-1c3ba235f027" ext:parent_phrase_id="8a1b274d-fd89-421d-8c7d-2fa5985ca561" ext:kind="variation">
+      Variação: Ex-Aluno
+      <flow id="66a484e8-c89c-4f65-8f80-522ddfd8e3cb">Sistema aplica prazo de 7 dias para empréstimo de livros [Fonte: Anexo I].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>4 de 9 prazos 4 de 9 0 de 9
+    <ext:position refType="node" refId="5ae70066-1145-4d12-8a21-598676a3b5cc" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

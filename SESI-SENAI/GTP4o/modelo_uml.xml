@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="a0699f1d-ae74-414f-9eb7-df3b154b37f2">
+    Realizar Empréstimo Domiciliar
+    <main_flow>
+      <phrase id="356c67a8-d950-4688-83a3-a58bdbd8b046">Usuário interno solicita empréstimo domiciliar de material impresso ou multimeios [Fonte: Art. 11; Art. 12].</phrase>
+      <phrase id="0ea0390e-9de4-4280-8228-e393ebd6fc27">Sistema verifica se o usuário está em dia com o prazo de devolução e não possui débitos/multas pendentes [Fonte: Art. 10].</phrase>
+      <phrase id="3986dc87-4add-4982-b456-064e9a3c3406">Sistema permite a retirada de até 7 itens impressos e 7 multimeios para estudantes, com prazo de 14 e 7 dias respectivamente [Fonte: Art. 18].</phrase>
+      <phrase id="3ff28c19-6a8a-4336-a26c-0923cc0b0f2e">Sistema registra o empréstimo no sistema Pergamum [Fonte: Art. 16].</phrase>
+    </main_flow>
+    <alternative_flow id="37a3d7ba-aa4a-4c1f-9d84-68592c72f039" ext:parent_phrase_id="3986dc87-4add-4982-b456-064e9a3c3406" ext:kind="variation">
+      Variação: Estudantes Concluintes e Colaboradores
+      <flow id="cde7f5a1-534c-49c1-b6ca-4dabb1d6ed05">Sistema permite a retirada de até 10 itens impressos e 7 multimeios, com prazo de 14 e 7 dias respectivamente [Fonte: Art. 18].</flow>
+    </alternative_flow>
+    <alternative_flow id="0f43a820-4435-48b7-9451-e7d53890dae8" ext:parent_phrase_id="0ea0390e-9de4-4280-8228-e393ebd6fc27" ext:kind="alternative">
+      Exceção: Usuário com Débito ou Multa
+      <flow id="694ee78d-422b-490a-8569-7cb275841bb4">Sistema identifica pendência de débito ou multa [Fonte: Art. 10].</flow>
+      <flow id="98abd3d7-1090-450a-8a44-7c3e55ea8ae4">Sistema bloqueia o empréstimo e notifica o usuário sobre a necessidade de regularização [Fonte: Art. 10].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="a0699f1d-ae74-414f-9eb7-df3b154b37f2" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="dd946e23-b514-4592-8cab-77eec0cea0e2">
+    Renovar Empréstimo
+    <main_flow>
+      <phrase id="3264b823-b55b-49e5-b4eb-d7a50407f86b">Usuário solicita renovação do empréstimo de material [Fonte: Art. 21].</phrase>
+      <phrase id="5ddbbe35-bf2f-4a8c-9535-4f38cc9e9a57">Sistema verifica se o material não possui reservas e se o usuário não possui pendências [Fonte: Art. 21].</phrase>
+      <phrase id="5cbc5a9f-4fec-4d30-b10b-385e634498e9">Sistema permite até 5 renovações consecutivas [Fonte: Art. 21].</phrase>
+    </main_flow>
+    <alternative_flow id="94edc4b2-385e-4c01-b993-9b9cc78df087" ext:parent_phrase_id="5ddbbe35-bf2f-4a8c-9535-4f38cc9e9a57" ext:kind="alternative">
+      Exceção: Material Reservado ou Pendência do Usuário
+      <flow id="a12e5cc2-2b06-427f-b66f-a2ccb0a535d8">Sistema identifica que o material possui reserva ou o usuário possui pendência [Fonte: Art. 21].</flow>
+      <flow id="ebaa724e-94e5-4ff7-abb0-ac398eec8ff1">Sistema bloqueia a renovação e notifica o usuário sobre a impossibilidade [Fonte: Art. 21].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="dd946e23-b514-4592-8cab-77eec0cea0e2" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

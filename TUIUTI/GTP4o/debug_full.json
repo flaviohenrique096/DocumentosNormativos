@@ -1,0 +1,125 @@
+{
+  "useCases": [
+    {
+      "name": "Realizar Empréstimo de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita empréstimo de livro na biblioteca [Fonte: Art. 13, Inc. IV].",
+          "source": "Art. 13, Inc. IV",
+          "generatedId": "8a1b274d-fd89-421d-8c7d-2fa5985ca561"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema verifica se o usuário possui pendências de multas, materiais extraviados ou atrasos [Fonte: Art. 18].",
+          "source": "Art. 18",
+          "generatedId": "11e7b5fe-aaa7-4e70-b115-177a1299c14c"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra o empréstimo e emite comprovante [Fonte: Art. 13, Inc. VI].",
+          "source": "Art. 13, Inc. VI",
+          "generatedId": "5537d43f-df29-45ac-9883-4b9b034ef37e"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Usuário com Pendências",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica pendências e bloqueia o empréstimo [Fonte: Art. 18].",
+              "source": "Art. 18",
+              "generatedId": "7d948987-5d74-47b8-b281-f8375ad04cc2"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Aluno de Graduação",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema aplica prazo de 7 dias para empréstimo de livros [Fonte: Anexo I].",
+              "source": "Anexo I",
+              "generatedId": "ad9e08d2-0798-4acf-be3d-dc5e73eac737"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Aluno de Especialização",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema aplica prazo de 15 dias para empréstimo de livros [Fonte: Anexo I].",
+              "source": "Anexo I",
+              "generatedId": "90927bb2-edc0-4125-b714-edd29b39c9ae"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Professor",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema aplica prazo de 15 dias para empréstimo de livros [Fonte: Anexo I].",
+              "source": "Anexo I",
+              "generatedId": "44695653-7459-4bd7-8ccf-6b0c37ac3256"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Ex-Aluno",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema aplica prazo de 7 dias para empréstimo de livros [Fonte: Anexo I].",
+              "source": "Anexo I",
+              "generatedId": "66a484e8-c89c-4f65-8f80-522ddfd8e3cb"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_info": [],
+  "ambiguous_info": [],
+  "extracted_rules": [
+    {
+      "rule_id": "RULE_01",
+      "name": "Prazo de Empréstimo para Aluno de Graduação",
+      "value": 7,
+      "unit": "days",
+      "condition": "Aluno de Graduação",
+      "source": "Anexo I"
+    },
+    {
+      "rule_id": "RULE_02",
+      "name": "Prazo de Empréstimo para Aluno de Especialização",
+      "value": 15,
+      "unit": "days",
+      "condition": "Aluno de Especialização",
+      "source": "Anexo I"
+    },
+    {
+      "rule_id": "RULE_03",
+      "name": "Prazo de Empréstimo para Professor",
+      "value": 15,
+      "unit": "days",
+      "condition": "Professor",
+      "source": "Anexo I"
+    },
+    {
+      "rule_id": "RULE_04",
+      "name": "Prazo de Empréstimo para Ex-Aluno",
+      "value": 7,
+      "unit": "days",
+      "condition": "Ex-Aluno",
+      "source": "Anexo I"
+    }
+  ]
+}

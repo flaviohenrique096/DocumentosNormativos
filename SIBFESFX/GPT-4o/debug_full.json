@@ -1,0 +1,196 @@
+{
+  "useCases": [
+    {
+      "name": "Realizar Empréstimo de Livros",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita empréstimo de até 3 livros de títulos diferentes [Fonte: Art. 18º].",
+          "source": "Art. 18º",
+          "generatedId": "f79b0ec8-5495-4fa1-b0dc-dc8b5920c022"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema verifica se o usuário está devidamente matriculado [Fonte: Art. 20].",
+          "source": "Art. 20",
+          "generatedId": "f4390089-a402-4f68-a9d3-244285fc5e4b"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra o empréstimo por 7 dias consecutivos [Fonte: Art. 18º].",
+          "source": "Art. 18º",
+          "generatedId": "088a01a3-2a45-491d-b014-3650df8ea067"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Empréstimo por Hora",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema concede empréstimo por até 2 horas para obras de referência [Fonte: Art. 19].",
+              "source": "Art. 19",
+              "generatedId": "7b50d170-fe27-4f76-8343-13aadab0c3c0"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Usuário com Empréstimos em Atraso",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica empréstimos em atraso e bloqueia novos empréstimos [Fonte: Art. 24º].",
+              "source": "Art. 24º",
+              "generatedId": "405f8728-a74d-46fa-9003-468a247b58db"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Renovar Empréstimo de Livros",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita renovação do empréstimo através do catálogo online [Fonte: Art. 23º].",
+          "source": "Art. 23º",
+          "generatedId": "e9c79331-5a10-47dd-b2dc-ce8cb1c2b82e"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema verifica se não há reservas para a obra [Fonte: Art. 23º].",
+          "source": "Art. 23º",
+          "generatedId": "abfae857-2755-4003-beb3-d4b0744b70da"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema permite renovação por mais 7 dias [Fonte: Art. 23º].",
+          "source": "Art. 23º",
+          "generatedId": "32230b53-9548-4b42-80ea-af91de4cfd85"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Renovação Não Permitida",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o usuário possui valores pendentes e bloqueia a renovação [Fonte: Art. 24º].",
+              "source": "Art. 24º",
+              "generatedId": "5e490a52-c807-4dd3-9007-090488634d3c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Devolver Livros Emprestados",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário devolve o material no setor de empréstimo de qualquer biblioteca [Fonte: Art. 25].",
+          "source": "Art. 25",
+          "generatedId": "e4c228d8-4c4c-4622-92c5-457e6f579a7e"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Funcionário da biblioteca realiza a verificação e baixa no empréstimo [Fonte: Art. 25].",
+          "source": "Art. 25",
+          "generatedId": "e1e56019-7d41-41c0-8632-652efa4d7023"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Devolução em Atraso",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema aplica multa de R$ 1,00 por dia de atraso por exemplar [Fonte: Art. 26º].",
+              "source": "Art. 26º",
+              "generatedId": "6f3d9600-bc39-4558-9d8e-ceddef1e2000"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reservar Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita reserva de obra com todos os exemplares emprestados [Fonte: Art. 27º].",
+          "source": "Art. 27º",
+          "generatedId": "5b609a4b-6d76-480d-b3e2-10bbbfe17168"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema registra a reserva e informa o usuário sobre a disponibilidade [Fonte: Art. 27º].",
+          "source": "Art. 27º",
+          "generatedId": "002f2033-452c-4f69-8fd0-2664524027d8"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Reserva Não Retirada",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema cancela a reserva após 24 horas sem retirada [Fonte: Art. 28º].",
+              "source": "Art. 28º",
+              "generatedId": "293187b4-99c9-42fe-9b0f-6911f03e850a"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_info": [],
+  "ambiguous_info": [],
+  "extracted_rules": [
+    {
+      "rule_id": "RULE_01",
+      "name": "Limite de Empréstimo",
+      "value": 3,
+      "unit": "items",
+      "condition": "Docentes, discentes e pessoal técnico administrativo",
+      "source": "Art. 18º"
+    },
+    {
+      "rule_id": "RULE_02",
+      "name": "Prazo de Empréstimo",
+      "value": 7,
+      "unit": "days",
+      "condition": "Empréstimo domiciliar",
+      "source": "Art. 18º"
+    },
+    {
+      "rule_id": "RULE_03",
+      "name": "Multa por Atraso",
+      "value": 1,
+      "unit": "BRL",
+      "condition": "Por exemplar e por dia de atraso",
+      "source": "Art. 26º"
+    },
+    {
+      "rule_id": "RULE_04",
+      "name": "Renovação Máxima",
+      "value": 3,
+      "unit": "times",
+      "condition": "Sem reservas e sem pendências",
+      "source": "Art. 24º"
+    },
+    {
+      "rule_id": "RULE_05",
+      "name": "Prazo para Retirada de Reserva",
+      "value": 24,
+      "unit": "hours",
+      "condition": "Após devolução",
+      "source": "Art. 28º"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audit_report date="2026-02-24T14:23:42.175Z">
+  <status>HAS_FINDINGS</status>
+  <counts gaps="5" ambiguities="5"/>
+  <gaps>
+    <gap_item id="GAP_01">
+      <context>Condição de elegibilidade para empréstimo (cadastro ativo) [Art. 15]</context>
+      <technical_finding>O empréstimo é facultado aos usuários com cadastro ativo na Biblioteca.</technical_finding>
+      <client_question>Quais são os critérios objetivos para um cadastro ser considerado &apos;ativo&apos; (ex.: documentação exigida, prazo de validade do cadastro, necessidade de atualização periódica)?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Capítulo/Seção de Cadastro de Usuários (não presente no trecho lido) ou Anexo de procedimentos</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_02">
+      <context>Condição impeditiva para empréstimo (restrições por violações) [Art. 15]</context>
+      <technical_finding>Usuários com restrições decorrentes de violações de disposições do regimento interno não podem realizar empréstimo.</technical_finding>
+      <client_question>Quais violações geram &apos;restrições&apos; para empréstimo e quais são os critérios objetivos (tipo de restrição, duração, forma de registro e retirada da restrição)?</client_question>
+      <expected_type>enum</expected_type>
+      <suggested_location>Capítulo X (Sanções) e/ou seção específica de penalidades de empréstimo (não detalhada no trecho lido)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_03">
+      <context>Penalidade por devolução com danos (restrição de empréstimos e outras penalidades) [Art. 18]</context>
+      <technical_finding>A devolução com quaisquer danos sujeita o usuário à restrição de empréstimos e outras penalidades cabíveis.</technical_finding>
+      <client_question>Qual é a restrição de empréstimos aplicável em caso de dano (duração em dias, condições de liberação) e quais são as &apos;outras penalidades&apos; previstas (ex.: reposição do exemplar, ressarcimento, multa)?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Capítulo X (Sanções), Anexo/Tabela de penalidades ou norma complementar</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_04">
+      <context>Cancelamento do cadastro por não devolução [Art. 19]</context>
+      <technical_finding>A não devolução de materiais emprestados poderá implicar no cancelamento do cadastro.</technical_finding>
+      <client_question>Em que condição temporal/objetiva a situação passa a ser considerada &apos;não devolução&apos; (ex.: imediatamente após a data limite, após X dias de atraso) e o cancelamento é automático ou depende de decisão administrativa?</client_question>
+      <expected_type>duration</expected_type>
+      <suggested_location>Procedimentos do setor de empréstimo, capítulo específico de empréstimo (Cap. V) ou ato normativo complementar</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_05">
+      <context>Regras operacionais de renovação (janela/condições) [Art. 17]</context>
+      <technical_finding>O empréstimo poderá ser renovado 2 vezes pelo mesmo prazo.</technical_finding>
+      <client_question>A renovação pode ser solicitada após o vencimento ou somente antes da data limite de devolução? Existe alguma condição adicional para permitir/bloquear renovação?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Capítulo V (Empréstimo) em itens não incluídos no trecho ou norma/procedimento interno do setor de empréstimo</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+  </gaps>
+  <ambiguities>
+    <amb_item id="AMB_01">
+      <context>Restrição por violações como condição impeditiva de empréstimo [Art. 15]</context>
+      <issue>Condição incompleta/vaga: o texto não define quais &apos;restrições&apos; são, como são geradas, duração, nem quais violações as disparam.</issue>
+      <client_question>Quais são os tipos de restrição relacionados a empréstimo e quais regras objetivas determinam sua aplicação e duração?</client_question>
+      <impacted_use_cases>Realizar Empréstimo de Livros</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_02">
+      <context>Condição do material na devolução (&apos;mesmas condições&apos;, &apos;quaisquer danos&apos;) [Art. 18]</context>
+      <issue>Termos subjetivos: &apos;mesmas condições&apos; e &apos;quaisquer danos&apos; dependem de critério de avaliação não definido (o que é dano, quem avalia, como registrar divergências).</issue>
+      <client_question>Qual é o critério objetivo de avaliação do estado do livro na devolução (checklist, níveis de dano, responsável pela avaliação)?</client_question>
+      <impacted_use_cases>Registrar Devolução de Livros Emprestados</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_03">
+      <context>Cancelamento do cadastro por não devolução (&apos;poderá implicar&apos;) [Art. 19]</context>
+      <issue>Discricionariedade/condição incompleta: o cancelamento do cadastro é facultativo (&apos;poderá&apos;), sem critérios de quando deve ocorrer.</issue>
+      <client_question>Quais critérios determinam quando a não devolução resultará em cancelamento do cadastro (sempre, após tentativas, após X dias, por decisão administrativa)?</client_question>
+      <impacted_use_cases>Cancelar Cadastro por Não Devolução de Livro Emprestado; Realizar Empréstimo de Livros</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_04">
+      <context>Sanção por reincidência (30/60/90 dias) [Art. 32, II]</context>
+      <issue>Condição incompleta: há faixas de prazo (30, 60 ou 90 dias) sem critério de seleção e sem definição do que caracteriza &apos;reincidência&apos; (janela temporal e tipo de infração).</issue>
+      <client_question>Como definir reincidência e quais critérios determinam a escolha entre 30, 60 ou 90 dias de restrição de acesso?</client_question>
+      <impacted_use_cases>Realizar Empréstimo de Livros</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_05">
+      <context>Impedimento por danos ao patrimônio com prazo indeterminado [Art. 33]</context>
+      <issue>Termo vago/indeterminado: &apos;prazo indeterminado&apos; sem critérios de revisão, duração máxima, nem processo de reabilitação.</issue>
+      <client_question>Quais condições permitem revisar/encerrar impedimento de acesso por prazo indeterminado e como isso se reflete em restrições de empréstimo?</client_question>
+      <impacted_use_cases>Realizar Empréstimo de Livros</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+  </ambiguities>
+</audit_report>

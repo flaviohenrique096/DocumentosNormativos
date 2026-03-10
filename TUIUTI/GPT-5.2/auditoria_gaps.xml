@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audit_report date="2026-02-24T16:30:21.850Z">
+  <status>HAS_FINDINGS</status>
+  <counts gaps="5" ambiguities="6"/>
+  <gaps>
+    <gap_item id="GAP_01">
+      <context>Multa por atraso na devolução de material retirado sob qualquer forma de empréstimo (inclui livros) [Art. 16].</context>
+      <technical_finding>O regulamento determina pagamento de multa por atraso, mas remete o valor/forma de cálculo ao Manual de Serviços da Biblioteca.</technical_finding>
+      <client_question>Qual é o valor da multa por atraso (por dia/por item) e como deve ser calculada/aplicada para livros em empréstimo domiciliar?</client_question>
+      <expected_type>money</expected_type>
+      <suggested_location>Manual de Serviços da Biblioteca</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_02">
+      <context>Multa diária por atraso de materiais retirados como empréstimo especial [Art. 14, Inc. III].</context>
+      <technical_finding>O regulamento prevê multa diária e informa que existe tabela definida pela PROAD e disponível na página da UTP, mas não apresenta os valores.</technical_finding>
+      <client_question>Qual é o valor da multa diária do empréstimo especial e quais condições de aplicação (por item, por dia, teto, carência)?</client_question>
+      <expected_type>money</expected_type>
+      <suggested_location>Tabela definida pela PROAD disponível na página da UTP (referida no Art. 14, Inc. III)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_03">
+      <context>Ressarcimento financeiro quando houver impossibilidade de reposição de obra extraviada/danificada [Art. 17, Parágrafo único].</context>
+      <technical_finding>O regulamento determina ressarcimento financeiro com valor definido pela PROAD, mas não apresenta o critério/valor.</technical_finding>
+      <client_question>Como a PROAD define o valor do ressarcimento financeiro (preço de mercado, nota fiscal, tabela interna) e quais são os procedimentos de cobrança?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Norma/ato da PROAD ou Manual de Serviços da Biblioteca</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_04">
+      <context>Regras operacionais de renovação do empréstimo domiciliar (livros) [Art. 13, Inc. IV].</context>
+      <technical_finding>O regulamento assegura o direito de renovar o empréstimo domiciliar, respeitados os prazos do Anexo I, mas não informa limites e condições de renovação.</technical_finding>
+      <client_question>Quantas renovações são permitidas por empréstimo de livro e quais condições bloqueiam a renovação (ex.: reservas, atrasos, limites por usuário)?</client_question>
+      <expected_type>quantity</expected_type>
+      <suggested_location>Manual de Serviços da Biblioteca</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_05">
+      <context>Cálculo do novo vencimento em caso de renovação do empréstimo domiciliar de livro [Art. 13, Inc. IV; Anexo I].</context>
+      <technical_finding>O regulamento define prazos por tipo de usuário, mas não explicita como calcular a nova data de devolução na renovação (a partir da data da renovação ou do vencimento anterior).</technical_finding>
+      <client_question>Na renovação, o novo prazo conta a partir de qual marco temporal (data da renovação, data original do empréstimo ou data de vencimento anterior)?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Manual de Serviços da Biblioteca</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+  </gaps>
+  <ambiguities>
+    <amb_item id="AMB_01">
+      <context>Tipo de usuário &apos;Instituições&apos; aparece no Anexo I, mas não consta no rol de usuários do Art. 12 [Art. 12; Anexo I].</context>
+      <issue>Possível conflito/omissão de categoria de usuário para empréstimo.</issue>
+      <client_question>Instituições são consideradas usuárias aptas a empréstimo domiciliar? Se sim, qual base normativa/cadastro e quais regras adicionais se aplicam?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Renovar Empréstimo Domiciliar de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_02">
+      <context>Comunidade externa pode utilizar a biblioteca para fins de estudos e pesquisas no local [Art. 12, Parágrafo único].</context>
+      <issue>Elegibilidade para empréstimo domiciliar não é explicitada para comunidade externa (apenas uso no local).</issue>
+      <client_question>Membros da comunidade externa podem realizar empréstimo domiciliar de livros ou somente consulta local? Há necessidade de cadastro e quais limites/prazos se aplicam?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Renovar Empréstimo Domiciliar de Livro; Realizar Empréstimo Especial de Livro de Consulta Interna</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_03">
+      <context>Material de consulta interna é &apos;apenas para consulta no interior da biblioteca&apos; e pode ser retirado para fotocópia &apos;com retorno breve&apos; [Art. 21] versus Anexo I permitindo retirada como empréstimo especial até 22h do mesmo dia [Anexo I].</context>
+      <issue>Conflito aparente e termo vago (&apos;retorno breve&apos;) sobre a possibilidade e extensão da retirada de consulta interna.</issue>
+      <client_question>O empréstimo especial de consulta interna permite levar o material para fora da biblioteca ou apenas circular internamente? O que significa &apos;retorno breve&apos; e como se relaciona com o limite de devolução até 22h do mesmo dia?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Realizar Empréstimo Especial de Livro de Consulta Interna</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_04">
+      <context>Limite &apos;10 registros&apos; associado à observação do Anexo I sobre consulta interna [Anexo I].</context>
+      <issue>Ambiguidade sobre a unidade e a forma de contagem/aplicação do limite.</issue>
+      <client_question>Os &apos;10 registros&apos; são limite simultâneo por usuário, limite por transação, por dia, ou total geral (incluindo outros materiais além de livros)?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Especial de Livro de Consulta Interna</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_05">
+      <context>Egressos podem ser usuários se tiverem &apos;situação regular na instituição&apos; e estiverem &apos;devidamente cadastrados&apos; [Art. 12, Inc. V].</context>
+      <issue>Critério vago (&apos;situação regular&apos;) para elegibilidade ao empréstimo domiciliar.</issue>
+      <client_question>Quais critérios objetivos definem &apos;situação regular&apos; do egresso (financeiro, documental, acadêmico) para permitir empréstimo domiciliar?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Renovar Empréstimo Domiciliar de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_06">
+      <context>Usuário em &apos;tratamento excepcional&apos; pode permitir retirada por terceiros mediante autorização protocolada [Art. 13, Parágrafo único].</context>
+      <issue>Condição de aplicação (&apos;tratamento excepcional&apos;) não é definida.</issue>
+      <client_question>Quais situações caracterizam &apos;tratamento excepcional&apos; e quais requisitos mínimos devem constar na autorização protocolada (prazo de validade, identificação do terceiro, itens autorizados)?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+  </ambiguities>
+</audit_report>

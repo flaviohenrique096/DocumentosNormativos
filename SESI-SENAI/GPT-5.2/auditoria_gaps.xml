@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audit_report date="2026-02-24T18:00:47.043Z">
+  <status>HAS_FINDINGS</status>
+  <counts gaps="11" ambiguities="7"/>
+  <gaps>
+    <gap_item id="GAP_01">
+      <context>Prazo reduzido em regime especial de circulação (tarjas coloridas) [Art. 14º]</context>
+      <technical_finding>O regulamento determina que livros-texto (leitura básica), obras muito consultadas e materiais audiovisuais em regime especial terão o prazo de empréstimo reduzido de maneira uniforme para todas as categorias.</technical_finding>
+      <client_question>Qual é o prazo de empréstimo reduzido (em dias) para materiais em regime especial de circulação (tarjas coloridas) e como ele é definido/parametrizado?</client_question>
+      <expected_type>duration</expected_type>
+      <suggested_location>Anexo/Tabela de prazos especiais ou seção específica de &apos;regime especial de circulação&apos;</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_02">
+      <context>Cálculo da nova data de devolução na renovação [Art. 12º; Art. 21º]</context>
+      <technical_finding>O regulamento permite renovação e limita a 5 renovações consecutivas, mas não explicita por quanto tempo cada renovação estende o prazo.</technical_finding>
+      <client_question>Cada renovação estende o empréstimo por quantos dias (ex.: mesmo prazo original de 14 dias para livros impressos) e a partir de qual data (data da renovação ou data de vencimento)?</client_question>
+      <expected_type>duration</expected_type>
+      <suggested_location>Seção de renovação, anexos operacionais do Pergamum ou normas internas da Rede</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_03">
+      <context>Retirada de 2 exemplares da mesma obra sob análise do bibliotecário [Art. 15º]</context>
+      <technical_finding>O regulamento permite retirar dois exemplares da mesma obra, desde que sob análise do bibliotecário.</technical_finding>
+      <client_question>Quais critérios objetivos o bibliotecário deve aplicar para aprovar/recusar a retirada de 2 exemplares da mesma obra (ex.: limite por categoria, tipo de obra, finalidade, disponibilidade mínima)?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Procedimento interno da Biblioteca/Manual operacional</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_04">
+      <context>Empréstimo (domiciliar) de obras não circulantes a critério da Biblioteca [Art. 11 (OBS)]</context>
+      <technical_finding>O regulamento menciona que obras não circulantes poderão, a critério de cada Biblioteca, ser emprestadas conforme disponibilidade desses materiais.</technical_finding>
+      <client_question>Quais condições e limites (prazo, quantidade, perfis habilitados e necessidade de autorização) se aplicam ao empréstimo domiciliar de obras não circulantes quando a Biblioteca permitir?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Norma local da unidade, tabela específica por tipo de material (consulta interna)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_05">
+      <context>Prazos e renovação no empréstimo interbibliotecas [Art. 19º]</context>
+      <technical_finding>O regulamento informa que prazos de empréstimo e renovação no interbibliotecas ficam a critério da unidade atendente.</technical_finding>
+      <client_question>Quais são os prazos e as regras de renovação do empréstimo interbibliotecas (em dias e número máximo de renovações) por tipo de material/livro?</client_question>
+      <expected_type>duration</expected_type>
+      <suggested_location>Política interbibliotecas da Rede/Anexo por unidade atendente</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_06">
+      <context>Valor/forma de cobrança da penalidade por atraso no interbibliotecas [Art. 20º]</context>
+      <technical_finding>O regulamento diz que o valor deverá ser cobrado pela Biblioteca atendente, mas não explicita o valor ou se é o mesmo R$ 1,50 do Art. 25º.</technical_finding>
+      <client_question>Qual é o valor e a forma de cálculo da penalidade por atraso no empréstimo interbibliotecas (é R$ 1,50 por item por dia corrido ou outra regra)?</client_question>
+      <expected_type>money</expected_type>
+      <suggested_location>Capítulo de penalidades aplicável ao interbibliotecas ou anexo de valores</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_07">
+      <context>Prazo/condição de devolução de retirada para consulta interna/sala de aula [Art. 13º]</context>
+      <technical_finding>O regulamento permite retirada para consulta nas dependências/sala de aula sem limite de quantidade, mas não define prazo/horário de devolução.</technical_finding>
+      <client_question>Qual é o prazo/condição de devolução para retiradas para consulta interna/sala de aula (ex.: devolução no mesmo dia, até o fim da aula, até o fechamento da biblioteca)?</client_question>
+      <expected_type>duration</expected_type>
+      <suggested_location>Procedimento interno da Biblioteca/Normas de uso local</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_08">
+      <context>Listas de materiais/produtos para negociação da multa social [Art. 25º (MULTA SOCIAL, Itens 2 e 3)]</context>
+      <technical_finding>O regulamento menciona negociação via &apos;lista de materiais da biblioteca ou produtos&apos; para 8–19 e 20–180 dias, mas não apresenta a lista nem critérios de equivalência.</technical_finding>
+      <client_question>Quais são as listas de materiais/produtos aceitos e como é calculada a equivalência entre o valor da multa (R$) e os itens doados?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Anexo de &apos;lista de materiais&apos; ou documento operacional da multa social</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_09">
+      <context>Cálculo de indenização por extravio/dano (valor atualizado e despesas de importação) [Art. 25º, Item 6]</context>
+      <technical_finding>O regulamento determina indenização no valor atualizado da obra, incluindo despesas de importação quando aplicável, mas não define fonte/preço de referência e como apurar despesas.</technical_finding>
+      <client_question>Qual fonte/preço de referência define o &apos;valor atualizado da obra&apos; e como calcular/registrar despesas de importação para indenização?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Política de reposição/indenização e tabela de referência de preços</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_10">
+      <context>Prazo de 48 horas para retirada de reserva (marco inicial e notificação) [Art. 16º, Parágrafo único]</context>
+      <technical_finding>O regulamento define perda de posição se não retirar a obra no prazo determinado (48 horas), mas não explicita a partir de qual evento o prazo inicia e como o usuário é informado.</technical_finding>
+      <client_question>A partir de qual momento inicia a contagem das 48 horas (ex.: data/hora de disponibilização no balcão, envio de notificação, mudança de status no Pergamum) e qual canal de notificação é utilizado?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Procedimento de reservas no Pergamum/Manual da Biblioteca</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_11">
+      <context>Definição de &apos;Instituto&apos; como categoria de usuário na tabela de empréstimo [Art. 11]</context>
+      <technical_finding>A tabela de empréstimo agrupa &apos;.../Professores/ Instituto&apos; sem definir o que é &apos;Instituto&apos; e quais usuários pertencem a essa categoria.</technical_finding>
+      <client_question>O que caracteriza a categoria &apos;Instituto&apos; e como o sistema deve identificar/classificar esse perfil para aplicar o limite de 10 materiais impressos?</client_question>
+      <expected_type>enum</expected_type>
+      <suggested_location>Capítulo de usuários, glossário institucional ou política de perfis de acesso</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+  </gaps>
+  <ambiguities>
+    <amb_item id="AMB_01">
+      <context>Obras não circulantes: restrição vs. possibilidade de empréstimo [Art. 3º, §2º; Art. 11 (OBS); Art. 13º]</context>
+      <issue>Conflito/condição incompleta: obras não circulantes são definidas como de uso restrito à consulta local, mas também podem ser emprestadas a critério da Biblioteca e podem ser retiradas para consulta/sala de aula; não há regra clara separando domiciliar vs. consulta interna.</issue>
+      <client_question>Em quais cenários obras não circulantes podem sair do acervo (domiciliar, sala de aula, consulta interna) e quais prazos/limites/autorizações se aplicam em cada cenário?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Retirar Livro para Consulta nas Dependências ou em Sala de Aula</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_02">
+      <context>Decisões &apos;a critério da Biblioteca&apos; e &apos;sob análise do bibliotecário&apos; [Art. 11 (OBS); Art. 13º; Art. 15º; Art. 19º]</context>
+      <issue>Vagueza: o regulamento delega decisões a critério/análise sem critérios objetivos auditáveis (regras de aprovação/recusa).</issue>
+      <client_question>Quais critérios objetivos e registráveis o sistema deve exigir/documentar para decisões por critério/análise (autorização, motivo, responsável, validade)?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Retirar Livro para Consulta nas Dependências ou em Sala de Aula; Solicitar Empréstimo Interbibliotecas de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_03">
+      <context>Aviso por e-mail (aviso de devolução) [Art. 22º]</context>
+      <issue>Condição incompleta: não há definição de quando o e-mail é enviado (quantos dias antes, periodicidade, eventos) nem como auditar falhas de envio.</issue>
+      <client_question>Quando o Pergamum deve enviar o aviso de devolução (timing e regras) e como o sistema registra evidência de envio/falha sem isentar cobrança por atraso?</client_question>
+      <impacted_use_cases>Renovar Empréstimo de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_04">
+      <context>Valor fixo R$ 1,50 vs &apos;multa conforme necessidade da Biblioteca&apos; [Art. 25º; Art. 25, §2º]</context>
+      <issue>Possível conflito: o Art. 25º define R$ 1,50 por item por dia corrido, mas o §2º diz que a multa gerada será conforme a necessidade da Biblioteca, sem explicar o que pode variar (valor, itens aceitos, aprovação).</issue>
+      <client_question>O que pode variar &apos;conforme a necessidade da Biblioteca&apos; (valor R$, forma de doação, itens aceitos, critérios de aprovação) e quais limites/regras devem ser parametrizados?</client_question>
+      <impacted_use_cases>Registrar Devolução de Livro; Registrar Doação para Quitação de Multa Social</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_05">
+      <context>Multa facultativa no Fundamental I vs bloqueio por débito/multa [Art. 25, §5º; Art. 10; Art. 25, §1º]</context>
+      <issue>Conflito/condição incompleta: o pagamento da multa é facultativo no Fundamental I, mas regras gerais bloqueiam empréstimo com multa pendente; não está claro se a multa é registrada como débito bloqueante ou não.</issue>
+      <client_question>No Fundamental I, o sistema deve (a) não gerar multa por atraso, (b) gerar multa mas não bloquear empréstimos, ou (c) gerar e bloquear, deixando a quitação opcional apenas para fins sociais?</client_question>
+      <impacted_use_cases>Registrar Devolução de Livro; Realizar Empréstimo Domiciliar de Livro; Registrar Doação para Quitação de Multa Social</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_06">
+      <context>Aplicabilidade das regras por nível (Educação Infantil/Fundamental/Ensino Médio) fora do SESI [Art. 25, §§4º a 6º; Art. 6º, Inc. II]</context>
+      <issue>Escopo incerto: a isenção na Educação Infantil cita explicitamente &apos;bibliotecas do SESI&apos;, enquanto a tabela de usuários inclui múltiplas modalidades/níveis; não está claro se as regras se aplicam igualmente ao SENAI e demais unidades.</issue>
+      <client_question>As regras de penalidades por nível (SESI Educação Infantil/Fundamental/Ensino Médio) aplicam-se apenas às bibliotecas do SESI ou também às unidades SENAI/SC? Como o sistema identifica o contexto aplicável?</client_question>
+      <impacted_use_cases>Registrar Devolução de Livro; Registrar Doação para Quitação de Multa Social</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_07">
+      <context>Prazo de 48 horas para retirada de reservas (marco inicial) [Art. 16º, Parágrafo único]</context>
+      <issue>Condição incompleta: o prazo de 48 horas está definido, mas o marco inicial não está explicitado (disponibilização, notificação, status no Pergamum).</issue>
+      <client_question>Qual evento inicia a contagem de 48 horas e como evidenciar isso no sistema (timestamp e auditoria)?</client_question>
+      <impacted_use_cases>Retirar Livro Reservado</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+  </ambiguities>
+</audit_report>

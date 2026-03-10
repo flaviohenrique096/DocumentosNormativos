@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="3de33971-94f2-4520-9e09-f20dea5415a4">
+    Realizar Empréstimo Domiciliar de Livro
+    <main_flow>
+      <phrase id="48f300e3-2ec3-4cfc-be92-e957e8138e97">Usuário apresenta a carteira de usuário atualizada e solicita empréstimo domiciliar de livro no balcão de atendimento. [Fonte: Art. 16.]</phrase>
+      <phrase id="ac3c5dfd-5119-4600-b144-c87fff8d4e5b">Sistema valida que o usuário possui cadastro para usufruir do empréstimo a domicílio e que a carteira está atualizada (cadastro renovado a cada ano). [Fonte: Art. 5º; Art. 7º, §4º; Art. 16.]</phrase>
+      <phrase id="d69c99d6-7f14-4947-9d4f-53133b479e1f">Sistema verifica se a carteira do usuário não está bloqueada por multa não paga. [Fonte: Art. 19, §5º.]</phrase>
+      <phrase id="d7fa3071-fc36-468c-bba9-2c543f5487ec">Sistema verifica se a carteira do usuário não está bloqueada por não devolução da sacola. [Fonte: Art. 19, §9º.]</phrase>
+      <phrase id="7b00cf99-057a-421f-976a-b2c3f78bfc27">Sistema verifica se o usuário não está suspenso dos serviços de empréstimo por dano ou extravio de material ainda não regularizado (reposição ou pagamento do valor equivalente). [Fonte: Art. 19, §6º.]</phrase>
+      <phrase id="a91f1af3-a810-408f-b871-08b42e09d2aa">Usuário informa o(s) livro(s) desejado(s) para empréstimo domiciliar (livros da coleção geral). [Fonte: Art. 17, I.]</phrase>
+      <phrase id="97b1992d-a138-43b4-93fd-412adabd39c7">Sistema valida que a quantidade de livros da coleção geral a serem emprestados ao usuário não excede 3 (três) livros. [Fonte: Art. 17, I.]</phrase>
+      <phrase id="e1a40f05-4338-4dca-8254-56554e53c65f">Sistema registra o empréstimo e define prazo de devolução de 10 (dez) dias para cada livro da coleção geral emprestado. [Fonte: Art. 17, I.]</phrase>
+      <phrase id="36bc600d-1b0a-4f85-a8ef-6feed93c4f18">Sistema registra que o usuário é o responsável exclusivo pelo material emprestado, inclusive quando ceder a carteira de usuário e a senha. [Fonte: Art. 19.]</phrase>
+      <phrase id="7f0eeea0-ec03-4a72-a218-4da7d316ff22">Sistema registra a utilização de sacola para transporte e conservação dos materiais no empréstimo. [Fonte: Art. 19, §1º.]</phrase>
+      <phrase id="06370cf6-c4ff-4867-996d-1bf0803b40e7">Sistema orienta que o material emprestado e a sacola devem ser devolvidos na data determinada e nas mesmas condições de conservação em que foram emprestados. [Fonte: Art. 19, §2º.]</phrase>
+    </main_flow>
+    <alternative_flow id="0df92bf5-61d9-4e4c-8140-3a2014411632" ext:parent_phrase_id="48f300e3-2ec3-4cfc-be92-e957e8138e97" ext:kind="alternative">
+      Exceção: Carteira de usuário não apresentada
+      <flow id="c92434f0-892e-42d4-a10b-e402cde14406">Sistema identifica ausência de apresentação da carteira de usuário atualizada para empréstimo domiciliar. [Fonte: Art. 16.]</flow>
+      <flow id="a8cb78d6-f671-40a4-883f-879e5a800e5a">Sistema nega o empréstimo domiciliar do livro por falta de apresentação de carteira de usuário atualizada. [Fonte: Art. 16.]</flow>
+    </alternative_flow>
+    <alternative_flow id="79e9cae4-7b35-4e69-8345-ab905acbff1e" ext:parent_phrase_id="ac3c5dfd-5119-4600-b144-c87fff8d4e5b" ext:kind="alternative">
+      Exceção: Cadastro/carteira não atualizada (renovação anual não realizada)
+      <flow id="10869bca-33cf-4246-b827-4c2338391713">Sistema identifica que o cadastro do usuário não foi renovado a cada ano (dados e quitação de pendências do ano anterior, se for o caso), caracterizando carteira não atualizada. [Fonte: Art. 7º, §4º.]</flow>
+      <flow id="8a0b6f84-a37b-47f3-baf6-e218245c2107">Sistema bloqueia a realização do empréstimo domiciliar até a atualização do cadastro/carteira. [Fonte: Art. 16.]</flow>
+    </alternative_flow>
+    <alternative_flow id="77bf6428-288e-4b5c-bfce-2b617e02dff5" ext:parent_phrase_id="d69c99d6-7f14-4947-9d4f-53133b479e1f" ext:kind="alternative">
+      Exceção: Carteira bloqueada por multa não paga
+      <flow id="ca65a6d4-da8a-4704-a317-4ea347255790">Sistema identifica multa pendente não quitada vinculada ao usuário. [Fonte: Art. 19, §5º.]</flow>
+      <flow id="c5eff7fc-dca7-4ad2-9401-22909f6c076a">Sistema bloqueia o empréstimo domiciliar enquanto não houver regularização das pendências (pagamento da multa). [Fonte: Art. 19, §5º.]</flow>
+    </alternative_flow>
+    <alternative_flow id="929b5c50-0e4a-4c10-ac13-b06e24800d49" ext:parent_phrase_id="d7fa3071-fc36-468c-bba9-2c543f5487ec" ext:kind="alternative">
+      Exceção: Carteira bloqueada por não devolução da sacola
+      <flow id="511504f6-f92e-43ee-b610-f9907353dbde">Sistema identifica registro de sacola não devolvida associada ao usuário. [Fonte: Art. 19, §9º.]</flow>
+      <flow id="8b2b0118-fa77-48a6-ba8d-cd61a6a83a09">Sistema bloqueia a realização de empréstimos até a efetiva devolução ou reposição da sacola. [Fonte: Art. 19, §9º.]</flow>
+    </alternative_flow>
+    <alternative_flow id="8551ad79-01ef-4a52-8777-79920b6aa419" ext:parent_phrase_id="7b00cf99-057a-421f-976a-b2c3f78bfc27" ext:kind="alternative">
+      Exceção: Usuário suspenso por dano ou extravio de material
+      <flow id="1c9e38b8-6154-4441-8252-ef97f1e53e43">Sistema identifica dano ou extravio de material emprestado sem reposição do mesmo material ou sem quitação do valor equivalente. [Fonte: Art. 19, §6º.]</flow>
+      <flow id="4de60671-a938-41ab-b476-6550f18ea9bc">Sistema impede novos empréstimos até a efetiva reposição (ou regularização prevista) do material. [Fonte: Art. 19, §6º.]</flow>
+    </alternative_flow>
+    <alternative_flow id="20942f7a-2c54-48b1-9516-8f3db2ad5d5a" ext:parent_phrase_id="a91f1af3-a810-408f-b871-08b42e09d2aa" ext:kind="variation">
+      Variação: Obra de referência (consulta local בלבד)
+      <flow id="8b7a1c1f-5426-49cd-8948-8cf5bee2f8b5">Sistema identifica que o item solicitado é obra de referência (ex.: enciclopédias, mapas, coleções ou outras estipuladas pela biblioteca) e permite apenas consulta local, negando empréstimo domiciliar. [Fonte: Art. 16, Parágrafo único.]</flow>
+    </alternative_flow>
+    <alternative_flow id="d6fadeb1-0b1f-4e73-a310-72c784afd437" ext:parent_phrase_id="97b1992d-a138-43b4-93fd-412adabd39c7" ext:kind="alternative">
+      Exceção: Limite de quantidade de livros excedido
+      <flow id="c005ec81-e8f9-42aa-9e1c-bc7876729430">Sistema identifica que a solicitação excede o limite de até 3 (três) livros da coleção geral. [Fonte: Art. 17, I.]</flow>
+      <flow id="ac3df335-5cc0-4a95-b1b6-08dc40987582">Sistema nega o empréstimo dos livros excedentes e registra o motivo da negativa. [Fonte: Art. 17, I.]</flow>
+    </alternative_flow>
+    <alternative_flow id="6d3fe29e-981a-4726-9f98-4b0a407d3f21" ext:parent_phrase_id="48f300e3-2ec3-4cfc-be92-e957e8138e97" ext:kind="variation">
+      Variação: Usuário especial (atendimento individual)
+      <flow id="5c1129a8-f113-4654-830b-82594a272fda">Atendente presta atendimento individual ao usuário especial durante a solicitação e execução do empréstimo. [Fonte: Art. 8º; Art. 10, §5º.]</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="3de33971-94f2-4520-9e09-f20dea5415a4" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="2e13ca4c-a29e-44eb-81f6-96dd30e0a007">
+    Renovar Empréstimo de Livro
+    <main_flow>
+      <phrase id="e755cf57-8eb9-4970-b194-aadcb61f16b9">Usuário solicita renovação do material emprestado por telefone, on-line ou no balcão de atendimento. [Fonte: Art. 18.]</phrase>
+      <phrase id="bb0a516a-8e97-4bca-8c9d-1dc040d2ef30">Sistema identifica o empréstimo e valida que o material é livro da coleção geral. [Fonte: Art. 17, I; Art. 18.]</phrase>
+      <phrase id="bfc13ceb-94e2-498f-9453-fe15b9c2bb5e">Sistema valida que a renovação será realizada no máximo uma única vez para o empréstimo. [Fonte: Art. 17, §1º; Art. 18.]</phrase>
+      <phrase id="7e403ca9-330b-40c5-be50-d6ec302cf7b8">Sistema valida que a obra não está reservada. [Fonte: Art. 17, §1º.]</phrase>
+      <phrase id="9c62e7ad-46a0-4623-9900-b6c423d7a520">Sistema renova o prazo por igual período ao original (10 dias) e atualiza a data de devolução do empréstimo. [Fonte: Art. 17, I; Art. 17, §1º.]</phrase>
+      <phrase id="b98e5aff-123c-46cd-927e-13f50286e47c">Sistema confirma ao usuário a nova data de devolução, mantendo o dever de devolver na data marcada ou renovar quando não puder devolver dentro do prazo. [Fonte: Art. 13, I.]</phrase>
+    </main_flow>
+    <alternative_flow id="a343b0c3-26a5-47d9-93f5-eddbd8e9fe25" ext:parent_phrase_id="bfc13ceb-94e2-498f-9453-fe15b9c2bb5e" ext:kind="alternative">
+      Exceção: Renovação já realizada uma vez
+      <flow id="8cc997c7-ed8f-4d61-864d-d2ecf76c106b">Sistema identifica que o empréstimo já teve a renovação utilizada uma única vez. [Fonte: Art. 17, §1º; Art. 18.]</flow>
+      <flow id="3ab19068-c9ac-4386-b879-f6807b8cbee6">Sistema nega a renovação adicional e registra o motivo. [Fonte: Art. 17, §1º; Art. 18.]</flow>
+    </alternative_flow>
+    <alternative_flow id="12e10cd0-2481-430f-9cbc-6c408a1a214c" ext:parent_phrase_id="7e403ca9-330b-40c5-be50-d6ec302cf7b8" ext:kind="alternative">
+      Exceção: Obra reservada
+      <flow id="209671b9-d73b-4c66-971c-af537c555147">Sistema identifica que a obra está reservada. [Fonte: Art. 17, §1º.]</flow>
+      <flow id="f2642141-52fb-4541-93e0-2ee9129a99f9">Sistema nega a renovação por existir reserva para a obra. [Fonte: Art. 17, §1º.]</flow>
+    </alternative_flow>
+    <alternative_flow id="a8cf4048-14dd-4b3a-9f2b-c13ce5dbc19d" ext:parent_phrase_id="bb0a516a-8e97-4bca-8c9d-1dc040d2ef30" ext:kind="variation">
+      Variação: Livro de literatura de vestibular (renovação não permitida)
+      <flow id="4083ae93-1d59-4671-9b16-3618dae862d1">Sistema identifica que o material é literatura de vestibular e não permite renovação do prazo. [Fonte: Art. 17, V; Art. 17, §1º.]</flow>
+    </alternative_flow>
+    <alternative_flow id="d12603ba-a4a9-4a5f-8797-058200382b08" ext:parent_phrase_id="e755cf57-8eb9-4970-b194-aadcb61f16b9" ext:kind="variation">
+      Variação: Usuário especial (atendimento individual)
+      <flow id="3c507884-1ccd-4863-8cc1-035e4930847f">Atendente presta atendimento individual ao usuário especial durante a solicitação de renovação (telefone, on-line ou balcão). [Fonte: Art. 8º; Art. 10, §5º; Art. 18.]</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="2e13ca4c-a29e-44eb-81f6-96dd30e0a007" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="496522b5-99fc-4fbd-9341-3047748967e5">
+    Registrar Devolução de Livro
+    <main_flow>
+      <phrase id="cf867920-04c9-4533-8b73-1a3607a1ff06">Usuário devolve o livro e a sacola à biblioteca. [Fonte: Art. 19, §2º.]</phrase>
+      <phrase id="cb4337cc-c0ef-4dc4-9632-ad7303c635f9">Sistema registra a devolução do material emprestado e da sacola. [Fonte: Art. 19, §2º.]</phrase>
+      <phrase id="04ff91ab-af01-4e4c-b5e5-237f83b92cda">Sistema verifica e registra se o material foi devolvido nas mesmas condições de conservação em que foi emprestado. [Fonte: Art. 19, §2º.]</phrase>
+      <phrase id="27861983-367d-4582-beee-70892a16500f">Sistema verifica se a devolução ocorreu até a data estipulada para devolução. [Fonte: Art. 19, §3º.]</phrase>
+    </main_flow>
+    <alternative_flow id="3aca6a29-ed5d-42f9-a211-62609ea43f9f" ext:parent_phrase_id="27861983-367d-4582-beee-70892a16500f" ext:kind="alternative">
+      Exceção: Devolução em atraso (geração de multa)
+      <flow id="d8845110-6892-4d70-b0fe-29f31ad93aef">Sistema calcula multa de R$ 0,80 (oitenta centavos) ao dia e por obra em atraso e registra a multa vinculada ao usuário. [Fonte: Art. 19, §3º.]</flow>
+      <flow id="032f25e2-964b-4b8c-bbac-9c4af7b1f6a7">Sistema bloqueia a carteira do usuário caso a multa não seja paga, até a regularização das pendências. [Fonte: Art. 19, §5º.]</flow>
+    </alternative_flow>
+    <alternative_flow id="83b1cdf4-957b-430b-a516-3067dd8eeefa" ext:parent_phrase_id="cb4337cc-c0ef-4dc4-9632-ad7303c635f9" ext:kind="alternative">
+      Exceção: Sacola não devolvida
+      <flow id="cb321aad-1cab-4d3a-9325-8254278c6861">Sistema identifica a não devolução da sacola vinculada ao empréstimo. [Fonte: Art. 19, §2º; Art. 19, §9º.]</flow>
+      <flow id="7086405f-72a5-4ac6-8daa-b45ca600b0ba">Sistema bloqueia a carteira do usuário, impossibilitando empréstimos, até a efetiva devolução ou reposição da sacola. [Fonte: Art. 19, §9º.]</flow>
+    </alternative_flow>
+    <alternative_flow id="a412d4c5-d62e-4e2c-ac52-1ab708ff965e" ext:parent_phrase_id="04ff91ab-af01-4e4c-b5e5-237f83b92cda" ext:kind="alternative">
+      Exceção: Livro devolvido com dano
+      <flow id="0f517553-3c74-4642-b9db-c3b29a92fa53">Sistema registra o dano no material devolvido e vincula a ocorrência ao usuário responsável. [Fonte: Art. 19, §2º; Art. 19, §6º.]</flow>
+      <flow id="b599d0bb-6a0a-4cea-876c-93008ed570db">Sistema suspende o usuário dos serviços de empréstimo até a reposição do material ou pagamento do valor equivalente. [Fonte: Art. 19, §6º.]</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="496522b5-99fc-4fbd-9341-3047748967e5" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="284144d1-3d0e-488a-af0b-6ef14cde520c">
+    Registrar Pagamento de Multa de Atraso de Livro
+    <main_flow>
+      <phrase id="278cd2d8-a710-4b5c-a5d9-2351dfd4d07c">Usuário solicita a quitação de multa pendente para regularizar a carteira e restabelecer a possibilidade de empréstimos. [Fonte: Art. 19, §5º.]</phrase>
+      <phrase id="b8962628-052c-46c4-8cca-6016bdaa855f">Sistema calcula o valor devido de multa como R$ 0,80 ao dia e por obra em atraso para as multas pendentes. [Fonte: Art. 19, §3º.]</phrase>
+      <phrase id="59303a40-7475-40fd-ba6a-55b9ccc28688">Usuário efetua o pagamento do valor da multa calculada. [Fonte: Art. 19, §5º.]</phrase>
+      <phrase id="d76f6725-0c52-4d01-83cd-f88a8b47ac9b">Sistema registra a quitação da multa e desbloqueia a carteira do usuário. [Fonte: Art. 19, §5º.]</phrase>
+    </main_flow>
+    <alternative_flow id="f218009d-9559-4567-aa43-c46abe1531a9" ext:parent_phrase_id="59303a40-7475-40fd-ba6a-55b9ccc28688" ext:kind="alternative">
+      Exceção: Multa não paga (manutenção/aplicação de bloqueio)
+      <flow id="913aa229-8e62-4111-9072-804a3d08ad35">Sistema registra a não quitação da multa pendente. [Fonte: Art. 19, §5º.]</flow>
+      <flow id="4003c241-03dd-484e-a751-904f2c1f47a8">Sistema mantém ou aplica o bloqueio da carteira do usuário até a regularização das pendências. [Fonte: Art. 19, §5º.]</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="284144d1-3d0e-488a-af0b-6ef14cde520c" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="5e58cae0-853d-4bd7-a976-0e9e72df5d54">
+    Registrar Dano ou Extravio de Livro Emprestado
+    <main_flow>
+      <phrase id="76622493-4568-48d0-8196-0ea1a6c996a8">Usuário comunica imediatamente a eventual perda do material sob sua responsabilidade ou apresenta o material com dano. [Fonte: Art. 13, VI; Art. 19, §6º.]</phrase>
+      <phrase id="f7fb4d04-f4a1-4486-985d-bfb31a43b222">Sistema registra a ocorrência de dano ou extravio vinculada ao usuário responsável pelo empréstimo (inclusive se houve cessão de carteira e senha). [Fonte: Art. 19; Art. 19, §6º.]</phrase>
+      <phrase id="136bdcef-3a33-4b87-9e6e-a81b67ac3c19">Sistema registra que eventuais multas geradas antes do comunicado do usuário deverão ser quitadas pelo mesmo. [Fonte: Art. 19, §10.]</phrase>
+      <phrase id="60575915-579d-44c7-99c2-d0112abf72aa">Sistema exige reposição do mesmo material ou pagamento do valor equivalente para regularização do dano/extravio. [Fonte: Art. 19, §6º.]</phrase>
+      <phrase id="60636b43-18a9-4b8d-b8f0-3207410a6d3d">Sistema suspende o usuário dos serviços de empréstimo até a efetiva reposição do material. [Fonte: Art. 19, §6º.]</phrase>
+      <phrase id="69d3abfa-86af-4d4c-a4db-0441e684498d">Sistema exige assinatura de declaração do ocorrido no ato da quitação do valor equivalente ao material danificado ou extraviado. [Fonte: Art. 19, §11.]</phrase>
+    </main_flow>
+    <alternative_flow id="05bd250c-8afc-491e-b691-d5ec2afbc596" ext:parent_phrase_id="76622493-4568-48d0-8196-0ea1a6c996a8" ext:kind="variation">
+      Variação: Dano ou extravio de sacola (reposição por pagamento)
+      <flow id="c4633d26-6260-4dbf-bea4-f3f30568d454">Sistema registra a obrigação do usuário de repor a sacola mediante pagamento de R$ 5,00 (cinco reais), ficando suspenso dos serviços de empréstimo até a efetiva reposição. [Fonte: Art. 19, §7º.]</flow>
+    </alternative_flow>
+    <alternative_flow id="a69a9ab4-fbb2-498f-a423-19eac9ffc27b" ext:parent_phrase_id="60575915-579d-44c7-99c2-d0112abf72aa" ext:kind="alternative">
+      Exceção: Não ocorre reposição nem pagamento do valor equivalente
+      <flow id="5ae79441-8b3b-4da9-b90f-c6089db57d17">Sistema registra que o usuário não realizou reposição do material nem quitou valor equivalente. [Fonte: Art. 19, §6º.]</flow>
+      <flow id="eb6dab15-e244-4292-aa80-d732899e51d2">Sistema mantém a suspensão do usuário dos serviços de empréstimo. [Fonte: Art. 19, §6º.]</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="5e58cae0-853d-4bd7-a976-0e9e72df5d54" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="c028080e-9b91-4c81-b314-d04275c47480">
+    Gerenciar Disponibilização de Livro Reservado
+    <main_flow>
+      <phrase id="cda1fbdb-9ac2-45ef-a7ef-2b56c42c5d43">Sistema registra a liberação do material reservado pelo sistema, tornando-o disponível para retirada. [Fonte: Art. 17, §2º.]</phrase>
+      <phrase id="44394fe0-3ad3-4c3c-9325-b822d1d96160">Sistema envia notificação por e-mail gerado pelo sistema informando a liberação do material reservado ao usuário. [Fonte: Art. 17, §2º.]</phrase>
+      <phrase id="75a5fb39-11f8-4264-b47a-d1cf256ce0e5">Sistema mantém o material disponível por 48 (quarenta e oito) horas após a liberação pelo sistema. [Fonte: Art. 17, §2º.]</phrase>
+      <phrase id="9aa0483d-f992-4612-b31a-408a6370cf7b">Sistema, após as 48 (quarenta e oito) horas, registra a perda do direito do usuário sobre o material reservado quando não foi possível contato por e-mail ou telefone. [Fonte: Art. 17, §3º.]</phrase>
+    </main_flow>
+    <alternative_flow id="babd89a7-c12e-4b8c-8579-fd655f8bcc8f" ext:parent_phrase_id="44394fe0-3ad3-4c3c-9325-b822d1d96160" ext:kind="variation">
+      Variação: Notificação por telefone realizada por funcionário
+      <flow id="31bc0761-046a-4574-8447-4901fb6fa545">Funcionário da biblioteca entra em contato via telefone com o usuário para informar a liberação do material reservado. [Fonte: Art. 17, §2º.]</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="c028080e-9b91-4c81-b314-d04275c47480" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="a109a382-cac3-4ed2-8955-31d1047bfcf3">
+    Cobrar Devolução Atrasada e Multas Pendentes de Empréstimo
+    <main_flow>
+      <phrase id="4c94314e-1bd0-4de4-baa6-c79339872085">Sistema identifica usuários com materiais a serem devolvidos em atraso e/ou multas pendentes. [Fonte: Art. 20.]</phrase>
+      <phrase id="b68d8a11-a80d-4155-b5af-4674b3f158f7">Sistema registra a realização de telefonemas ao usuário, com histórico de resgate. [Fonte: Art. 20, I.]</phrase>
+      <phrase id="2a34b7e3-a66c-456a-ac62-f79c2ccd6f67">Sistema registra o envio de carta por e-mail ao usuário. [Fonte: Art. 20, II.]</phrase>
+      <phrase id="299c9a48-ca97-4dd4-b6eb-87b432e35bf3">Sistema registra o envio de correspondência pelo correio ao endereço fornecido no cadastro do usuário. [Fonte: Art. 20, III.]</phrase>
+    </main_flow>
+    <alternative_flow id="93cb3837-c5f8-4f7a-a273-6e13206b4080" ext:parent_phrase_id="4c94314e-1bd0-4de4-baa6-c79339872085" ext:kind="variation">
+      Variação: Cobrança realizada de forma conjunta ou isolada
+      <flow id="bc497121-e3b4-4efb-8696-8cf6b1fba7cb">Sistema permite executar as providências de cobrança de forma conjunta ou isoladamente entre telefonemas, carta por e-mail e correspondência pelo correio. [Fonte: Art. 20.]</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="a109a382-cac3-4ed2-8955-31d1047bfcf3" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

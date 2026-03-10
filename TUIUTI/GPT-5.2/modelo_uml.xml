@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="dd6b3609-01b6-4a2c-b1b9-cea36088bc77">
+    Realizar Empréstimo Domiciliar de Livro
+    <main_flow>
+      <phrase id="6fbdced8-f5a8-4351-8498-6caf4996b738">Usuário apresenta carteira de identificação e o livro ao atendente para solicitação de empréstimo domiciliar [Fonte: Art. 10, Inc. III; Art. 14, Inc. VII].</phrase>
+      <phrase id="34d9f84d-f1f1-4d75-ab55-8388ebb3635c">Atendente identifica/cadastra o usuário no sistema para aplicação das regras de empréstimo [Fonte: Art. 12; Anexo I].</phrase>
+      <phrase id="080505f1-4062-469d-9e01-1beee3b86adc">Sistema valida que o usuário está enquadrado como: docente; funcionário; discente de graduação matriculado; discente de pós-graduação lato sensu ou stricto sensu matriculado; egresso com situação regular e devidamente cadastrado; ou instituição (conforme Anexo I) [Fonte: Art. 12; Anexo I].</phrase>
+      <phrase id="63b1ad56-699f-4bab-a3fe-a79e07de6861">Sistema valida que o usuário não possui pendências de multas, materiais extraviados e/ou atrasos (condição impeditiva para realizar empréstimo) [Fonte: Art. 18; Art. 14, Inc. IV].</phrase>
+      <phrase id="eb08e0ac-4ba5-4cc4-83e5-a1ecbb68f3c8">Sistema valida que o usuário não excede o limite de 3 registros para empréstimo (Alunos de Graduação) [Fonte: Anexo I - Tabela de Empréstimo (Alunos de Graduação; Quantidade: 3 registros)].</phrase>
+      <phrase id="8a273048-36f8-4a78-bd35-6bc821f73e00">Sistema registra o empréstimo domiciliar do livro com prazo de 7 dias (Alunos de Graduação) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação; Livros: 7 dias)].</phrase>
+      <phrase id="cc41f37e-73fa-4d7e-a6bc-78d43b6ed2fa">Sistema emite comprovante de empréstimo [Fonte: Art. 13, Inc. VI].</phrase>
+    </main_flow>
+    <alternative_flow id="7fed012f-12fc-4bb6-888b-c4b6eafc5bbd" ext:parent_phrase_id="6fbdced8-f5a8-4351-8498-6caf4996b738" ext:kind="alternative">
+      Exceção: Livro classificado como material de consulta interna
+      <flow id="a0cbd3c0-9443-4cac-8b78-10a1ed1d3e10">Sistema identifica que o livro é material de consulta interna (indicada por tarja verde) [Fonte: Art. 21].</flow>
+      <flow id="77aeace7-de83-4d0a-a102-4d8e0f8d9b34">Sistema impede empréstimo domiciliar por se tratar de material de consulta interna disponibilizado apenas para consulta no interior da biblioteca [Fonte: Art. 21].</flow>
+    </alternative_flow>
+    <alternative_flow id="cebbc332-3026-49ab-8b64-43ea7f12a778" ext:parent_phrase_id="63b1ad56-699f-4bab-a3fe-a79e07de6861" ext:kind="alternative">
+      Exceção: Usuário possui pendências (multas, extravio ou atraso)
+      <flow id="9f1f4a1d-1b11-4a86-9382-a6ca24a87935">Sistema identifica pendências de multas, materiais extraviados e/ou atrasos [Fonte: Art. 18].</flow>
+      <flow id="189a0774-24c9-4b4a-852c-d5e47fb359c0">Sistema bloqueia a realização do empréstimo enquanto houver pendências [Fonte: Art. 18; Art. 14, Inc. IV].</flow>
+    </alternative_flow>
+    <alternative_flow id="30438667-1e9a-442e-a447-bdc354519c3c" ext:parent_phrase_id="eb08e0ac-4ba5-4cc4-83e5-a1ecbb68f3c8" ext:kind="alternative">
+      Exceção: Limite de registros excedido
+      <flow id="7bcaa8d4-af4a-4b3f-8e1c-9bd055e51f88">Sistema identifica que o usuário excede o limite de registros aplicável ao seu tipo [Fonte: Anexo I].</flow>
+      <flow id="2f2c3eb9-e1c1-4940-af67-a68ff1418267">Sistema nega o empréstimo por exceder a quantidade permitida [Fonte: Anexo I].</flow>
+    </alternative_flow>
+    <alternative_flow id="379a0042-9808-4a68-bdc6-23998cabff5c" ext:parent_phrase_id="6fbdced8-f5a8-4351-8498-6caf4996b738" ext:kind="alternative">
+      Exceção: Retirada por terceiro sem tratamento excepcional/sem autorização protocolada
+      <flow id="3ce588c7-a65a-44d2-8258-4e7e9d0f2e08">Sistema identifica tentativa de retirada por terceiro sem enquadramento em tratamento excepcional com autorização protocolada [Fonte: Art. 15, Inc. II; Art. 13, Parágrafo único].</flow>
+      <flow id="9d7969c0-0307-49a3-9a5e-1153f572e56e">Sistema bloqueia o empréstimo por vedação de retirada por terceiros [Fonte: Art. 15, Inc. II].</flow>
+    </alternative_flow>
+    <alternative_flow id="26e86042-e73f-459b-8629-602df4147a9d" ext:parent_phrase_id="eb08e0ac-4ba5-4cc4-83e5-a1ecbb68f3c8" ext:kind="variation">
+      Variação: Alunos de Graduação Concluintes
+      <flow id="6b537588-7128-42f6-9a25-42be11fb9fcc">Sistema valida que o usuário não excede o limite de 5 registros para empréstimo (Alunos de Graduação Concluintes) [Fonte: Anexo I - Tabela de Empréstimo (Alunos de Graduação Concluintes; Quantidade: 5 registros)].</flow>
+      <flow id="c6c0de44-c1ec-4f4c-bb78-af226cf268ab">Sistema registra o empréstimo domiciliar do livro com prazo de 7 dias (Alunos de Graduação Concluintes) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação Concluintes; Livros: 7 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="535d40f1-895d-4c4a-a8cd-e4a05b790237" ext:parent_phrase_id="eb08e0ac-4ba5-4cc4-83e5-a1ecbb68f3c8" ext:kind="variation">
+      Variação: Alunos de Especialização
+      <flow id="d4014524-9d64-4f19-9817-c0d3a1bba934">Sistema valida que o usuário não excede o limite de 3 registros para empréstimo (Alunos de Especialização) [Fonte: Anexo I - Tabela de Empréstimo (Alunos de Especialização; Quantidade: 3 registros)].</flow>
+      <flow id="c2bd0394-e898-460d-aa79-d44671d924d1">Sistema registra o empréstimo domiciliar do livro com prazo de 15 dias (Alunos de Especialização) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Especialização; Livros: 15 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="d059b81a-ef28-4546-81db-84ae1c11bfdc" ext:parent_phrase_id="eb08e0ac-4ba5-4cc4-83e5-a1ecbb68f3c8" ext:kind="variation">
+      Variação: Alunos de Mestrado
+      <flow id="72df39cc-def0-425a-8c22-39a2dd237b46">Sistema valida que o usuário não excede o limite de 8 registros para empréstimo (Alunos de Mestrado) [Fonte: Anexo I - Tabela de Empréstimo (Alunos de Mestrado; Quantidade: 8 registros)].</flow>
+      <flow id="a1d4a630-a86c-4b45-bea0-d16a7e38c450">Sistema registra o empréstimo domiciliar do livro com prazo de 15 dias (Alunos de Mestrado) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Mestrado; Livros: 15 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="fbf9d9f4-0ef1-40ae-a318-257b2d6ed3d7" ext:parent_phrase_id="eb08e0ac-4ba5-4cc4-83e5-a1ecbb68f3c8" ext:kind="variation">
+      Variação: Alunos de Doutorado
+      <flow id="17aca35b-4018-4267-a5b0-08c831a71c4c">Sistema valida que o usuário não excede o limite de 8 registros para empréstimo (Alunos de Doutorado) [Fonte: Anexo I - Tabela de Empréstimo (Alunos de Doutorado; Quantidade: 8 registros)].</flow>
+      <flow id="a81a4da5-d452-4c43-abc5-1277893e3262">Sistema registra o empréstimo domiciliar do livro com prazo de 15 dias (Alunos de Doutorado) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Doutorado; Livros: 15 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="2ba2a865-1971-47a1-959c-cdf2096045c3" ext:parent_phrase_id="eb08e0ac-4ba5-4cc4-83e5-a1ecbb68f3c8" ext:kind="variation">
+      Variação: Ex-Alunos
+      <flow id="2a5ca30a-b8fa-437c-83dd-51a826c17569">Sistema valida que o usuário não excede o limite de 3 registros para empréstimo (Ex-Alunos) [Fonte: Anexo I - Tabela de Empréstimo (Ex-Alunos; Quantidade: 3 registros)].</flow>
+      <flow id="8b1fc32f-42f5-45bf-98a8-bcaec858abe9">Sistema registra o empréstimo domiciliar do livro com prazo de 7 dias (Ex-Alunos) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Ex-Alunos; Livros: 7 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="e73de106-4238-4028-aaeb-fe07087f40cf" ext:parent_phrase_id="eb08e0ac-4ba5-4cc4-83e5-a1ecbb68f3c8" ext:kind="variation">
+      Variação: Funcionários
+      <flow id="25c3693a-f91e-4791-ae94-8ab8f5752eef">Sistema valida que o usuário não excede o limite de 3 registros para empréstimo (Funcionários) [Fonte: Anexo I - Tabela de Empréstimo (Funcionários; Quantidade: 3 registros)].</flow>
+      <flow id="73f637b7-a0f4-4dd9-8bad-ec245236e00b">Sistema registra o empréstimo domiciliar do livro com prazo de 7 dias (Funcionários) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Funcionários; Livros: 7 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="c5715044-9d7f-46e6-8c03-aa0dc9b8813c" ext:parent_phrase_id="eb08e0ac-4ba5-4cc4-83e5-a1ecbb68f3c8" ext:kind="variation">
+      Variação: Professores
+      <flow id="31eb4e8b-27d2-4cb4-922b-1068486f2ca0">Sistema valida que o usuário não excede o limite de 5 registros para empréstimo (Professores) [Fonte: Anexo I - Tabela de Empréstimo (Professores; Quantidade: 5 registros)].</flow>
+      <flow id="7cc29943-0f17-489a-a0a9-5730980b17a1">Sistema registra o empréstimo domiciliar do livro com prazo de 15 dias (Professores) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Professores; Livros: 15 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="2cbb07be-e60f-4703-8607-36b80b40cf79" ext:parent_phrase_id="eb08e0ac-4ba5-4cc4-83e5-a1ecbb68f3c8" ext:kind="variation">
+      Variação: Instituições
+      <flow id="f823bac2-1c28-4b63-b16b-e675232ddc21">Sistema valida que o usuário não excede o limite de 3 registros para empréstimo (Instituições) [Fonte: Anexo I - Tabela de Empréstimo (Instituições; Quantidade: 3 registros)].</flow>
+      <flow id="028e563a-2675-4285-a2ba-10b07e4f23a1">Sistema registra o empréstimo domiciliar do livro com prazo de 7 dias (Instituições) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Instituições; Livros: 7 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="d30b6516-3be3-4e49-a3e8-591f80f75a40" ext:parent_phrase_id="6fbdced8-f5a8-4351-8498-6caf4996b738" ext:kind="variation">
+      Variação: Usuário em tratamento excepcional com retirada por terceiro
+      <flow id="c156997c-31a1-4744-a655-f714bd76b9f2">Atendente registra no sistema a autorização protocolada do usuário em tratamento excepcional para retirada por terceiro [Fonte: Art. 13, Parágrafo único].</flow>
+      <flow id="52792de0-871b-4c63-a678-19767da50efa">Terceiro designado apresenta documento de identidade no ato do empréstimo [Fonte: Art. 13, Parágrafo único].</flow>
+      <flow id="31c27645-7c34-4004-9726-194c92c116f6">Sistema permite a retirada do material por terceiro para usuário em tratamento excepcional [Fonte: Art. 13, Parágrafo único; Art. 15, Inc. II].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="dd6b3609-01b6-4a2c-b1b9-cea36088bc77" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="e937727a-5bd3-4826-b741-402bfd6be686">
+    Renovar Empréstimo Domiciliar de Livro
+    <main_flow>
+      <phrase id="2dcdac27-a8f4-4ede-adbe-6056daae0d75">Usuário solicita a renovação do empréstimo domiciliar de livro [Fonte: Art. 13, Inc. IV].</phrase>
+      <phrase id="f7916ef8-add5-4eed-b93c-bd9d1335072a">Sistema valida que o usuário não possui pendências de multas e/ou atrasos antes de permitir a renovação [Fonte: Art. 14, Inc. IV; Art. 18].</phrase>
+      <phrase id="d8440335-2115-436c-9862-f7299f963027">Sistema registra a renovação do empréstimo de livro aplicando o prazo de 7 dias (Alunos de Graduação) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação; Livros: 7 dias)].</phrase>
+      <phrase id="46fb9b1f-a5aa-4f63-814f-ceed29364373">Sistema emite comprovante de empréstimo atualizado ao usuário [Fonte: Art. 13, Inc. VI].</phrase>
+    </main_flow>
+    <alternative_flow id="9c6c1c3d-ba3d-4f87-b62a-1444eab3d819" ext:parent_phrase_id="f7916ef8-add5-4eed-b93c-bd9d1335072a" ext:kind="alternative">
+      Exceção: Usuário possui pendências (multas, extravio ou atraso)
+      <flow id="363dd60d-b31c-4b11-bad4-b07189247e54">Sistema identifica pendências que impedem renovação (multas e/ou atrasos) [Fonte: Art. 14, Inc. IV; Art. 18].</flow>
+      <flow id="ad46c061-ae41-44a8-bf91-a9339356f9c0">Sistema bloqueia a renovação enquanto houver pendências [Fonte: Art. 14, Inc. IV; Art. 18].</flow>
+    </alternative_flow>
+    <alternative_flow id="23194eb4-b9bf-4e62-b7df-519d0fc57779" ext:parent_phrase_id="d8440335-2115-436c-9862-f7299f963027" ext:kind="variation">
+      Variação: Alunos de Graduação Concluintes
+      <flow id="2c218240-156c-4b3a-8ba3-bd2026d49435">Sistema registra a renovação do empréstimo de livro aplicando o prazo de 7 dias (Alunos de Graduação Concluintes) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação Concluintes; Livros: 7 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="6ecc8455-5f46-4425-b2cc-65824f6490b9" ext:parent_phrase_id="d8440335-2115-436c-9862-f7299f963027" ext:kind="variation">
+      Variação: Alunos de Especialização
+      <flow id="7da71585-c5b5-4a9d-87e7-d5df6208e110">Sistema registra a renovação do empréstimo de livro aplicando o prazo de 15 dias (Alunos de Especialização) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Especialização; Livros: 15 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="c11ef50a-9d6f-4909-9304-ed31315d9648" ext:parent_phrase_id="d8440335-2115-436c-9862-f7299f963027" ext:kind="variation">
+      Variação: Alunos de Mestrado
+      <flow id="851e9141-034f-4d8e-a699-d7713536a299">Sistema registra a renovação do empréstimo de livro aplicando o prazo de 15 dias (Alunos de Mestrado) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Mestrado; Livros: 15 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="33e9130e-dcda-405b-a9b2-abaaf6847584" ext:parent_phrase_id="d8440335-2115-436c-9862-f7299f963027" ext:kind="variation">
+      Variação: Alunos de Doutorado
+      <flow id="3f2589d6-2f4a-4416-975c-1aa74cf94499">Sistema registra a renovação do empréstimo de livro aplicando o prazo de 15 dias (Alunos de Doutorado) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Doutorado; Livros: 15 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="fb51f480-5817-4d5c-b10d-e0e33733f19f" ext:parent_phrase_id="d8440335-2115-436c-9862-f7299f963027" ext:kind="variation">
+      Variação: Ex-Alunos
+      <flow id="b1cdf1a8-1803-47a4-969e-518eaf3e03a3">Sistema registra a renovação do empréstimo de livro aplicando o prazo de 7 dias (Ex-Alunos) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Ex-Alunos; Livros: 7 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="453e6563-62d1-4014-b441-d343a60eec6f" ext:parent_phrase_id="d8440335-2115-436c-9862-f7299f963027" ext:kind="variation">
+      Variação: Funcionários
+      <flow id="bccea3ec-e195-4330-aa6a-93d47797518d">Sistema registra a renovação do empréstimo de livro aplicando o prazo de 7 dias (Funcionários) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Funcionários; Livros: 7 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="ad32854a-2259-4a5d-9474-3e0fcdb53119" ext:parent_phrase_id="d8440335-2115-436c-9862-f7299f963027" ext:kind="variation">
+      Variação: Professores
+      <flow id="07cbcb4d-b942-4f41-9911-ad06ca3c165b">Sistema registra a renovação do empréstimo de livro aplicando o prazo de 15 dias (Professores) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Professores; Livros: 15 dias)].</flow>
+    </alternative_flow>
+    <alternative_flow id="bd8cbe38-75b3-4463-a1bd-4985909e2fdb" ext:parent_phrase_id="d8440335-2115-436c-9862-f7299f963027" ext:kind="variation">
+      Variação: Instituições
+      <flow id="4f47c40b-971a-4b4c-b15f-a28fdb23d5a2">Sistema registra a renovação do empréstimo de livro aplicando o prazo de 7 dias (Instituições) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Instituições; Livros: 7 dias)].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="e937727a-5bd3-4826-b741-402bfd6be686" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="fe18e0db-e468-4ef5-aab9-8651a005a1e5">
+    Registrar Devolução de Livro
+    <main_flow>
+      <phrase id="86b7bacf-2acb-43cd-a9c5-95617611b56c">Usuário devolve o livro na biblioteca para registro no sistema [Fonte: Art. 14, Inc. II].</phrase>
+      <phrase id="b521a5d2-44a3-4995-aca4-dff334a7f3ea">Atendente registra a devolução do livro no sistema [Fonte: Art. 14, Inc. II].</phrase>
+      <phrase id="ccbbab8e-58f2-4e91-9ac3-504d4071111f">Sistema emite comprovante de devolução ao usuário [Fonte: Art. 13, Inc. VII; Art. 14, Inc. II].</phrase>
+    </main_flow>
+    <alternative_flow id="eb0fb272-a31e-49c2-8d0f-ab33b50487a7" ext:parent_phrase_id="b521a5d2-44a3-4995-aca4-dff334a7f3ea" ext:kind="alternative">
+      Exceção: Devolução em atraso (sujeita a multa)
+      <flow id="bda076a7-4ed6-47ad-b223-b8f0646c8c03">Sistema identifica que a devolução ocorreu com atraso e registra a sujeição do usuário ao pagamento de multa [Fonte: Art. 16].</flow>
+      <flow id="5d329366-9aff-44b7-8d37-1147427c3e9a">Sistema registra pendência que impede novos empréstimos até regularização [Fonte: Art. 18].</flow>
+    </alternative_flow>
+    <alternative_flow id="4c503111-7047-4ed1-a24e-58c745e5dacb" ext:parent_phrase_id="86b7bacf-2acb-43cd-a9c5-95617611b56c" ext:kind="alternative">
+      Exceção: Extravio ou dano do livro
+      <flow id="db8c64e4-47cd-4684-802d-d8ce64b3a142">Sistema registra ocorrência de extravio ou dano do material bibliográfico [Fonte: Art. 17].</flow>
+      <flow id="6e40fa48-8325-4e61-9d68-9a8707767b15">Sistema exige reposição de obra de mesmo título, edição e ano [Fonte: Art. 17].</flow>
+      <flow id="92ad559e-a482-4189-b5f6-4554e33d791e">Sistema registra que a impossibilidade de reposição implica ressarcimento financeiro com valor definido pela PROAD [Fonte: Art. 17, Parágrafo único].</flow>
+      <flow id="25bb2b10-6685-46ff-8b2c-f534737dc80b">Sistema impede novos empréstimos enquanto houver pendência relacionada a material extraviado/danificado [Fonte: Art. 18].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="fe18e0db-e468-4ef5-aab9-8651a005a1e5" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="083a9d52-d2ae-475b-8c06-d112cecd1532">
+    Realizar Empréstimo Especial de Livro de Consulta Interna
+    <main_flow>
+      <phrase id="485154a1-c5e0-4afc-9f12-a2f45ca10d9d">Atendente seleciona livro identificado como material de consulta interna (tarja verde) para empréstimo especial [Fonte: Art. 21; Anexo I (observação sobre consulta interna)].</phrase>
+      <phrase id="60f35638-e4de-4f62-8362-31f292257d86">Sistema valida que o usuário não excede o limite de 10 registros para empréstimo especial de materiais de consulta interna [Fonte: Anexo I (observação: &quot;10 registros&quot;)].</phrase>
+      <phrase id="0fe858e3-bcec-489e-8b90-7a23f5542cc4">Sistema registra o empréstimo especial com devolução até as 22h do mesmo dia [Fonte: Anexo I (observação: &quot;devolver até as 22h do mesmo dia&quot;)].</phrase>
+      <phrase id="3be01cd0-3433-4d97-9b2c-e32cf59ad6af">Sistema emite comprovante de empréstimo [Fonte: Art. 13, Inc. VI].</phrase>
+    </main_flow>
+    <alternative_flow id="4a5ab9dc-a151-4980-bc31-febcfcb63cb9" ext:parent_phrase_id="60f35638-e4de-4f62-8362-31f292257d86" ext:kind="alternative">
+      Exceção: Limite de 10 registros excedido
+      <flow id="388bcfd3-4fd4-4cd1-be28-17c6a4b2f497">Sistema identifica que o usuário excede o limite de 10 registros para consulta interna em empréstimo especial [Fonte: Anexo I (observação: &quot;10 registros&quot;)].</flow>
+      <flow id="634c8bd0-75e4-4dfa-ab72-8eebb2cd9ad2">Sistema nega o empréstimo especial por exceder a quantidade permitida [Fonte: Anexo I (observação: &quot;10 registros&quot;)].</flow>
+    </alternative_flow>
+    <alternative_flow id="388d22a9-2930-479f-9bc8-89535fcdce59" ext:parent_phrase_id="0fe858e3-bcec-489e-8b90-7a23f5542cc4" ext:kind="alternative">
+      Exceção: Devolução após a data e horário estipulados no empréstimo especial
+      <flow id="48c6ec04-4d6c-46a6-ad36-2e08b5f3a762">Sistema identifica devolução do empréstimo especial após a data e horário estipulados [Fonte: Art. 14, Inc. III].</flow>
+      <flow id="4ed7cc36-0f49-4fcc-9e69-8c75535f1a67">Sistema registra sujeição do usuário à multa diária (tabela definida pela PROAD e disponível na página da UTP) [Fonte: Art. 14, Inc. III].</flow>
+      <flow id="f4c1b94f-d2b2-452d-9dbd-ecf6c7a51cdc">Sistema registra pendência que impede novos empréstimos até regularização [Fonte: Art. 18; Art. 14, Inc. IV].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="083a9d52-d2ae-475b-8c06-d112cecd1532" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

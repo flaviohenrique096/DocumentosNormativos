@@ -1,0 +1,408 @@
+{
+  "useCases": [
+    {
+      "name": "Realizar Empréstimo de Livros",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita o empréstimo de 1 a 3 livros, identificando os exemplares desejados, estando com cadastro ativo na Biblioteca [Fonte: Art. 15; Art. 16].",
+          "source": "Art. 15; Art. 16",
+          "generatedId": "b97ce023-62ea-4ca8-8217-2d31280d2cb5"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que o cadastro do usuário está ativo para habilitar o empréstimo [Fonte: Art. 15].",
+          "source": "Art. 15",
+          "generatedId": "6e20b546-0818-41b1-81c0-4f5021f77f50"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema valida que o usuário não possui restrições decorrentes de violações de quaisquer disposições do regimento interno, condição impeditiva para empréstimo [Fonte: Art. 15].",
+          "source": "Art. 15",
+          "generatedId": "09d9e465-71d1-4cf1-bf32-b7286e3fe207"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema valida que a quantidade total de livros em empréstimo simultâneo para o usuário (incluindo o novo pedido) não excede 3 (três) livros [Fonte: Art. 16].",
+          "source": "Art. 16",
+          "generatedId": "9460635c-e2ce-469c-86be-6d53903a27ff"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Sistema registra o empréstimo dos livros e define o prazo de devolução de cada exemplar para o período máximo de 8 (oito) dias corridos [Fonte: Art. 16].",
+          "source": "Art. 16",
+          "generatedId": "c52efa32-ced7-47e4-8fd8-619569588cdf"
+        },
+        {
+          "stepIndex": 6,
+          "text": "Sistema efetiva o empréstimo sem cobrança de taxa pelo uso do serviço oferecido pela Biblioteca [Fonte: Art. 7].",
+          "source": "Art. 7",
+          "generatedId": "a443f83f-ab86-46e5-bc39-c4d9e55cb26f"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Menor de 12 anos desacompanhado de pais ou responsáveis",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema/atendimento identifica que o usuário é menor de 12 anos e não está acompanhado de pais ou responsáveis legais para adentrar e permanecer na Biblioteca [Fonte: Art. 11].",
+              "source": "Art. 11",
+              "generatedId": "82854a4a-a20d-4404-aab2-230037900075"
+            },
+            {
+              "text": "Sistema/atendimento impede a continuidade do atendimento de empréstimo enquanto não houver acompanhamento por pais ou responsáveis legais [Fonte: Art. 11].",
+              "source": "Art. 11",
+              "generatedId": "311c4163-2138-4581-ad48-a4cb8abda603"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Cadastro não está ativo",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o usuário não possui cadastro ativo na Biblioteca, condição necessária para empréstimo [Fonte: Art. 15].",
+              "source": "Art. 15",
+              "generatedId": "10a7d97c-a101-40f8-898b-9f06d075ceb8"
+            },
+            {
+              "text": "Sistema nega o empréstimo por ausência de cadastro ativo [Fonte: Art. 15].",
+              "source": "Art. 15",
+              "generatedId": "ee6623d7-b787-45be-9960-00d127014c6b"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Usuário possui restrições decorrentes de violações do regimento",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica a existência de restrições decorrentes de violações de disposições do regimento interno [Fonte: Art. 15].",
+              "source": "Art. 15",
+              "generatedId": "5d1c5e0e-6a3a-4143-a465-4b39d5122e20"
+            },
+            {
+              "text": "Sistema nega o empréstimo enquanto persistirem as restrições [Fonte: Art. 15].",
+              "source": "Art. 15",
+              "generatedId": "3276da20-b6ad-479d-ae0b-4dce578e2314"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Limite de 3 livros simultâneos excedido",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que a operação resultaria em mais de 3 (três) livros emprestados simultaneamente pelo usuário [Fonte: Art. 16].",
+              "source": "Art. 16",
+              "generatedId": "1336f563-3868-41d3-9b5f-f3b20c95d209"
+            },
+            {
+              "text": "Sistema nega o empréstimo de forma a manter o limite de até 3 (três) livros por vez [Fonte: Art. 16].",
+              "source": "Art. 16",
+              "generatedId": "66a101c9-6291-4253-8e55-ce2b0e89a155"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Renovar Empréstimo de Livros",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita a renovação de um empréstimo de livro [Fonte: Art. 17].",
+          "source": "Art. 17",
+          "generatedId": "5aaa4c40-e4d1-49b4-901a-00b2db45b24a"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que o empréstimo do livro possui quantidade de renovações realizadas inferior a 2 (duas) [Fonte: Art. 17].",
+          "source": "Art. 17",
+          "generatedId": "88029717-1d57-431e-9429-1d9ce69ac81b"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra a renovação e prorroga o empréstimo pelo mesmo prazo do empréstimo original (8 (oito) dias corridos) [Fonte: Art. 16; Art. 17].",
+          "source": "Art. 16; Art. 17",
+          "generatedId": "68ca1198-45e8-45f7-8f4e-d0f611e64552"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Limite de 2 renovações atingido",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o empréstimo já foi renovado 2 (duas) vezes [Fonte: Art. 17].",
+              "source": "Art. 17",
+              "generatedId": "455cd6a7-c258-4448-8fff-05d77af1c49b"
+            },
+            {
+              "text": "Sistema nega a renovação por exceder o limite de 2 (duas) renovações permitido [Fonte: Art. 17].",
+              "source": "Art. 17",
+              "generatedId": "9f28fe72-fa1d-4cf9-ad04-2394a2084189"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Registrar Devolução de Livros Emprestados",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário devolve o(s) livro(s) emprestado(s) para encerramento do empréstimo [Fonte: Art. 18].",
+          "source": "Art. 18",
+          "generatedId": "b1e97ccf-abed-4ba9-9b4d-4169d7794b54"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema registra a devolução do(s) livro(s) e realiza conferência do estado do material em relação à condição em que foi entregue [Fonte: Art. 18].",
+          "source": "Art. 18",
+          "generatedId": "6ece24c3-3169-434f-933a-9a5bebdc716b"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema encerra o empréstimo quando o material é devolvido sem quaisquer danos [Fonte: Art. 18].",
+          "source": "Art. 18",
+          "generatedId": "68fe578a-b3aa-4df3-8bbe-f2e176332881"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Livro devolvido com danos",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema registra que o material foi devolvido com danos, em desconformidade com a exigência de devolução nas mesmas condições em que foi entregue [Fonte: Art. 18].",
+              "source": "Art. 18",
+              "generatedId": "79fb3f57-9a6b-4a06-b252-6b2fce6f26ed"
+            },
+            {
+              "text": "Sistema aplica restrição de empréstimos ao usuário em decorrência dos danos e registra a ocorrência para aplicação de outras penalidades cabíveis [Fonte: Art. 18].",
+              "source": "Art. 18",
+              "generatedId": "182313f4-6e49-4d4f-ba76-93862fb9beaf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cancelar Cadastro por Não Devolução de Livro Emprestado",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Administração identifica ocorrência de não devolução de material emprestado (livro) [Fonte: Art. 19].",
+          "source": "Art. 19",
+          "generatedId": "82f1bf3f-b022-4e9f-b772-be9916bdeebc"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Administração solicita ao sistema o cancelamento do cadastro do usuário em decorrência da não devolução [Fonte: Art. 19].",
+          "source": "Art. 19",
+          "generatedId": "3c30bcad-412a-4dce-97ea-620d9bb0cadb"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema cancela o cadastro do usuário, registrando o cancelamento associado à ocorrência de não devolução [Fonte: Art. 19].",
+          "source": "Art. 19",
+          "generatedId": "4c212370-e2a9-4742-b448-1e9265717e55"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Variação: Administração decide não cancelar o cadastro",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Administração não solicita o cancelamento, considerando que a não devolução poderá (não obrigatoriamente) implicar cancelamento do cadastro [Fonte: Art. 19].",
+              "source": "Art. 19",
+              "generatedId": "02619125-c57f-4b30-8af9-fbe68929b81a"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "GAP_01",
+      "context": "Condição de elegibilidade para empréstimo (cadastro ativo) [Art. 15]",
+      "affirmation": "O empréstimo é facultado aos usuários com cadastro ativo na Biblioteca.",
+      "question": "Quais são os critérios objetivos para um cadastro ser considerado 'ativo' (ex.: documentação exigida, prazo de validade do cadastro, necessidade de atualização periódica)?",
+      "expected_type": "text",
+      "suggested_location": "Capítulo/Seção de Cadastro de Usuários (não presente no trecho lido) ou Anexo de procedimentos"
+    },
+    {
+      "id": "GAP_02",
+      "context": "Condição impeditiva para empréstimo (restrições por violações) [Art. 15]",
+      "affirmation": "Usuários com restrições decorrentes de violações de disposições do regimento interno não podem realizar empréstimo.",
+      "question": "Quais violações geram 'restrições' para empréstimo e quais são os critérios objetivos (tipo de restrição, duração, forma de registro e retirada da restrição)?",
+      "expected_type": "enum",
+      "suggested_location": "Capítulo X (Sanções) e/ou seção específica de penalidades de empréstimo (não detalhada no trecho lido)"
+    },
+    {
+      "id": "GAP_03",
+      "context": "Penalidade por devolução com danos (restrição de empréstimos e outras penalidades) [Art. 18]",
+      "affirmation": "A devolução com quaisquer danos sujeita o usuário à restrição de empréstimos e outras penalidades cabíveis.",
+      "question": "Qual é a restrição de empréstimos aplicável em caso de dano (duração em dias, condições de liberação) e quais são as 'outras penalidades' previstas (ex.: reposição do exemplar, ressarcimento, multa)?",
+      "expected_type": "text",
+      "suggested_location": "Capítulo X (Sanções), Anexo/Tabela de penalidades ou norma complementar"
+    },
+    {
+      "id": "GAP_04",
+      "context": "Cancelamento do cadastro por não devolução [Art. 19]",
+      "affirmation": "A não devolução de materiais emprestados poderá implicar no cancelamento do cadastro.",
+      "question": "Em que condição temporal/objetiva a situação passa a ser considerada 'não devolução' (ex.: imediatamente após a data limite, após X dias de atraso) e o cancelamento é automático ou depende de decisão administrativa?",
+      "expected_type": "duration",
+      "suggested_location": "Procedimentos do setor de empréstimo, capítulo específico de empréstimo (Cap. V) ou ato normativo complementar"
+    },
+    {
+      "id": "GAP_05",
+      "context": "Regras operacionais de renovação (janela/condições) [Art. 17]",
+      "affirmation": "O empréstimo poderá ser renovado 2 vezes pelo mesmo prazo.",
+      "question": "A renovação pode ser solicitada após o vencimento ou somente antes da data limite de devolução? Existe alguma condição adicional para permitir/bloquear renovação?",
+      "expected_type": "text",
+      "suggested_location": "Capítulo V (Empréstimo) em itens não incluídos no trecho ou norma/procedimento interno do setor de empréstimo"
+    }
+  ],
+  "ambiguous_info": [
+    {
+      "id": "AMB_01",
+      "context": "Restrição por violações como condição impeditiva de empréstimo [Art. 15]",
+      "issue": "Condição incompleta/vaga: o texto não define quais 'restrições' são, como são geradas, duração, nem quais violações as disparam.",
+      "question": "Quais são os tipos de restrição relacionados a empréstimo e quais regras objetivas determinam sua aplicação e duração?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo de Livros"
+      ]
+    },
+    {
+      "id": "AMB_02",
+      "context": "Condição do material na devolução ('mesmas condições', 'quaisquer danos') [Art. 18]",
+      "issue": "Termos subjetivos: 'mesmas condições' e 'quaisquer danos' dependem de critério de avaliação não definido (o que é dano, quem avalia, como registrar divergências).",
+      "question": "Qual é o critério objetivo de avaliação do estado do livro na devolução (checklist, níveis de dano, responsável pela avaliação)?",
+      "impacted_use_cases": [
+        "Registrar Devolução de Livros Emprestados"
+      ]
+    },
+    {
+      "id": "AMB_03",
+      "context": "Cancelamento do cadastro por não devolução ('poderá implicar') [Art. 19]",
+      "issue": "Discricionariedade/condição incompleta: o cancelamento do cadastro é facultativo ('poderá'), sem critérios de quando deve ocorrer.",
+      "question": "Quais critérios determinam quando a não devolução resultará em cancelamento do cadastro (sempre, após tentativas, após X dias, por decisão administrativa)?",
+      "impacted_use_cases": [
+        "Cancelar Cadastro por Não Devolução de Livro Emprestado",
+        "Realizar Empréstimo de Livros"
+      ]
+    },
+    {
+      "id": "AMB_04",
+      "context": "Sanção por reincidência (30/60/90 dias) [Art. 32, II]",
+      "issue": "Condição incompleta: há faixas de prazo (30, 60 ou 90 dias) sem critério de seleção e sem definição do que caracteriza 'reincidência' (janela temporal e tipo de infração).",
+      "question": "Como definir reincidência e quais critérios determinam a escolha entre 30, 60 ou 90 dias de restrição de acesso?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo de Livros"
+      ]
+    },
+    {
+      "id": "AMB_05",
+      "context": "Impedimento por danos ao patrimônio com prazo indeterminado [Art. 33]",
+      "issue": "Termo vago/indeterminado: 'prazo indeterminado' sem critérios de revisão, duração máxima, nem processo de reabilitação.",
+      "question": "Quais condições permitem revisar/encerrar impedimento de acesso por prazo indeterminado e como isso se reflete em restrições de empréstimo?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo de Livros"
+      ]
+    }
+  ],
+  "extracted_rules": [
+    {
+      "rule_id": "RULE_01",
+      "name": "Limite de livros emprestados por usuário (simultâneo)",
+      "value": 3,
+      "unit": "books",
+      "condition": "Por usuário, por vez (empréstimos simultâneos)",
+      "source": "Art. 16"
+    },
+    {
+      "rule_id": "RULE_02",
+      "name": "Prazo máximo do empréstimo de livro",
+      "value": 8,
+      "unit": "days",
+      "condition": "Dias corridos por empréstimo",
+      "source": "Art. 16"
+    },
+    {
+      "rule_id": "RULE_03",
+      "name": "Quantidade máxima de renovações do empréstimo",
+      "value": 2,
+      "unit": "renewals",
+      "condition": "Por empréstimo",
+      "source": "Art. 17"
+    },
+    {
+      "rule_id": "RULE_04",
+      "name": "Prazo por renovação (mesmo prazo do empréstimo)",
+      "value": 8,
+      "unit": "days",
+      "condition": "Dias corridos, por renovação, aplicável até 2 renovações",
+      "source": "Art. 16; Art. 17"
+    },
+    {
+      "rule_id": "RULE_05",
+      "name": "Prazo total máximo se renovado duas vezes",
+      "value": 24,
+      "unit": "days",
+      "condition": "8 dias corridos (empréstimo) + 2 renovações de 8 dias corridos cada",
+      "source": "Art. 16; Art. 17"
+    },
+    {
+      "rule_id": "RULE_06",
+      "name": "Cobrança de taxa por uso de serviços (empréstimo incluído) - proibida",
+      "value": 0,
+      "unit": "BRL",
+      "condition": "Vedada a cobrança de qualquer taxa para utilização dos serviços oferecidos; exceção apenas para eventos específicos autorizados",
+      "source": "Art. 7"
+    },
+    {
+      "rule_id": "RULE_07",
+      "name": "Idade-limite para exigência de acompanhamento na Biblioteca",
+      "value": 12,
+      "unit": "years",
+      "condition": "Menores de 12 anos devem estar acompanhados de pais ou responsáveis legais para adentrar e permanecer",
+      "source": "Art. 11"
+    },
+    {
+      "rule_id": "RULE_08",
+      "name": "Prazos possíveis de restrição de acesso em caso de reincidência",
+      "value": 30,
+      "unit": "days",
+      "condition": "Em caso de reincidência: restrição ao acesso por prazo determinado (valores possíveis: 30, 60 ou 90 dias)",
+      "source": "Art. 32, II"
+    },
+    {
+      "rule_id": "RULE_09",
+      "name": "Prazos possíveis de restrição de acesso em caso de reincidência (opção 60 dias)",
+      "value": 60,
+      "unit": "days",
+      "condition": "Em caso de reincidência: restrição ao acesso por prazo determinado (valores possíveis: 30, 60 ou 90 dias)",
+      "source": "Art. 32, II"
+    },
+    {
+      "rule_id": "RULE_10",
+      "name": "Prazos possíveis de restrição de acesso em caso de reincidência (opção 90 dias)",
+      "value": 90,
+      "unit": "days",
+      "condition": "Em caso de reincidência: restrição ao acesso por prazo determinado (valores possíveis: 30, 60 ou 90 dias)",
+      "source": "Art. 32, II"
+    }
+  ]
+}

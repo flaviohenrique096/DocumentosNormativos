@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audit_report date="2026-02-24T16:18:00.908Z">
+  <status>HAS_FINDINGS</status>
+  <counts gaps="2" ambiguities="4"/>
+  <gaps>
+    <gap_item id="GAP_01">
+      <context>Multa diária por atraso na devolução de material (inclui sábados, domingos e feriados) [Fonte: 14.1; 14.1.1].</context>
+      <technical_finding>O regulamento estabelece multa diária por atraso na devolução e informa que os valores constam na Tabela de Arrecadação da UTFPR aprovada pelo COUNI, mas o valor numérico não está presente no trecho fornecido.</technical_finding>
+      <client_question>Qual é o valor da multa diária por atraso na devolução de livros (e se há valores diferentes por categoria de usuário, tipo de material ou faixa de dias)?</client_question>
+      <expected_type>money</expected_type>
+      <suggested_location>Tabela de Arrecadação da UTFPR (aprovada pelo COUNI) citada no Art. 14.1.1</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_02">
+      <context>Custos/taxa de envio para empréstimo e devolução em EEB entre municípios [Fonte: 9.1.2].</context>
+      <technical_finding>O regulamento determina que os custos de taxa de envio para empréstimo e devolução são de responsabilidade do usuário solicitante, mas não informa valores nem critérios de cálculo.</technical_finding>
+      <client_question>Quais são os valores/forma de cálculo e as condições de cobrança da taxa de envio (por peso, distância, transportadora, etc.) para empréstimo e devolução no EEB entre municípios?</client_question>
+      <expected_type>money</expected_type>
+      <suggested_location>Procedimento/Norma operacional de EEB ou tabela de taxas associada ao serviço de envio (não incluída no trecho)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+  </gaps>
+  <ambiguities>
+    <amb_item id="AMB_01">
+      <context>Referência cruzada de item para empréstimo a outras instituições [Fonte: 7.1.5; 7.5; 7.6].</context>
+      <issue>Possível inconsistência de numeração/referência: o item 7.1.5 remete a &apos;item 7.6&apos; para empréstimo a outras instituições, porém o conteúdo específico aparece no item 7.5 e o item 7.6 trata de indisponibilidade do sistema.</issue>
+      <client_question>A referência correta em 7.1.5 deveria ser ao item 7.5 (empréstimo para Bibliotecas de outras instituições) em vez do item 7.6?</client_question>
+      <impacted_use_cases>Realizar Empréstimo de Livro (EEB - Entre Bibliotecas)</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_02">
+      <context>Condição de renovação: &apos;afastamentos por material pendente&apos; [Fonte: 8.1.2].</context>
+      <issue>Termo vago/critério incompleto: não está definido o que caracteriza &apos;afastamentos por material pendente&apos;, sua origem (automática/manual), duração, nem como o sistema identifica/encerra esse status.</issue>
+      <client_question>Quais eventos geram &apos;afastamento por material pendente&apos;, qual a duração e quais regras o sistema deve aplicar para bloquear/desbloquear renovação e empréstimo?</client_question>
+      <impacted_use_cases>Renovar Empréstimo de Livro (Domiciliar); Realizar Empréstimo de Livro (Domiciliar)</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_03">
+      <context>Autorização para empréstimo a Bibliotecas de outras instituições [Fonte: 7.5].</context>
+      <issue>Condição incompleta: não está claro quem é o &apos;bibliotecário responsável naquelas instituições&apos; (instituição solicitante ou fornecedora) e como essa autorização é comprovada/registrada no processo.</issue>
+      <client_question>A autorização exigida em 7.5 deve ser emitida por qual instituição (solicitante ou fornecedora) e qual evidência/campo o sistema deve armazenar (nome, matrícula, documento, data/hora, canal)?</client_question>
+      <impacted_use_cases>Realizar Empréstimo de Livro (EEB - Entre Bibliotecas); Cadastrar Biblioteca Solicitante para Empréstimo de Livro (EEB Externo)</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_04">
+      <context>Normas complementares relativas às multas [Fonte: 14.1.5].</context>
+      <issue>Regra aberta: o regulamento permite estabelecer normas complementares para multas, mas não explicita quais são, nem como prevalecem sobre o regulamento.</issue>
+      <client_question>Quais normas complementares vigentes existem para multas (valores, tetos, isenções, formas de pagamento, prazos) e como o sistema deve versioná-las/aplicá-las?</client_question>
+      <impacted_use_cases>Devolver Livro Emprestado; Renovar Empréstimo de Livro (Domiciliar); Reservar Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+  </ambiguities>
+</audit_report>

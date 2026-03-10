@@ -1,0 +1,87 @@
+{
+  "useCases": [
+    {
+      "name": "Realizar Empréstimo de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita empréstimo de livro no balcão de atendimento [Fonte: Art. 13, VI].",
+          "source": "Art. 13, VI",
+          "generatedId": "e57ab49a-3f29-4fc8-a28e-d18b738eb712"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema verifica a regularidade do cadastro do usuário [Fonte: Art. 14, Parágrafo único].",
+          "source": "Art. 14, Parágrafo único",
+          "generatedId": "8b360d14-071a-4cb9-87d8-e7fc726f06d4"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema verifica a disponibilidade do livro solicitado [Fonte: Art. 13, VI].",
+          "source": "Art. 13, VI",
+          "generatedId": "afe243d4-91c8-4c7b-84e7-7ecd1d031b8a"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema registra o empréstimo e atualiza o status do livro para 'emprestado' [Fonte: Art. 13, VI].",
+          "source": "Art. 13, VI",
+          "generatedId": "657ff1cc-d98b-4810-a2bb-feb791b23a6a"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Sistema emite comprovante de empréstimo para o usuário [Fonte: Art. 13, VI].",
+          "source": "Art. 13, VI",
+          "generatedId": "de314043-0007-4da6-9ac6-68af698781a3"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Cadastro Irregular",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica cadastro irregular do usuário [Fonte: Art. 14, Parágrafo único].",
+              "source": "Art. 14, Parágrafo único",
+              "generatedId": "22c7d7ab-b2cb-4984-904b-53ff6237d37d"
+            },
+            {
+              "text": "Sistema bloqueia a operação de empréstimo e informa o usuário sobre a necessidade de regularização [Fonte: Art. 14, Parágrafo único].",
+              "source": "Art. 14, Parágrafo único",
+              "generatedId": "cd27b6b8-50dd-4ea7-89d9-45a094c090a3"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Livro Indisponível",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema informa ao usuário que o livro solicitado está indisponível [Fonte: Art. 13, VI].",
+              "source": "Art. 13, VI",
+              "generatedId": "7a2eb0ec-5be4-44d0-973e-7560be3d7206"
+            },
+            {
+              "text": "Sistema oferece a opção de reserva do livro [Fonte: Art. 13, VI].",
+              "source": "Art. 13, VI",
+              "generatedId": "c1d85f25-29ee-4529-a150-46dffd49216e"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "GAP_01",
+      "context": "Condições de Empréstimo [Fonte: Art. 14, Parágrafo único]",
+      "affirmation": "O regulamento menciona condições de empréstimo, mas não especifica prazos ou limites.",
+      "question": "Quais são os prazos e limites de empréstimo para cada categoria de usuário?",
+      "expected_type": "duration",
+      "suggested_location": "Regulamento de Circulação"
+    }
+  ],
+  "ambiguous_info": [],
+  "extracted_rules": []
+}

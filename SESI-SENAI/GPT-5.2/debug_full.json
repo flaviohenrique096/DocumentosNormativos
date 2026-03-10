@@ -1,0 +1,954 @@
+{
+  "useCases": [
+    {
+      "name": "Realizar Empréstimo Domiciliar de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita o empréstimo domiciliar de 1 (um) livro impresso (livro técnico ou literatura) do acervo em regime de livre acesso [Fonte: Art. 5º; Art. 11].",
+          "source": "Art. 5º; Art. 11",
+          "generatedId": "8785da13-b1fd-43f5-9665-8b01a716a465"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que o item solicitado é obra circulante (disponível para empréstimo domiciliar) [Fonte: Art. 3º, §1º].",
+          "source": "Art. 3º, §1º",
+          "generatedId": "721a6d64-2643-4e6b-a227-65521dabd8c1"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema valida que o solicitante é usuário interno (empréstimo domiciliar facultado somente a usuários internos) [Fonte: Art. 6º, Parágrafo único].",
+          "source": "Art. 6º, Parágrafo único",
+          "generatedId": "d3ee886c-de07-48d6-ab95-5d481ff365fc"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Usuário apresenta identificação para efetivação do empréstimo: no primeiro empréstimo, documento com foto para cadastramento de biometria [Fonte: Art. 8º].",
+          "source": "Art. 8º",
+          "generatedId": "ac5094f5-5602-4f93-969d-17c91a0de252"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Sistema valida que o usuário está em dia com prazos de devolução e não possui débito/multa pendente [Fonte: Art. 10; Art. 25, §1º].",
+          "source": "Art. 10; Art. 25, §1º",
+          "generatedId": "3bfdc517-c21c-4dd9-8a54-10482e28b19c"
+        },
+        {
+          "stepIndex": 6,
+          "text": "Sistema valida o limite simultâneo para a categoria Estudante: até 7 (sete) livros impressos (técnicos e literatura) [Fonte: Art. 11].",
+          "source": "Art. 11",
+          "generatedId": "018d5cc1-3b87-45b5-9bce-51728f4edcdd"
+        },
+        {
+          "stepIndex": 7,
+          "text": "Sistema registra o empréstimo como pessoal e intransferível, vinculando-o ao usuário, com prazo de 14 (quatorze) dias [Fonte: Art. 9º; Art. 11].",
+          "source": "Art. 9º; Art. 11",
+          "generatedId": "35df528a-1cf8-4bf2-8666-85375cee9bd3"
+        },
+        {
+          "stepIndex": 8,
+          "text": "Sistema confirma o empréstimo e informa a data de devolução estipulada [Fonte: Art. 8º; Art. 11].",
+          "source": "Art. 8º; Art. 11",
+          "generatedId": "402fbe7c-8db8-4559-8b79-3505be9d359b"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Livro é obra não circulante (consulta interna)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o item é obra não circulante/de consulta interna, cujo uso é restrito à consulta local [Fonte: Art. 3º, §2º].",
+              "source": "Art. 3º, §2º",
+              "generatedId": "35a482a0-a35a-4701-ae06-fbf914fa9118"
+            },
+            {
+              "text": "Sistema bloqueia o empréstimo domiciliar do item e informa que o empréstimo de obras não circulantes é tratado a critério/disponibilidade da Biblioteca (condições não especificadas no trecho) [Fonte: Art. 3º, §2º; Art. 11 (OBS)].",
+              "source": "Art. 3º, §2º; Art. 11 (OBS)",
+              "generatedId": "94a4fef4-177b-4445-9c88-eaaca73fb7f1"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Usuário externo solicita empréstimo domiciliar",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o solicitante é usuário externo (comunidade em geral) [Fonte: Art. 6º, Externos, Inc. I].",
+              "source": "Art. 6º, Externos, Inc. I",
+              "generatedId": "bfddfa93-8d6e-4434-b1f9-bc7a88748e95"
+            },
+            {
+              "text": "Sistema nega o empréstimo domiciliar, pois é facultado somente aos usuários internos [Fonte: Art. 6º, Parágrafo único].",
+              "source": "Art. 6º, Parágrafo único",
+              "generatedId": "485b0621-4af0-405a-b7dd-b4725d809c17"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Variação: Unidade não utiliza biometria (Estudante)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Usuário (aluno) apresenta documento com foto em todos os empréstimos, pois a unidade não utiliza biometria [Fonte: Art. 8º].",
+              "source": "Art. 8º",
+              "generatedId": "95d50df4-1f13-46c9-86d6-0dae2200fda8"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Variação: Colaborador utiliza crachá para efetivação",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Usuário (colaborador) apresenta crachá para efetivação de empréstimos [Fonte: Art. 8º].",
+              "source": "Art. 8º",
+              "generatedId": "ef31ad3b-0e7b-4944-903c-bfcaeb50039c"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Exceção: Usuário com material atrasado e/ou débito/multa pendente",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica pendência de prazo de devolução e/ou débito/multa pendente do usuário [Fonte: Art. 10].",
+              "source": "Art. 10",
+              "generatedId": "36b19f0a-fbb6-4ab4-af2f-ee708fa81f18"
+            },
+            {
+              "text": "Sistema nega a efetivação do empréstimo, pois não é permitido empréstimo a usuário em débito com a Biblioteca [Fonte: Art. 25, §1º].",
+              "source": "Art. 25, §1º",
+              "generatedId": "80e9cf76-7fa4-486e-821e-c5805cec37ee"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 6,
+          "name": "Exceção: Limite de quantidade de livros excedido (Estudante)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o empréstimo excede o limite de 7 (sete) livros impressos para a categoria Estudante [Fonte: Art. 11].",
+              "source": "Art. 11",
+              "generatedId": "4dc59adf-68e0-443f-bab4-ba61d1435eb2"
+            },
+            {
+              "text": "Sistema bloqueia a operação e informa o limite aplicável [Fonte: Art. 11].",
+              "source": "Art. 11",
+              "generatedId": "1357271c-1449-48cd-8af2-6211d5fe3275"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 6,
+          "name": "Variação: Categoria com limite de 10 livros impressos",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema valida o limite simultâneo de 10 (dez) materiais impressos para Estudantes concluintes do Tecnólogo e Pós-Graduação/Colaboradores/Professores/Instituto [Fonte: Art. 11].",
+              "source": "Art. 11",
+              "generatedId": "c68f6bce-edc5-4e0f-b55c-92831198bd17"
+            },
+            {
+              "text": "Sistema registra o empréstimo com prazo de 14 (quatorze) dias [Fonte: Art. 11].",
+              "source": "Art. 11",
+              "generatedId": "06ea77d1-22b6-4fce-91ca-30c471eb1eb3"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Retirar dois exemplares da mesma obra (sob análise do bibliotecário)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Usuário solicita retirar, de uma só vez, 2 (dois) exemplares da mesma obra [Fonte: Art. 15º].",
+              "source": "Art. 15º",
+              "generatedId": "1d5fc906-768c-4e82-960a-8309a7349943"
+            },
+            {
+              "text": "Sistema encaminha a solicitação para análise do bibliotecário, por se tratar de retirada de dois exemplares da mesma obra (critérios de análise não especificados no trecho) [Fonte: Art. 15º].",
+              "source": "Art. 15º",
+              "generatedId": "624f4401-d183-4543-b69b-2b605b5e4699"
+            },
+            {
+              "text": "Sistema registra o empréstimo de 2 (dois) exemplares, se aprovado pelo bibliotecário [Fonte: Art. 15º].",
+              "source": "Art. 15º",
+              "generatedId": "8e5dc036-3cb2-4464-970e-2a2d8e22f593"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Renovar Empréstimo de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita a renovação de um empréstimo de livro [Fonte: Art. 12; Art. 21].",
+          "source": "Art. 12; Art. 21",
+          "generatedId": "403333bb-ba66-474e-b11b-86789fbecf81"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que não há reserva do livro por outro usuário [Fonte: Art. 12; Art. 21].",
+          "source": "Art. 12; Art. 21",
+          "generatedId": "fbaf4352-4d55-4922-ac4a-8d728079551e"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema valida que o usuário não possui pendências de multa nem material atrasado [Fonte: Art. 12; Art. 21].",
+          "source": "Art. 12; Art. 21",
+          "generatedId": "29a0129b-fbcc-459e-be35-5586abadfd01"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema valida que a renovação não excede 5 (cinco) renovações consecutivas e registra a renovação quando o total for menor que 5 (cinco) [Fonte: Art. 21].",
+          "source": "Art. 21",
+          "generatedId": "1234058e-9a44-45e0-89f8-581b05366acf"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Sistema Pergamum envia mensagem (e-mail) com aviso de devolução como lembrete, sem transferir a responsabilidade da devolução ao sistema [Fonte: Art. 22].",
+          "source": "Art. 22",
+          "generatedId": "effb52b2-57b2-40c5-86eb-33d853e157c7"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Livro possui reserva por outro usuário",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o livro possui reserva por outro usuário [Fonte: Art. 12; Art. 21].",
+              "source": "Art. 12; Art. 21",
+              "generatedId": "821da200-82bd-49eb-ae5d-e3f048600629"
+            },
+            {
+              "text": "Sistema nega a renovação [Fonte: Art. 12; Art. 21].",
+              "source": "Art. 12; Art. 21",
+              "generatedId": "b76ea7bb-5554-4521-a063-05fbd7ca538d"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Usuário com pendência de multa e/ou material atrasado",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica pendência de multa ou existência de material atrasado [Fonte: Art. 12; Art. 21].",
+              "source": "Art. 12; Art. 21",
+              "generatedId": "403a13eb-9f68-459d-89c6-3bab6bce1b29"
+            },
+            {
+              "text": "Sistema nega a renovação [Fonte: Art. 12; Art. 21].",
+              "source": "Art. 12; Art. 21",
+              "generatedId": "046a4a67-453e-478d-ba0f-5b08af969ecd"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Empréstimo já está em atraso",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o material já está em atraso [Fonte: Art. 24].",
+              "source": "Art. 24",
+              "generatedId": "3ef3270d-4a32-4564-8975-ab642ed273e4"
+            },
+            {
+              "text": "Sistema bloqueia a renovação, informando que ela só pode ocorrer mediante devolução do material e pagamento de multa [Fonte: Art. 24].",
+              "source": "Art. 24",
+              "generatedId": "787f6742-ab2c-4d71-96fd-99683c6d4749"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Atingido o máximo de 5 renovações consecutivas",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o empréstimo já atingiu 5 (cinco) renovações consecutivas [Fonte: Art. 21].",
+              "source": "Art. 21",
+              "generatedId": "e41a6f08-f0a1-49dd-98f6-961ae45d027f"
+            },
+            {
+              "text": "Sistema bloqueia novas renovações e informa que o material deve ser devolvido para realização de novo empréstimo [Fonte: Art. 21, Parágrafo único].",
+              "source": "Art. 21, Parágrafo único",
+              "generatedId": "342a898c-c5a7-4fb6-a248-a65b98fb6cf2"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Renovação realizada presencialmente por impossibilidade de acesso online",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Usuário solicita renovação pessoalmente na Biblioteca quando houver impossibilidade de acesso online [Fonte: Art. 23, Parágrafo único].",
+              "source": "Art. 23, Parágrafo único",
+              "generatedId": "fc1bbdcd-de27-4bc3-bde8-04a03b8bd4c1"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Exceção: E-mail de aviso de devolução não enviado",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema registra que o não envio da mensagem de aviso de devolução (independentemente do motivo) não isenta o usuário da cobrança pelo atraso [Fonte: Art. 22].",
+              "source": "Art. 22",
+              "generatedId": "7ac7b362-6f24-4ebb-bab2-40fbeb02f82d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Registrar Devolução de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário devolve o livro emprestado na data estipulada (ou antes) [Fonte: Art. 8º].",
+          "source": "Art. 8º",
+          "generatedId": "abba93c7-8fb9-4aa4-a023-a704dd775de9"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema registra a devolução e encerra o empréstimo [Fonte: Art. 8º].",
+          "source": "Art. 8º",
+          "generatedId": "68687f75-c2f8-4ada-aa1d-fc0717fc08f7"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema mantém/atualiza a situação cadastral do usuário em dia para novos empréstimos, desde que não haja débito/multa pendente [Fonte: Art. 10; Art. 25, §1º].",
+          "source": "Art. 10; Art. 25, §1º",
+          "generatedId": "038a1199-a67d-4f2f-ad53-5a481f063b53"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Devolução em atraso (gera multa social)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica atraso na devolução e calcula penalidade de R$ 1,50 (um real e cinquenta centavos) por item emprestado por dia corrido de atraso [Fonte: Art. 25º].",
+              "source": "Art. 25º",
+              "generatedId": "f7d4166a-5a5f-4311-a46e-7e362a1b5df0"
+            },
+            {
+              "text": "Sistema registra o débito/multa pendente e bloqueia novos empréstimos enquanto houver débito com a Biblioteca [Fonte: Art. 25, §1º; Art. 10].",
+              "source": "Art. 25, §1º; Art. 10",
+              "generatedId": "3c7fbcb8-1fa8-485f-8ff1-f963d53fff28"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Biblioteca do SESI na Educação Infantil (sem penalidade por atraso)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema não gera penalidade por atraso de materiais na Educação Infantil (SESI), mantendo penalidade apenas para extravio ou dano ao material físico [Fonte: Art. 25, §4º].",
+              "source": "Art. 25, §4º",
+              "generatedId": "b28c2e64-283a-4ebe-9e80-a1564c405468"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Fundamental I (1º ao 5º ano) com multa facultativa",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema indica que, do 1º ao 5º ano (Fundamental I), o pagamento da multa é facultativo [Fonte: Art. 25, §5º].",
+              "source": "Art. 25, §5º",
+              "generatedId": "68680a5e-8b1f-421d-8f68-752140bfb422"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Fundamental II (6º ao 9º ano) e Ensino Médio com multa não facultativa",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema indica que, do 6º ao 9º ano (Fundamental II) e no Ensino Médio, o pagamento da multa deixa de ser facultativo [Fonte: Art. 25, §6º].",
+              "source": "Art. 25, §6º",
+              "generatedId": "ca66826d-1b1a-4d41-aafe-d8fe788eee8c"
+            },
+            {
+              "text": "Sistema exige quitação de débito/multa para permitir novos empréstimos [Fonte: Art. 10; Art. 25, §1º].",
+              "source": "Art. 10; Art. 25, §1º",
+              "generatedId": "c87243d2-60bc-4118-9f90-fc7613134a59"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Registrar Doação para Quitação de Multa Social",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita a quitação de multa por atraso por meio de doação de materiais/produtos, sendo vedado pagamento em espécie (dinheiro, pix ou depósitos) [Fonte: Art. 25º; Art. 25, §3º].",
+          "source": "Art. 25º; Art. 25, §3º",
+          "generatedId": "82a8a564-62b4-4d14-86aa-b5b45f27d41c"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema apresenta a regra de cálculo da multa social: R$ 1,50 por item emprestado por dias corridos de atraso [Fonte: Art. 25º].",
+          "source": "Art. 25º",
+          "generatedId": "6938dc31-6a91-4ca9-add6-55f292f57708"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema classifica o atraso nas faixas: até 7 dias; de 8 até 19 dias; de 20 até 180 dias; mais de 180 dias [Fonte: Art. 25º (MULTA SOCIAL, Itens 1 a 4)].",
+          "source": "Art. 25º (MULTA SOCIAL, Itens 1 a 4)",
+          "generatedId": "c2e22d45-d33c-4577-ba2c-35166a75b3b5"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Usuário realiza doação/negociação conforme a faixa de atraso aplicável [Fonte: Art. 25º (MULTA SOCIAL, Itens 1 a 4)].",
+          "source": "Art. 25º (MULTA SOCIAL, Itens 1 a 4)",
+          "generatedId": "b3a40b94-e97d-447d-a942-0da34b99a405"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Bibliotecário aprova o recebimento da doação vinculada à multa [Fonte: Art. 25, §2º].",
+          "source": "Art. 25, §2º",
+          "generatedId": "5be87666-613f-40e2-a29a-59d3217c6dfe"
+        },
+        {
+          "stepIndex": 6,
+          "text": "Sistema registra a quitação do débito/multa e libera o usuário para novos empréstimos [Fonte: Art. 10; Art. 25, §1º].",
+          "source": "Art. 10; Art. 25, §1º",
+          "generatedId": "2dbd37aa-0436-471a-a7b1-c7477564aa11"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 4,
+          "name": "Variação: Até 7 dias corridos de atraso",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema permite doação à escolha do usuário ou por sugestão da Biblioteca para atraso de até 7 (sete) dias corridos [Fonte: Art. 25º (MULTA SOCIAL, Item 1)].",
+              "source": "Art. 25º (MULTA SOCIAL, Item 1)",
+              "generatedId": "f381122c-50f5-42ae-abcd-c4b7eda1a38b"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Variação: De 8 até 19 dias corridos de atraso",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema indica que o usuário negociará as penalidades por lista de materiais da Biblioteca ou produtos quando o atraso for de 8 (oito) a 19 (dezenove) dias corridos [Fonte: Art. 25º (MULTA SOCIAL, Item 2)].",
+              "source": "Art. 25º (MULTA SOCIAL, Item 2)",
+              "generatedId": "c9930fc7-c71d-470d-8d73-4b560de485ae"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Variação: De 20 até 180 dias corridos de atraso",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema indica que o usuário negociará as penalidades por lista de materiais da Biblioteca ou produtos quando o atraso for de 20 (vinte) a 180 (cento e oitenta) dias corridos [Fonte: Art. 25º (MULTA SOCIAL, Item 3)].",
+              "source": "Art. 25º (MULTA SOCIAL, Item 3)",
+              "generatedId": "363dbaca-6d28-4861-bd2e-6fbca414d62d"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Variação: Mais de 180 dias corridos de atraso",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema indica que, com mais de 180 (cento e oitenta) dias de atraso, a negociação será direta com o bibliotecário(a) [Fonte: Art. 25º (MULTA SOCIAL, Item 4)].",
+              "source": "Art. 25º (MULTA SOCIAL, Item 4)",
+              "generatedId": "3be8e33c-123f-4db8-b857-b731860d4312"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Tentativa de pagar multa em dinheiro/pix/depósito",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica tentativa de pagamento em espécie (dinheiro, pix ou depósitos) [Fonte: Art. 25, §3º].",
+              "source": "Art. 25, §3º",
+              "generatedId": "121cdeee-e171-493e-bee5-a08583dd5d6d"
+            },
+            {
+              "text": "Sistema rejeita a forma de pagamento e orienta quitação por doação de materiais/produtos [Fonte: Art. 25, §3º; Art. 25º].",
+              "source": "Art. 25, §3º; Art. 25º",
+              "generatedId": "dcc4fe48-4d7d-47a7-a28e-60908e49fa41"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Exceção: Doação não aprovada pelo bibliotecário",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema registra que a aprovação do recebimento do material/produto deve ser realizada pelo bibliotecário [Fonte: Art. 25, §2º].",
+              "source": "Art. 25, §2º",
+              "generatedId": "5551c51c-8887-4fec-bf6b-6e7877b02825"
+            },
+            {
+              "text": "Sistema mantém o débito/multa pendente quando a doação não for aprovada [Fonte: Art. 25, §2º].",
+              "source": "Art. 25, §2º",
+              "generatedId": "81a0e6e8-476b-4612-bc6e-3f015bf10511"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reservar Livro Emprestado",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário registra reserva de um livro que esteja emprestado a outro usuário, no sistema Pergamum [Fonte: Art. 7º; Art. 16º].",
+          "source": "Art. 7º; Art. 16º",
+          "generatedId": "aa5a52e6-377a-48e8-975c-03dc9328db61"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema registra a reserva e a insere na lista em ordem cronológica [Fonte: Art. 16º].",
+          "source": "Art. 16º",
+          "generatedId": "1051c8c7-b41b-4f8e-99b5-aa1d040232a4"
+        }
+      ],
+      "alternativeFlows": []
+    },
+    {
+      "name": "Retirar Livro Reservado",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Sistema disponibiliza o livro reservado ao usuário respeitando a ordem cronológica das reservas [Fonte: Art. 16º].",
+          "source": "Art. 16º",
+          "generatedId": "cb486153-8161-48e4-86b8-dfe6fe154f1d"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Usuário retira o livro no prazo de 48 (quarenta e oito) horas (= 2 dias) para não perder seu lugar na lista [Fonte: Art. 16º, Parágrafo único].",
+          "source": "Art. 16º, Parágrafo único",
+          "generatedId": "ff9ce2ef-b8a1-41b2-aa6b-a0ffe674ec1b"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra o empréstimo do livro retirado conforme regras de empréstimo domiciliar aplicáveis ao usuário e ao material [Fonte: Art. 11; Art. 16º].",
+          "source": "Art. 11; Art. 16º",
+          "generatedId": "8befe711-aa40-4382-852f-f32dd6899f72"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Usuário não retira o livro em 48 horas",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o usuário não retirou a obra no prazo de 48 (quarenta e oito) horas (= 2 dias) [Fonte: Art. 16º, Parágrafo único].",
+              "source": "Art. 16º, Parágrafo único",
+              "generatedId": "ef47dd3b-63b0-4f42-abfe-6a986e91a8ab"
+            },
+            {
+              "text": "Sistema remove o usuário da posição de reserva (perde o lugar na lista) e segue a ordem cronológica das reservas [Fonte: Art. 16º; Art. 16º, Parágrafo único].",
+              "source": "Art. 16º; Art. 16º, Parágrafo único",
+              "generatedId": "07693839-63d9-4b1b-9bf2-d3466be38d73"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Solicitar Empréstimo Interbibliotecas de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita empréstimo interbibliotecas à distância para sua unidade local [Fonte: Art. 17º].",
+          "source": "Art. 17º",
+          "generatedId": "d530ea5d-dba8-4ef9-8bee-f5565530cb6d"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema registra a solicitação e encaminha para intermediação entre colaboradores das unidades envolvidas [Fonte: Art. 17º].",
+          "source": "Art. 17º",
+          "generatedId": "c82d9390-66f5-4126-9431-84c0a1b4e7aa"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra a resposta conforme disponibilidade do material, a critério da Biblioteca atendente [Fonte: Art. 18º].",
+          "source": "Art. 18º",
+          "generatedId": "dddcaf20-9692-448e-9ee8-fbdc165bb600"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema registra o empréstimo interbibliotecas sob as condições de prazo e renovação definidas pela unidade atendente (valores não definidos no trecho) [Fonte: Art. 19º].",
+          "source": "Art. 19º",
+          "generatedId": "c9c86e38-4268-4d33-b400-612f4735c8e6"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Material indisponível ou não atendido (critério da biblioteca atendente)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o material não está disponível e/ou que a Biblioteca atendente não atenderá a solicitação a seu critério [Fonte: Art. 18º].",
+              "source": "Art. 18º",
+              "generatedId": "6e6fcdb5-9d52-4df7-b7aa-1626458141e1"
+            },
+            {
+              "text": "Sistema nega a solicitação e registra o motivo (indisponibilidade/critério da biblioteca atendente) [Fonte: Art. 18º].",
+              "source": "Art. 18º",
+              "generatedId": "8b50e0af-0c0b-49ca-b6d8-e29b07058f66"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Atraso na devolução em empréstimo interbibliotecas",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema registra que a penalidade por atraso é gerada independente da categoria do usuário e que o valor deve ser cobrado pela Biblioteca atendente (valor não especificado neste artigo) [Fonte: Art. 20º].",
+              "source": "Art. 20º",
+              "generatedId": "f62fa390-7f3e-4ca2-a8b9-3af992f278a2"
+            },
+            {
+              "text": "Sistema registra que a multa permanece na Biblioteca de devolução e deve ser encaminhada conforme necessidade do PAC e, na ausência, para instituições do programa “Eu Voluntário” [Fonte: Art. 20º].",
+              "source": "Art. 20º",
+              "generatedId": "f7a63a1c-5f35-41c8-9a18-2db83b9cc5aa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Retirar Livro para Consulta nas Dependências ou em Sala de Aula",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita retirada de obra para consulta nas dependências da Unidade ou em sala de aula [Fonte: Art. 13º].",
+          "source": "Art. 13º",
+          "generatedId": "364cf5d0-87a6-43f2-ab00-3b818b375640"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema permite retirada sem limite de quantidade, inclusive de obra não circulante/de consulta interna, sujeita a critério da Biblioteca e disponibilidade dos materiais [Fonte: Art. 13º].",
+          "source": "Art. 13º",
+          "generatedId": "46e0b815-c89e-4c63-9a82-ba09094be364"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra a retirada para controle interno (prazo/condição de devolução não especificados no trecho) [Fonte: Art. 13º].",
+          "source": "Art. 13º",
+          "generatedId": "0dd723fc-8942-4650-be2d-ac310af48ab2"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Biblioteca nega retirada por critério e/ou indisponibilidade",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que a Biblioteca não autoriza a retirada e/ou que o material não está disponível [Fonte: Art. 13º].",
+              "source": "Art. 13º",
+              "generatedId": "737ed76e-4646-42bc-8b03-0d8db4b55234"
+            },
+            {
+              "text": "Sistema nega a retirada e registra o motivo [Fonte: Art. 13º].",
+              "source": "Art. 13º",
+              "generatedId": "39aa2aa6-0fc5-41c2-99dd-b901366ad15b"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "GAP_01",
+      "context": "Prazo reduzido em regime especial de circulação (tarjas coloridas) [Art. 14º]",
+      "affirmation": "O regulamento determina que livros-texto (leitura básica), obras muito consultadas e materiais audiovisuais em regime especial terão o prazo de empréstimo reduzido de maneira uniforme para todas as categorias.",
+      "question": "Qual é o prazo de empréstimo reduzido (em dias) para materiais em regime especial de circulação (tarjas coloridas) e como ele é definido/parametrizado?",
+      "expected_type": "duration",
+      "suggested_location": "Anexo/Tabela de prazos especiais ou seção específica de 'regime especial de circulação'"
+    },
+    {
+      "id": "GAP_02",
+      "context": "Cálculo da nova data de devolução na renovação [Art. 12º; Art. 21º]",
+      "affirmation": "O regulamento permite renovação e limita a 5 renovações consecutivas, mas não explicita por quanto tempo cada renovação estende o prazo.",
+      "question": "Cada renovação estende o empréstimo por quantos dias (ex.: mesmo prazo original de 14 dias para livros impressos) e a partir de qual data (data da renovação ou data de vencimento)?",
+      "expected_type": "duration",
+      "suggested_location": "Seção de renovação, anexos operacionais do Pergamum ou normas internas da Rede"
+    },
+    {
+      "id": "GAP_03",
+      "context": "Retirada de 2 exemplares da mesma obra sob análise do bibliotecário [Art. 15º]",
+      "affirmation": "O regulamento permite retirar dois exemplares da mesma obra, desde que sob análise do bibliotecário.",
+      "question": "Quais critérios objetivos o bibliotecário deve aplicar para aprovar/recusar a retirada de 2 exemplares da mesma obra (ex.: limite por categoria, tipo de obra, finalidade, disponibilidade mínima)?",
+      "expected_type": "text",
+      "suggested_location": "Procedimento interno da Biblioteca/Manual operacional"
+    },
+    {
+      "id": "GAP_04",
+      "context": "Empréstimo (domiciliar) de obras não circulantes a critério da Biblioteca [Art. 11 (OBS)]",
+      "affirmation": "O regulamento menciona que obras não circulantes poderão, a critério de cada Biblioteca, ser emprestadas conforme disponibilidade desses materiais.",
+      "question": "Quais condições e limites (prazo, quantidade, perfis habilitados e necessidade de autorização) se aplicam ao empréstimo domiciliar de obras não circulantes quando a Biblioteca permitir?",
+      "expected_type": "text",
+      "suggested_location": "Norma local da unidade, tabela específica por tipo de material (consulta interna)"
+    },
+    {
+      "id": "GAP_05",
+      "context": "Prazos e renovação no empréstimo interbibliotecas [Art. 19º]",
+      "affirmation": "O regulamento informa que prazos de empréstimo e renovação no interbibliotecas ficam a critério da unidade atendente.",
+      "question": "Quais são os prazos e as regras de renovação do empréstimo interbibliotecas (em dias e número máximo de renovações) por tipo de material/livro?",
+      "expected_type": "duration",
+      "suggested_location": "Política interbibliotecas da Rede/Anexo por unidade atendente"
+    },
+    {
+      "id": "GAP_06",
+      "context": "Valor/forma de cobrança da penalidade por atraso no interbibliotecas [Art. 20º]",
+      "affirmation": "O regulamento diz que o valor deverá ser cobrado pela Biblioteca atendente, mas não explicita o valor ou se é o mesmo R$ 1,50 do Art. 25º.",
+      "question": "Qual é o valor e a forma de cálculo da penalidade por atraso no empréstimo interbibliotecas (é R$ 1,50 por item por dia corrido ou outra regra)?",
+      "expected_type": "money",
+      "suggested_location": "Capítulo de penalidades aplicável ao interbibliotecas ou anexo de valores"
+    },
+    {
+      "id": "GAP_07",
+      "context": "Prazo/condição de devolução de retirada para consulta interna/sala de aula [Art. 13º]",
+      "affirmation": "O regulamento permite retirada para consulta nas dependências/sala de aula sem limite de quantidade, mas não define prazo/horário de devolução.",
+      "question": "Qual é o prazo/condição de devolução para retiradas para consulta interna/sala de aula (ex.: devolução no mesmo dia, até o fim da aula, até o fechamento da biblioteca)?",
+      "expected_type": "duration",
+      "suggested_location": "Procedimento interno da Biblioteca/Normas de uso local"
+    },
+    {
+      "id": "GAP_08",
+      "context": "Listas de materiais/produtos para negociação da multa social [Art. 25º (MULTA SOCIAL, Itens 2 e 3)]",
+      "affirmation": "O regulamento menciona negociação via 'lista de materiais da biblioteca ou produtos' para 8–19 e 20–180 dias, mas não apresenta a lista nem critérios de equivalência.",
+      "question": "Quais são as listas de materiais/produtos aceitos e como é calculada a equivalência entre o valor da multa (R$) e os itens doados?",
+      "expected_type": "text",
+      "suggested_location": "Anexo de 'lista de materiais' ou documento operacional da multa social"
+    },
+    {
+      "id": "GAP_09",
+      "context": "Cálculo de indenização por extravio/dano (valor atualizado e despesas de importação) [Art. 25º, Item 6]",
+      "affirmation": "O regulamento determina indenização no valor atualizado da obra, incluindo despesas de importação quando aplicável, mas não define fonte/preço de referência e como apurar despesas.",
+      "question": "Qual fonte/preço de referência define o 'valor atualizado da obra' e como calcular/registrar despesas de importação para indenização?",
+      "expected_type": "text",
+      "suggested_location": "Política de reposição/indenização e tabela de referência de preços"
+    },
+    {
+      "id": "GAP_10",
+      "context": "Prazo de 48 horas para retirada de reserva (marco inicial e notificação) [Art. 16º, Parágrafo único]",
+      "affirmation": "O regulamento define perda de posição se não retirar a obra no prazo determinado (48 horas), mas não explicita a partir de qual evento o prazo inicia e como o usuário é informado.",
+      "question": "A partir de qual momento inicia a contagem das 48 horas (ex.: data/hora de disponibilização no balcão, envio de notificação, mudança de status no Pergamum) e qual canal de notificação é utilizado?",
+      "expected_type": "text",
+      "suggested_location": "Procedimento de reservas no Pergamum/Manual da Biblioteca"
+    },
+    {
+      "id": "GAP_11",
+      "context": "Definição de 'Instituto' como categoria de usuário na tabela de empréstimo [Art. 11]",
+      "affirmation": "A tabela de empréstimo agrupa '.../Professores/ Instituto' sem definir o que é 'Instituto' e quais usuários pertencem a essa categoria.",
+      "question": "O que caracteriza a categoria 'Instituto' e como o sistema deve identificar/classificar esse perfil para aplicar o limite de 10 materiais impressos?",
+      "expected_type": "enum",
+      "suggested_location": "Capítulo de usuários, glossário institucional ou política de perfis de acesso"
+    }
+  ],
+  "ambiguous_info": [
+    {
+      "id": "AMB_01",
+      "context": "Obras não circulantes: restrição vs. possibilidade de empréstimo [Art. 3º, §2º; Art. 11 (OBS); Art. 13º]",
+      "issue": "Conflito/condição incompleta: obras não circulantes são definidas como de uso restrito à consulta local, mas também podem ser emprestadas a critério da Biblioteca e podem ser retiradas para consulta/sala de aula; não há regra clara separando domiciliar vs. consulta interna.",
+      "question": "Em quais cenários obras não circulantes podem sair do acervo (domiciliar, sala de aula, consulta interna) e quais prazos/limites/autorizações se aplicam em cada cenário?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo Domiciliar de Livro",
+        "Retirar Livro para Consulta nas Dependências ou em Sala de Aula"
+      ]
+    },
+    {
+      "id": "AMB_02",
+      "context": "Decisões 'a critério da Biblioteca' e 'sob análise do bibliotecário' [Art. 11 (OBS); Art. 13º; Art. 15º; Art. 19º]",
+      "issue": "Vagueza: o regulamento delega decisões a critério/análise sem critérios objetivos auditáveis (regras de aprovação/recusa).",
+      "question": "Quais critérios objetivos e registráveis o sistema deve exigir/documentar para decisões por critério/análise (autorização, motivo, responsável, validade)?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo Domiciliar de Livro",
+        "Retirar Livro para Consulta nas Dependências ou em Sala de Aula",
+        "Solicitar Empréstimo Interbibliotecas de Livro"
+      ]
+    },
+    {
+      "id": "AMB_03",
+      "context": "Aviso por e-mail (aviso de devolução) [Art. 22º]",
+      "issue": "Condição incompleta: não há definição de quando o e-mail é enviado (quantos dias antes, periodicidade, eventos) nem como auditar falhas de envio.",
+      "question": "Quando o Pergamum deve enviar o aviso de devolução (timing e regras) e como o sistema registra evidência de envio/falha sem isentar cobrança por atraso?",
+      "impacted_use_cases": [
+        "Renovar Empréstimo de Livro"
+      ]
+    },
+    {
+      "id": "AMB_04",
+      "context": "Valor fixo R$ 1,50 vs 'multa conforme necessidade da Biblioteca' [Art. 25º; Art. 25, §2º]",
+      "issue": "Possível conflito: o Art. 25º define R$ 1,50 por item por dia corrido, mas o §2º diz que a multa gerada será conforme a necessidade da Biblioteca, sem explicar o que pode variar (valor, itens aceitos, aprovação).",
+      "question": "O que pode variar 'conforme a necessidade da Biblioteca' (valor R$, forma de doação, itens aceitos, critérios de aprovação) e quais limites/regras devem ser parametrizados?",
+      "impacted_use_cases": [
+        "Registrar Devolução de Livro",
+        "Registrar Doação para Quitação de Multa Social"
+      ]
+    },
+    {
+      "id": "AMB_05",
+      "context": "Multa facultativa no Fundamental I vs bloqueio por débito/multa [Art. 25, §5º; Art. 10; Art. 25, §1º]",
+      "issue": "Conflito/condição incompleta: o pagamento da multa é facultativo no Fundamental I, mas regras gerais bloqueiam empréstimo com multa pendente; não está claro se a multa é registrada como débito bloqueante ou não.",
+      "question": "No Fundamental I, o sistema deve (a) não gerar multa por atraso, (b) gerar multa mas não bloquear empréstimos, ou (c) gerar e bloquear, deixando a quitação opcional apenas para fins sociais?",
+      "impacted_use_cases": [
+        "Registrar Devolução de Livro",
+        "Realizar Empréstimo Domiciliar de Livro",
+        "Registrar Doação para Quitação de Multa Social"
+      ]
+    },
+    {
+      "id": "AMB_06",
+      "context": "Aplicabilidade das regras por nível (Educação Infantil/Fundamental/Ensino Médio) fora do SESI [Art. 25, §§4º a 6º; Art. 6º, Inc. II]",
+      "issue": "Escopo incerto: a isenção na Educação Infantil cita explicitamente 'bibliotecas do SESI', enquanto a tabela de usuários inclui múltiplas modalidades/níveis; não está claro se as regras se aplicam igualmente ao SENAI e demais unidades.",
+      "question": "As regras de penalidades por nível (SESI Educação Infantil/Fundamental/Ensino Médio) aplicam-se apenas às bibliotecas do SESI ou também às unidades SENAI/SC? Como o sistema identifica o contexto aplicável?",
+      "impacted_use_cases": [
+        "Registrar Devolução de Livro",
+        "Registrar Doação para Quitação de Multa Social"
+      ]
+    },
+    {
+      "id": "AMB_07",
+      "context": "Prazo de 48 horas para retirada de reservas (marco inicial) [Art. 16º, Parágrafo único]",
+      "issue": "Condição incompleta: o prazo de 48 horas está definido, mas o marco inicial não está explicitado (disponibilização, notificação, status no Pergamum).",
+      "question": "Qual evento inicia a contagem de 48 horas e como evidenciar isso no sistema (timestamp e auditoria)?",
+      "impacted_use_cases": [
+        "Retirar Livro Reservado"
+      ]
+    }
+  ],
+  "extracted_rules": [
+    {
+      "rule_id": "RULE_01",
+      "name": "Limite de empréstimo domiciliar de livros impressos para Estudante",
+      "value": 7,
+      "unit": "items",
+      "condition": "Categoria: Estudante; Material: Impresso – livros técnicos e literatura",
+      "source": "Art. 11"
+    },
+    {
+      "rule_id": "RULE_02",
+      "name": "Prazo de empréstimo domiciliar de livros impressos para Estudante",
+      "value": 14,
+      "unit": "days",
+      "condition": "Categoria: Estudante; Material: Impresso – livros técnicos e literatura",
+      "source": "Art. 11"
+    },
+    {
+      "rule_id": "RULE_03",
+      "name": "Limite de empréstimo domiciliar de materiais impressos para concluintes/colaboradores/professores/instituto",
+      "value": 10,
+      "unit": "items",
+      "condition": "Categoria: Estudantes concluintes do Tecnólogo e Pós-Graduação/Colaboradores/Professores/Instituto; Material: Impresso",
+      "source": "Art. 11"
+    },
+    {
+      "rule_id": "RULE_04",
+      "name": "Prazo de empréstimo domiciliar de materiais impressos para concluintes/colaboradores/professores/instituto",
+      "value": 14,
+      "unit": "days",
+      "condition": "Categoria: Estudantes concluintes do Tecnólogo e Pós-Graduação/Colaboradores/Professores/Instituto; Material: Impresso",
+      "source": "Art. 11"
+    },
+    {
+      "rule_id": "RULE_05",
+      "name": "Prazo para retirada de obra reservada antes de perder posição",
+      "value": 48,
+      "unit": "hours",
+      "condition": "Usuário perde lugar na lista de reservas se não retirar a obra no prazo determinado",
+      "source": "Art. 16º, Parágrafo único"
+    },
+    {
+      "rule_id": "RULE_06",
+      "name": "Máximo de renovações consecutivas permitidas",
+      "value": 5,
+      "unit": "quantity",
+      "condition": "Renovação somente para materiais sem reserva e para usuário sem pendência de multa ou material atrasado",
+      "source": "Art. 21"
+    },
+    {
+      "rule_id": "RULE_07",
+      "name": "Taxa da multa social por atraso",
+      "value": 1.5,
+      "unit": "BRL_per_item_per_day",
+      "condition": "Atraso na devolução: por item emprestado e por dias corridos de atraso; revertido via doação (sem pagamento em espécie)",
+      "source": "Art. 25º; Art. 25, §3º"
+    },
+    {
+      "rule_id": "RULE_08",
+      "name": "Faixas de negociação da multa social por dias corridos de atraso",
+      "value": 7,
+      "unit": "days",
+      "condition": "Faixa 1: até 7 dias corridos",
+      "source": "Art. 25º (MULTA SOCIAL, Item 1)"
+    },
+    {
+      "rule_id": "RULE_09",
+      "name": "Faixa 2 de negociação da multa social",
+      "value": 8,
+      "unit": "days",
+      "condition": "Faixa 2: de 8 até 19 dias corridos",
+      "source": "Art. 25º (MULTA SOCIAL, Item 2)"
+    },
+    {
+      "rule_id": "RULE_10",
+      "name": "Faixa 3 de negociação da multa social",
+      "value": 20,
+      "unit": "days",
+      "condition": "Faixa 3: de 20 até 180 dias corridos",
+      "source": "Art. 25º (MULTA SOCIAL, Item 3)"
+    },
+    {
+      "rule_id": "RULE_11",
+      "name": "Limiar para negociação direta com bibliotecário (multa social)",
+      "value": 180,
+      "unit": "days",
+      "condition": "Mais de 180 dias corridos de atraso",
+      "source": "Art. 25º (MULTA SOCIAL, Item 4)"
+    },
+    {
+      "rule_id": "RULE_12",
+      "name": "Prazo máximo para reposição ou indenização por extravio/dano",
+      "value": 30,
+      "unit": "days",
+      "condition": "Contados a partir da data em que expirou o prazo para devolução",
+      "source": "Art. 25º (Item 8)"
+    }
+  ]
+}

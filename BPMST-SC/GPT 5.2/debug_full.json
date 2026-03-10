@@ -1,0 +1,800 @@
+{
+  "useCases": [
+    {
+      "name": "Realizar Empréstimo Domiciliar de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário apresenta a carteira de usuário atualizada e solicita empréstimo domiciliar de livro no balcão de atendimento. [Fonte: Art. 16.]",
+          "source": "Art. 16",
+          "generatedId": "48f300e3-2ec3-4cfc-be92-e957e8138e97"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que o usuário possui cadastro para usufruir do empréstimo a domicílio e que a carteira está atualizada (cadastro renovado a cada ano). [Fonte: Art. 5º; Art. 7º, §4º; Art. 16.]",
+          "source": "Art. 5º; Art. 7º, §4º; Art. 16",
+          "generatedId": "ac3c5dfd-5119-4600-b144-c87fff8d4e5b"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema verifica se a carteira do usuário não está bloqueada por multa não paga. [Fonte: Art. 19, §5º.]",
+          "source": "Art. 19, §5º",
+          "generatedId": "d69c99d6-7f14-4947-9d4f-53133b479e1f"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema verifica se a carteira do usuário não está bloqueada por não devolução da sacola. [Fonte: Art. 19, §9º.]",
+          "source": "Art. 19, §9º",
+          "generatedId": "d7fa3071-fc36-468c-bba9-2c543f5487ec"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Sistema verifica se o usuário não está suspenso dos serviços de empréstimo por dano ou extravio de material ainda não regularizado (reposição ou pagamento do valor equivalente). [Fonte: Art. 19, §6º.]",
+          "source": "Art. 19, §6º",
+          "generatedId": "7b00cf99-057a-421f-976a-b2c3f78bfc27"
+        },
+        {
+          "stepIndex": 6,
+          "text": "Usuário informa o(s) livro(s) desejado(s) para empréstimo domiciliar (livros da coleção geral). [Fonte: Art. 17, I.]",
+          "source": "Art. 17, I",
+          "generatedId": "a91f1af3-a810-408f-b871-08b42e09d2aa"
+        },
+        {
+          "stepIndex": 7,
+          "text": "Sistema valida que a quantidade de livros da coleção geral a serem emprestados ao usuário não excede 3 (três) livros. [Fonte: Art. 17, I.]",
+          "source": "Art. 17, I",
+          "generatedId": "97b1992d-a138-43b4-93fd-412adabd39c7"
+        },
+        {
+          "stepIndex": 8,
+          "text": "Sistema registra o empréstimo e define prazo de devolução de 10 (dez) dias para cada livro da coleção geral emprestado. [Fonte: Art. 17, I.]",
+          "source": "Art. 17, I",
+          "generatedId": "e1a40f05-4338-4dca-8254-56554e53c65f"
+        },
+        {
+          "stepIndex": 9,
+          "text": "Sistema registra que o usuário é o responsável exclusivo pelo material emprestado, inclusive quando ceder a carteira de usuário e a senha. [Fonte: Art. 19.]",
+          "source": "Art. 19",
+          "generatedId": "36bc600d-1b0a-4f85-a8ef-6feed93c4f18"
+        },
+        {
+          "stepIndex": 10,
+          "text": "Sistema registra a utilização de sacola para transporte e conservação dos materiais no empréstimo. [Fonte: Art. 19, §1º.]",
+          "source": "Art. 19, §1º",
+          "generatedId": "7f0eeea0-ec03-4a72-a218-4da7d316ff22"
+        },
+        {
+          "stepIndex": 11,
+          "text": "Sistema orienta que o material emprestado e a sacola devem ser devolvidos na data determinada e nas mesmas condições de conservação em que foram emprestados. [Fonte: Art. 19, §2º.]",
+          "source": "Art. 19, §2º",
+          "generatedId": "06370cf6-c4ff-4867-996d-1bf0803b40e7"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Carteira de usuário não apresentada",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica ausência de apresentação da carteira de usuário atualizada para empréstimo domiciliar. [Fonte: Art. 16.]",
+              "source": "Art. 16",
+              "generatedId": "c92434f0-892e-42d4-a10b-e402cde14406"
+            },
+            {
+              "text": "Sistema nega o empréstimo domiciliar do livro por falta de apresentação de carteira de usuário atualizada. [Fonte: Art. 16.]",
+              "source": "Art. 16",
+              "generatedId": "a8cb78d6-f671-40a4-883f-879e5a800e5a"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Cadastro/carteira não atualizada (renovação anual não realizada)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o cadastro do usuário não foi renovado a cada ano (dados e quitação de pendências do ano anterior, se for o caso), caracterizando carteira não atualizada. [Fonte: Art. 7º, §4º.]",
+              "source": "Art. 7º, §4º",
+              "generatedId": "10869bca-33cf-4246-b827-4c2338391713"
+            },
+            {
+              "text": "Sistema bloqueia a realização do empréstimo domiciliar até a atualização do cadastro/carteira. [Fonte: Art. 16.]",
+              "source": "Art. 16",
+              "generatedId": "8a0b6f84-a37b-47f3-baf6-e218245c2107"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Carteira bloqueada por multa não paga",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica multa pendente não quitada vinculada ao usuário. [Fonte: Art. 19, §5º.]",
+              "source": "Art. 19, §5º",
+              "generatedId": "ca65a6d4-da8a-4704-a317-4ea347255790"
+            },
+            {
+              "text": "Sistema bloqueia o empréstimo domiciliar enquanto não houver regularização das pendências (pagamento da multa). [Fonte: Art. 19, §5º.]",
+              "source": "Art. 19, §5º",
+              "generatedId": "c5eff7fc-dca7-4ad2-9401-22909f6c076a"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Carteira bloqueada por não devolução da sacola",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica registro de sacola não devolvida associada ao usuário. [Fonte: Art. 19, §9º.]",
+              "source": "Art. 19, §9º",
+              "generatedId": "511504f6-f92e-43ee-b610-f9907353dbde"
+            },
+            {
+              "text": "Sistema bloqueia a realização de empréstimos até a efetiva devolução ou reposição da sacola. [Fonte: Art. 19, §9º.]",
+              "source": "Art. 19, §9º",
+              "generatedId": "8b2b0118-fa77-48a6-ba8d-cd61a6a83a09"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Exceção: Usuário suspenso por dano ou extravio de material",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica dano ou extravio de material emprestado sem reposição do mesmo material ou sem quitação do valor equivalente. [Fonte: Art. 19, §6º.]",
+              "source": "Art. 19, §6º",
+              "generatedId": "1c9e38b8-6154-4441-8252-ef97f1e53e43"
+            },
+            {
+              "text": "Sistema impede novos empréstimos até a efetiva reposição (ou regularização prevista) do material. [Fonte: Art. 19, §6º.]",
+              "source": "Art. 19, §6º",
+              "generatedId": "4de60671-a938-41ab-b476-6550f18ea9bc"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 6,
+          "name": "Variação: Obra de referência (consulta local בלבד)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema identifica que o item solicitado é obra de referência (ex.: enciclopédias, mapas, coleções ou outras estipuladas pela biblioteca) e permite apenas consulta local, negando empréstimo domiciliar. [Fonte: Art. 16, Parágrafo único.]",
+              "source": "Art. 16, Parágrafo único",
+              "generatedId": "8b7a1c1f-5426-49cd-8948-8cf5bee2f8b5"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 7,
+          "name": "Exceção: Limite de quantidade de livros excedido",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que a solicitação excede o limite de até 3 (três) livros da coleção geral. [Fonte: Art. 17, I.]",
+              "source": "Art. 17, I",
+              "generatedId": "c005ec81-e8f9-42aa-9e1c-bc7876729430"
+            },
+            {
+              "text": "Sistema nega o empréstimo dos livros excedentes e registra o motivo da negativa. [Fonte: Art. 17, I.]",
+              "source": "Art. 17, I",
+              "generatedId": "ac3df335-5cc0-4a95-b1b6-08dc40987582"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Usuário especial (atendimento individual)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Atendente presta atendimento individual ao usuário especial durante a solicitação e execução do empréstimo. [Fonte: Art. 8º; Art. 10, §5º.]",
+              "source": "Art. 8º; Art. 10, §5º",
+              "generatedId": "5c1129a8-f113-4654-830b-82594a272fda"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Renovar Empréstimo de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita renovação do material emprestado por telefone, on-line ou no balcão de atendimento. [Fonte: Art. 18.]",
+          "source": "Art. 18",
+          "generatedId": "e755cf57-8eb9-4970-b194-aadcb61f16b9"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema identifica o empréstimo e valida que o material é livro da coleção geral. [Fonte: Art. 17, I; Art. 18.]",
+          "source": "Art. 17, I; Art. 18",
+          "generatedId": "bb0a516a-8e97-4bca-8c9d-1dc040d2ef30"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema valida que a renovação será realizada no máximo uma única vez para o empréstimo. [Fonte: Art. 17, §1º; Art. 18.]",
+          "source": "Art. 17, §1º; Art. 18",
+          "generatedId": "bfc13ceb-94e2-498f-9453-fe15b9c2bb5e"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema valida que a obra não está reservada. [Fonte: Art. 17, §1º.]",
+          "source": "Art. 17, §1º",
+          "generatedId": "7e403ca9-330b-40c5-be50-d6ec302cf7b8"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Sistema renova o prazo por igual período ao original (10 dias) e atualiza a data de devolução do empréstimo. [Fonte: Art. 17, I; Art. 17, §1º.]",
+          "source": "Art. 17, I; Art. 17, §1º",
+          "generatedId": "9c62e7ad-46a0-4623-9900-b6c423d7a520"
+        },
+        {
+          "stepIndex": 6,
+          "text": "Sistema confirma ao usuário a nova data de devolução, mantendo o dever de devolver na data marcada ou renovar quando não puder devolver dentro do prazo. [Fonte: Art. 13, I.]",
+          "source": "Art. 13, I",
+          "generatedId": "b98e5aff-123c-46cd-927e-13f50286e47c"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Renovação já realizada uma vez",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o empréstimo já teve a renovação utilizada uma única vez. [Fonte: Art. 17, §1º; Art. 18.]",
+              "source": "Art. 17, §1º; Art. 18",
+              "generatedId": "8cc997c7-ed8f-4d61-864d-d2ecf76c106b"
+            },
+            {
+              "text": "Sistema nega a renovação adicional e registra o motivo. [Fonte: Art. 17, §1º; Art. 18.]",
+              "source": "Art. 17, §1º; Art. 18",
+              "generatedId": "3ab19068-c9ac-4386-b879-f6807b8cbee6"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Obra reservada",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que a obra está reservada. [Fonte: Art. 17, §1º.]",
+              "source": "Art. 17, §1º",
+              "generatedId": "209671b9-d73b-4c66-971c-af537c555147"
+            },
+            {
+              "text": "Sistema nega a renovação por existir reserva para a obra. [Fonte: Art. 17, §1º.]",
+              "source": "Art. 17, §1º",
+              "generatedId": "f2642141-52fb-4541-93e0-2ee9129a99f9"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 2,
+          "name": "Variação: Livro de literatura de vestibular (renovação não permitida)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema identifica que o material é literatura de vestibular e não permite renovação do prazo. [Fonte: Art. 17, V; Art. 17, §1º.]",
+              "source": "Art. 17, V; Art. 17, §1º",
+              "generatedId": "4083ae93-1d59-4671-9b16-3618dae862d1"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Usuário especial (atendimento individual)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Atendente presta atendimento individual ao usuário especial durante a solicitação de renovação (telefone, on-line ou balcão). [Fonte: Art. 8º; Art. 10, §5º; Art. 18.]",
+              "source": "Art. 8º; Art. 10, §5º; Art. 18",
+              "generatedId": "3c507884-1ccd-4863-8cc1-035e4930847f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Registrar Devolução de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário devolve o livro e a sacola à biblioteca. [Fonte: Art. 19, §2º.]",
+          "source": "Art. 19, §2º",
+          "generatedId": "cf867920-04c9-4533-8b73-1a3607a1ff06"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema registra a devolução do material emprestado e da sacola. [Fonte: Art. 19, §2º.]",
+          "source": "Art. 19, §2º",
+          "generatedId": "cb4337cc-c0ef-4dc4-9632-ad7303c635f9"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema verifica e registra se o material foi devolvido nas mesmas condições de conservação em que foi emprestado. [Fonte: Art. 19, §2º.]",
+          "source": "Art. 19, §2º",
+          "generatedId": "04ff91ab-af01-4e4c-b5e5-237f83b92cda"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema verifica se a devolução ocorreu até a data estipulada para devolução. [Fonte: Art. 19, §3º.]",
+          "source": "Art. 19, §3º",
+          "generatedId": "27861983-367d-4582-beee-70892a16500f"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Devolução em atraso (geração de multa)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema calcula multa de R$ 0,80 (oitenta centavos) ao dia e por obra em atraso e registra a multa vinculada ao usuário. [Fonte: Art. 19, §3º.]",
+              "source": "Art. 19, §3º",
+              "generatedId": "d8845110-6892-4d70-b0fe-29f31ad93aef"
+            },
+            {
+              "text": "Sistema bloqueia a carteira do usuário caso a multa não seja paga, até a regularização das pendências. [Fonte: Art. 19, §5º.]",
+              "source": "Art. 19, §5º",
+              "generatedId": "032f25e2-964b-4b8c-bbac-9c4af7b1f6a7"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Sacola não devolvida",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica a não devolução da sacola vinculada ao empréstimo. [Fonte: Art. 19, §2º; Art. 19, §9º.]",
+              "source": "Art. 19, §2º; Art. 19, §9º",
+              "generatedId": "cb321aad-1cab-4d3a-9325-8254278c6861"
+            },
+            {
+              "text": "Sistema bloqueia a carteira do usuário, impossibilitando empréstimos, até a efetiva devolução ou reposição da sacola. [Fonte: Art. 19, §9º.]",
+              "source": "Art. 19, §9º",
+              "generatedId": "7086405f-72a5-4ac6-8daa-b45ca600b0ba"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Livro devolvido com dano",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema registra o dano no material devolvido e vincula a ocorrência ao usuário responsável. [Fonte: Art. 19, §2º; Art. 19, §6º.]",
+              "source": "Art. 19, §2º; Art. 19, §6º",
+              "generatedId": "0f517553-3c74-4642-b9db-c3b29a92fa53"
+            },
+            {
+              "text": "Sistema suspende o usuário dos serviços de empréstimo até a reposição do material ou pagamento do valor equivalente. [Fonte: Art. 19, §6º.]",
+              "source": "Art. 19, §6º",
+              "generatedId": "b599d0bb-6a0a-4cea-876c-93008ed570db"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Registrar Pagamento de Multa de Atraso de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita a quitação de multa pendente para regularizar a carteira e restabelecer a possibilidade de empréstimos. [Fonte: Art. 19, §5º.]",
+          "source": "Art. 19, §5º",
+          "generatedId": "278cd2d8-a710-4b5c-a5d9-2351dfd4d07c"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema calcula o valor devido de multa como R$ 0,80 ao dia e por obra em atraso para as multas pendentes. [Fonte: Art. 19, §3º.]",
+          "source": "Art. 19, §3º",
+          "generatedId": "b8962628-052c-46c4-8cca-6016bdaa855f"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Usuário efetua o pagamento do valor da multa calculada. [Fonte: Art. 19, §5º.]",
+          "source": "Art. 19, §5º",
+          "generatedId": "59303a40-7475-40fd-ba6a-55b9ccc28688"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema registra a quitação da multa e desbloqueia a carteira do usuário. [Fonte: Art. 19, §5º.]",
+          "source": "Art. 19, §5º",
+          "generatedId": "d76f6725-0c52-4d01-83cd-f88a8b47ac9b"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Multa não paga (manutenção/aplicação de bloqueio)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema registra a não quitação da multa pendente. [Fonte: Art. 19, §5º.]",
+              "source": "Art. 19, §5º",
+              "generatedId": "913aa229-8e62-4111-9072-804a3d08ad35"
+            },
+            {
+              "text": "Sistema mantém ou aplica o bloqueio da carteira do usuário até a regularização das pendências. [Fonte: Art. 19, §5º.]",
+              "source": "Art. 19, §5º",
+              "generatedId": "4003c241-03dd-484e-a751-904f2c1f47a8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Registrar Dano ou Extravio de Livro Emprestado",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário comunica imediatamente a eventual perda do material sob sua responsabilidade ou apresenta o material com dano. [Fonte: Art. 13, VI; Art. 19, §6º.]",
+          "source": "Art. 13, VI; Art. 19, §6º",
+          "generatedId": "76622493-4568-48d0-8196-0ea1a6c996a8"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema registra a ocorrência de dano ou extravio vinculada ao usuário responsável pelo empréstimo (inclusive se houve cessão de carteira e senha). [Fonte: Art. 19; Art. 19, §6º.]",
+          "source": "Art. 19; Art. 19, §6º",
+          "generatedId": "f7fb4d04-f4a1-4486-985d-bfb31a43b222"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra que eventuais multas geradas antes do comunicado do usuário deverão ser quitadas pelo mesmo. [Fonte: Art. 19, §10.]",
+          "source": "Art. 19, §10",
+          "generatedId": "136bdcef-3a33-4b87-9e6e-a81b67ac3c19"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema exige reposição do mesmo material ou pagamento do valor equivalente para regularização do dano/extravio. [Fonte: Art. 19, §6º.]",
+          "source": "Art. 19, §6º",
+          "generatedId": "60575915-579d-44c7-99c2-d0112abf72aa"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Sistema suspende o usuário dos serviços de empréstimo até a efetiva reposição do material. [Fonte: Art. 19, §6º.]",
+          "source": "Art. 19, §6º",
+          "generatedId": "60636b43-18a9-4b8d-b8f0-3207410a6d3d"
+        },
+        {
+          "stepIndex": 6,
+          "text": "Sistema exige assinatura de declaração do ocorrido no ato da quitação do valor equivalente ao material danificado ou extraviado. [Fonte: Art. 19, §11.]",
+          "source": "Art. 19, §11",
+          "generatedId": "69d3abfa-86af-4d4c-a4db-0441e684498d"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Dano ou extravio de sacola (reposição por pagamento)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra a obrigação do usuário de repor a sacola mediante pagamento de R$ 5,00 (cinco reais), ficando suspenso dos serviços de empréstimo até a efetiva reposição. [Fonte: Art. 19, §7º.]",
+              "source": "Art. 19, §7º",
+              "generatedId": "c4633d26-6260-4dbf-bea4-f3f30568d454"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Não ocorre reposição nem pagamento do valor equivalente",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema registra que o usuário não realizou reposição do material nem quitou valor equivalente. [Fonte: Art. 19, §6º.]",
+              "source": "Art. 19, §6º",
+              "generatedId": "5ae79441-8b3b-4da9-b90f-c6089db57d17"
+            },
+            {
+              "text": "Sistema mantém a suspensão do usuário dos serviços de empréstimo. [Fonte: Art. 19, §6º.]",
+              "source": "Art. 19, §6º",
+              "generatedId": "eb6dab15-e244-4292-aa80-d732899e51d2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Gerenciar Disponibilização de Livro Reservado",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Sistema registra a liberação do material reservado pelo sistema, tornando-o disponível para retirada. [Fonte: Art. 17, §2º.]",
+          "source": "Art. 17, §2º",
+          "generatedId": "cda1fbdb-9ac2-45ef-a7ef-2b56c42c5d43"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema envia notificação por e-mail gerado pelo sistema informando a liberação do material reservado ao usuário. [Fonte: Art. 17, §2º.]",
+          "source": "Art. 17, §2º",
+          "generatedId": "44394fe0-3ad3-4c3c-9325-b822d1d96160"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema mantém o material disponível por 48 (quarenta e oito) horas após a liberação pelo sistema. [Fonte: Art. 17, §2º.]",
+          "source": "Art. 17, §2º",
+          "generatedId": "75a5fb39-11f8-4264-b47a-d1cf256ce0e5"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema, após as 48 (quarenta e oito) horas, registra a perda do direito do usuário sobre o material reservado quando não foi possível contato por e-mail ou telefone. [Fonte: Art. 17, §3º.]",
+          "source": "Art. 17, §3º",
+          "generatedId": "9aa0483d-f992-4612-b31a-408a6370cf7b"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Variação: Notificação por telefone realizada por funcionário",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Funcionário da biblioteca entra em contato via telefone com o usuário para informar a liberação do material reservado. [Fonte: Art. 17, §2º.]",
+              "source": "Art. 17, §2º",
+              "generatedId": "31bc0761-046a-4574-8447-4901fb6fa545"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cobrar Devolução Atrasada e Multas Pendentes de Empréstimo",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Sistema identifica usuários com materiais a serem devolvidos em atraso e/ou multas pendentes. [Fonte: Art. 20.]",
+          "source": "Art. 20",
+          "generatedId": "4c94314e-1bd0-4de4-baa6-c79339872085"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema registra a realização de telefonemas ao usuário, com histórico de resgate. [Fonte: Art. 20, I.]",
+          "source": "Art. 20, I",
+          "generatedId": "b68d8a11-a80d-4155-b5af-4674b3f158f7"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra o envio de carta por e-mail ao usuário. [Fonte: Art. 20, II.]",
+          "source": "Art. 20, II",
+          "generatedId": "2a34b7e3-a66c-456a-ac62-f79c2ccd6f67"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema registra o envio de correspondência pelo correio ao endereço fornecido no cadastro do usuário. [Fonte: Art. 20, III.]",
+          "source": "Art. 20, III",
+          "generatedId": "299c9a48-ca97-4dd4-b6eb-87b432e35bf3"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Cobrança realizada de forma conjunta ou isolada",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema permite executar as providências de cobrança de forma conjunta ou isoladamente entre telefonemas, carta por e-mail e correspondência pelo correio. [Fonte: Art. 20.]",
+              "source": "Art. 20",
+              "generatedId": "bc497121-e3b4-4efb-8696-8cf6b1fba7cb"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "GAP_01",
+      "context": "Pagamento de multa e regularização de pendências [Art. 19, §5º; Art. 19, §3º]",
+      "affirmation": "O regulamento define multa de R$ 0,80 ao dia e por obra em atraso e que o não pagamento bloqueia a carteira até regularização, mas não descreve como/onde o pagamento é efetuado e registrado.",
+      "question": "Quais são os meios/canais de pagamento aceitos para a multa (ex.: dinheiro, boleto, PIX), onde o pagamento é realizado (balcão/online) e qual comprovante/registro deve ser emitido?",
+      "expected_type": "enum",
+      "suggested_location": "Seção de procedimentos administrativos/financeiros da biblioteca ou normativo complementar (decreto/regimento interno)."
+    },
+    {
+      "id": "GAP_02",
+      "context": "Reposição por dano/extravio: 'valor equivalente' [Art. 19, §6º; Art. 19, §11]",
+      "affirmation": "O regulamento permite reposição do material ou pagamento do valor equivalente, mas não define como o valor equivalente é determinado.",
+      "question": "Qual critério deve ser usado para calcular o 'valor equivalente' (preço de capa, nota fiscal, cotação de mercado, tabela interna) e como tratar obras fora de catálogo?",
+      "expected_type": "text",
+      "suggested_location": "Anexo/tabela de valores, política de reposição do acervo ou instrução normativa interna."
+    },
+    {
+      "id": "GAP_03",
+      "context": "Identificação de itens não emprestáveis: 'obras de referência' e 'outras estipuladas pela biblioteca' [Art. 16, Parágrafo único]",
+      "affirmation": "O regulamento lista exemplos de obras de referência e menciona 'outras estipuladas pela biblioteca' como não emprestáveis, mas não fornece lista completa nem critérios de classificação.",
+      "question": "Quais obras (ou classes do acervo) são consideradas 'obras de referência' ou 'outras estipuladas pela biblioteca' e como o sistema deve identificar/etiquetar esses itens?",
+      "expected_type": "text",
+      "suggested_location": "Política de desenvolvimento de coleções, catálogo/parametrização do acervo no sistema ou ato interno da coordenação."
+    },
+    {
+      "id": "GAP_04",
+      "context": "Reserva de material: regras de solicitação e fila [Art. 17, §1º; Art. 17, §2º; Art. 17, §3º]",
+      "affirmation": "O regulamento trata da liberação de reserva, notificação e prazo de 48 horas, mas não descreve como a reserva é solicitada, como funciona a fila e quais estados a reserva pode assumir.",
+      "question": "Como o usuário solicita uma reserva (balcão/on-line), qual a regra de ordenação de fila, quantas reservas simultâneas são permitidas e o que ocorre quando o usuário é contatado mas não retira o material em 48 horas?",
+      "expected_type": "text",
+      "suggested_location": "Seção específica de reservas no regulamento completo (não presente no trecho) ou manual do sistema/serviços on-line."
+    }
+  ],
+  "ambiguous_info": [
+    {
+      "id": "AMB_01",
+      "context": "Renovação: abrangência e exceções [Art. 17, §1º; Art. 18]",
+      "issue": "Possível conflito/ambiguidade: Art. 18 indica que a renovação do material emprestado pode ser feita (telefone/on-line/balcão) 'uma única vez', enquanto Art. 17, §1º exclui revistas e literaturas de vestibular da renovação.",
+      "question": "A regra do Art. 18 se aplica a todos os materiais ou deve respeitar as exceções do Art. 17, §1º (revistas e literaturas de vestibular sem renovação)?",
+      "impacted_use_cases": [
+        "Renovar Empréstimo de Livro"
+      ]
+    },
+    {
+      "id": "AMB_02",
+      "context": "Limites por tipo de livro e cumulatividade [Art. 17, I; Art. 17, V]",
+      "issue": "Ambiguidade sobre cumulatividade: há limite de até 3 livros para 'coleção geral' e também até 3 para 'literaturas de vestibular', mas não está explícito se os limites são independentes (3+3) ou se existe um limite total de livros por usuário.",
+      "question": "O usuário pode ter simultaneamente até 3 livros da coleção geral e até 3 de literatura de vestibular (total 6), ou existe um limite total de livros independente do tipo?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo Domiciliar de Livro"
+      ]
+    },
+    {
+      "id": "AMB_03",
+      "context": "Contagem de prazos (devolução e renovação) [Art. 17, I; Art. 17, §1º]",
+      "issue": "Ambiguidade operacional: o regulamento informa 'prazo de devolução de 10 dias' e renovação 'por igual período', mas não explicita se os dias são corridos ou úteis e a partir de qual marco temporal o prazo é contado/estendido.",
+      "question": "Os 10 dias são dias corridos ou úteis, e o prazo conta a partir da data/hora do empréstimo? Na renovação, o acréscimo de 10 dias conta a partir da data da renovação ou da data de vencimento anterior?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo Domiciliar de Livro",
+        "Renovar Empréstimo de Livro",
+        "Registrar Devolução de Livro"
+      ]
+    },
+    {
+      "id": "AMB_04",
+      "context": "Reserva: critério de perda do direito e obrigação de tentativas de contato [Art. 17, §2º; Art. 17, §3º]",
+      "issue": "Condição incompleta: a perda do direito está vinculada a 'não conseguir entrar em contato por e-mail ou telefone' após 48 horas, mas não define se é obrigatório tentar ambos canais, nem o que ocorre se houve contato bem-sucedido e o usuário não retirar em 48 horas.",
+      "question": "A biblioteca deve tentar contato por e-mail e por telefone obrigatoriamente? Se o usuário foi contatado com sucesso, ele ainda perde o direito se não retirar o material em 48 horas?",
+      "impacted_use_cases": [
+        "Gerenciar Disponibilização de Livro Reservado"
+      ]
+    },
+    {
+      "id": "AMB_05",
+      "context": "Suspensão até 'efetiva reposição' vs pagamento de valor equivalente [Art. 19, §6º; Art. 19, §11]",
+      "issue": "Ambiguidade: o texto prevê reposição do material ou pagamento do valor equivalente, mas a suspensão é descrita como vigente 'até a efetiva reposição', sem explicitar se a quitação do valor equivalente encerra a suspensão.",
+      "question": "O pagamento do valor equivalente encerra a suspensão do usuário dos serviços de empréstimo da mesma forma que a reposição física do material?",
+      "impacted_use_cases": [
+        "Registrar Dano ou Extravio de Livro Emprestado"
+      ]
+    },
+    {
+      "id": "AMB_06",
+      "context": "Uso de sacola no empréstimo [Art. 19, §1º; Art. 19, §2º; Art. 19, §9º]",
+      "issue": "Ambiguidade operacional: o regulamento afirma que 'no empréstimo será utilizada sacola' e que deve ser devolvida, mas não define se a sacola é obrigatória para todo empréstimo de livro, nem regras de quantidade (uma por obra ou por operação).",
+      "question": "A sacola é obrigatória em todo empréstimo domiciliar de livro? A sacola é uma por empréstimo (operação) ou por obra? Como o sistema deve registrar a associação sacola↔empréstimo?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo Domiciliar de Livro",
+        "Registrar Devolução de Livro"
+      ]
+    },
+    {
+      "id": "AMB_07",
+      "context": "Cobrança de devoluções/multas: momento e periodicidade [Art. 20]",
+      "issue": "Vagueza: o regulamento lista providências de cobrança (telefonemas, e-mail, correio) 'conjunta ou isoladamente', mas não define quando iniciar cobrança, frequência, quantidade de tentativas ou critérios de escalonamento.",
+      "question": "Em que prazo após o vencimento a cobrança deve iniciar e qual a periodicidade/quantidade mínima/máxima de tentativas por canal?",
+      "impacted_use_cases": [
+        "Cobrar Devolução Atrasada e Multas Pendentes de Empréstimo"
+      ]
+    }
+  ],
+  "extracted_rules": [
+    {
+      "rule_id": "RULE_01",
+      "name": "Pré-requisito de empréstimo domiciliar: apresentação de carteira atualizada",
+      "value": 1,
+      "unit": "boolean",
+      "condition": "Para realizar empréstimo domiciliar, o usuário deve apresentar carteira de usuário atualizada",
+      "source": "Art. 16"
+    },
+    {
+      "rule_id": "RULE_02",
+      "name": "Renovação anual do cadastro do usuário",
+      "value": 1,
+      "unit": "years",
+      "condition": "Cadastro dos usuários deve ser renovado a cada ano",
+      "source": "Art. 7º, §4º"
+    },
+    {
+      "rule_id": "RULE_03",
+      "name": "Limite de empréstimo domiciliar de livros da coleção geral",
+      "value": 3,
+      "unit": "items",
+      "condition": "Livros da coleção geral",
+      "source": "Art. 17, I"
+    },
+    {
+      "rule_id": "RULE_04",
+      "name": "Prazo de devolução de livros da coleção geral",
+      "value": 10,
+      "unit": "days",
+      "condition": "Livros da coleção geral",
+      "source": "Art. 17, I"
+    },
+    {
+      "rule_id": "RULE_05",
+      "name": "Limite de empréstimo domiciliar de literaturas de vestibular",
+      "value": 3,
+      "unit": "items",
+      "condition": "Literaturas de vestibular",
+      "source": "Art. 17, V"
+    },
+    {
+      "rule_id": "RULE_06",
+      "name": "Prazo de devolução de literaturas de vestibular",
+      "value": 10,
+      "unit": "days",
+      "condition": "Literaturas de vestibular",
+      "source": "Art. 17, V"
+    },
+    {
+      "rule_id": "RULE_07",
+      "name": "Renovação do empréstimo: quantidade máxima",
+      "value": 1,
+      "unit": "times",
+      "condition": "Renovação permitida uma única vez por igual período, desde que a obra não esteja reservada; com exceções previstas",
+      "source": "Art. 17, §1º; Art. 18"
+    },
+    {
+      "rule_id": "RULE_08",
+      "name": "Prazo de disponibilidade de material reservado após liberação",
+      "value": 48,
+      "unit": "hours",
+      "condition": "Após liberação do material reservado pelo sistema",
+      "source": "Art. 17, §2º"
+    },
+    {
+      "rule_id": "RULE_09",
+      "name": "Multa por atraso",
+      "value": 0.8,
+      "unit": "BRL_per_day_per_item",
+      "condition": "Não devolução do material na data estipulada",
+      "source": "Art. 19, §3º"
+    },
+    {
+      "rule_id": "RULE_10",
+      "name": "Bloqueio por não pagamento de multa",
+      "value": 1,
+      "unit": "boolean",
+      "condition": "Não pagamento da multa implica bloqueio da carteira até regularização",
+      "source": "Art. 19, §5º"
+    },
+    {
+      "rule_id": "RULE_11",
+      "name": "Suspensão por dano ou extravio de material",
+      "value": 1,
+      "unit": "boolean",
+      "condition": "Usuário deve repor o material ou valor equivalente; fica suspenso dos serviços de empréstimo até efetiva reposição",
+      "source": "Art. 19, §6º"
+    },
+    {
+      "rule_id": "RULE_12",
+      "name": "Custo de reposição da sacola por dano/extravio",
+      "value": 5,
+      "unit": "BRL",
+      "condition": "Dano ou extravio da sacola de empréstimo",
+      "source": "Art. 19, §7º"
+    },
+    {
+      "rule_id": "RULE_13",
+      "name": "Bloqueio por não devolução da sacola",
+      "value": 1,
+      "unit": "boolean",
+      "condition": "Não devolução da sacola implica bloqueio da carteira até devolução ou reposição",
+      "source": "Art. 19, §9º"
+    }
+  ]
+}

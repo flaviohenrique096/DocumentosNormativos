@@ -1,0 +1,254 @@
+FOCO/ESCOPO DO SISTEMA: Empréstimo de livros
+MODO: only
+INSTRUÇÕES:
+- Se MODE=only: gere APENAS casos de uso diretamente relacionados ao FOCO.
+- Se MODE=prioritize: priorize casos de uso do FOCO, e inclua outros apenas se forem essenciais/fortemente suportados pelo texto.
+- Se o FOCO for mencionado mas faltar regra objetiva no trecho lido, registre missing_info/ambiguous_info (NÃO INVENTE).
+
+REGULAMENTO:
+--- TRECHO C0001 (ordem 1) ---
+SECRETARIA DE ESTADO DA CULTURA DO MARANHÃO
+PORTARIA Nº  135, DE 19 DE AGOSTO   DE 2025
+Institui   o   regulamento   da   Biblioteca
+Benedito Leite, vinculada à Secretaria de
+Estado da Cultura do Maranhão.
+O  SECRETÁRIO DE ESTADO DA CULTURA DO MARANHÃO         ,  no  uso  das
+atribuições que lhe conferem a legislação estadual vigente, notadamente a Lei nº 10.213,
+de 9 de março de 2015 e o Decreto 38.398, de 7 de julho de 2023, resolve:
+
+--- TRECHO C0002 (ordem 2) ---
+CAPÍTULO I - DAS DISPOSIÇÕES GERA   IS
+
+--- TRECHO C0003 (ordem 3) ---
+Art. 1º - A Biblioteca Pública Benedito Leite, situada na cidade de São Luís, capital do
+Estado  do  Maranhão  e  vinculada  à  Secretaria  de  Estado  da  Cultura, doravante
+denominada “Biblioteca”, é um espaço destinado à promoção da leitura, à pesquisa, ao
+acesso à informação e à cultura, sendo um bem público de uso coletivo.
+
+--- TRECHO C0004 (ordem 4) ---
+Art. 2º - Este regulamento tem por finalidade a definição de normas e diretrizes de uso e
+funcionamento da Biblioteca, assim como nortear e disciplinar a conduta e participação
+dos usuários e colaboradores em projetos, ações, atividades e programas realizados no
+local,  visando  garantir  um  ambiente  adequado  ao  atendimento  dos  usuários  e  à
+preservação do acervo e patrimônio público.
+
+--- TRECHO C0005 (ordem 5) ---
+Art. 3º - A Biblioteca tem como finalidades principais:
+I - oferecer acesso à informação e ao conhecimento por meio de seu acervo bibliográfico
+e de serviços ao público;
+II - fomentar  a  pesquisa,  a  leitura  e  a  cultura,  promovendo  atividades  educativas  e
+culturais; e
+III - garantir o acesso democrático  ao seu espaço e às suas atividades,  observando a
+pluralidade cultural e a inclusão social.
+
+--- TRECHO C0006 (ordem 6) ---
+Art. 4º - A Biblioteca Benedito Leite é regida pelos seguintes princípios:
+I - Promoção da leitura e do conhecimento como instrumentos de cidadania;
+II - Democratização do acesso aos bens culturais e literários;
+III - Respeito à diversidade cultural e incentivo ao pensamento crítico;
+IV - Conservação e proteção do patrimônio bibliográfico e documental.
+
+--- TRECHO C0007 (ordem 7) ---
+CAPÍTULO II  - DO FUNCIONAMENTO DA     BIBLIOTECA
+
+--- TRECHO C0008 (ordem 8) ---
+Art. 5º - A Biblioteca é aberta ao público, podendo ser utilizada por qualquer cidadão,
+independentemente de idade ou escolaridade, desde que respeite as regras do local, o
+silêncio e as diretrizes de uso dos espaços e acervo.
+
+--- TRECHO C0009 (ordem 9) ---
+Art. 6º - Os horários de funcionamento da Biblioteca serão definidos pela administração
+e divulgados amplamente, podendo haver alteração em razão de eventos, manutenção ou
+outras necessidades institucionais, o que também deverá ser divulgado.
+
+--- TRECHO C0010 (ordem 10) ---
+Art. 7º - O acesso ao público será livre e gratuito, sendo vedada a cobrança de qualquer
+taxa para consulta ao acervo ou utilização dos serviços oferecidos, salvo em eventos
+específicos  onde pode  haver  cobrança,  desde  que previamente  autorizada  pela
+administração e amplamente divulgado.
+
+--- TRECHO C0011 (ordem 11) ---
+Art. 8º - O público deverá ser informado sobre eventuais mudanças no funcionamento
+por meio de canais oficiais da Biblioteca nas redes sociais e avisos afixados em suas
+dependências.
+
+--- TRECHO C0012 (ordem 12) ---
+CAPÍTULO III - DO ACESSO E USO DOS   ESPAÇOS
+
+--- TRECHO C0013 (ordem 13) ---
+Art.  9º  -  A   Biblioteca   Benedito   Leite   possui   as  seguintes   áreas:
+I - Áreas comuns: espaços destinados ao atendimento ao público, como salas de leitura,
+setores de empréstimo e espaços para eventos culturais e educativos;
+II - Áreas restritas:  locais  de  acesso  exclusivo  a  servidores  e  funcionários,  como
+administração, acervo técnico e depósitos de livros.
+
+--- TRECHO C0014 (ordem 14) ---
+Art. 10 - O acesso às áreas restritas será permitido apenas a servidores e funcionários
+autorizados.  Visitantes  poderão  acessar  essas  áreas  somente  com  autorização  da
+administração.
+
+--- TRECHO C0015 (ordem 15) ---
+Art. 11 - Menores de 12 anos deverão estar acompanhados de pais ou responsáveis legais
+para adentrar às dependências da Biblioteca e nela permanecer.
+
+--- TRECHO C0016 (ordem 16) ---
+CAPÍTULO IV  – DO USO DOS COMPUTADO    RES
+
+--- TRECHO C0017 (ordem 17) ---
+Art. 12 - Os  computadores  do  serviço  de  Telecentro  da Biblioteca  Benedito  Leite
+destinam-se ao uso público e gratuito para fins acadêmicos e consultas pessoais.
+
+--- TRECHO C0018 (ordem 18) ---
+Art. 13 - A Biblioteca não se responsabiliza por manter arquivos, dados, ou pastas de
+usuários.
+
+--- TRECHO C0019 (ordem 19) ---
+Art. 14 - É proibido:
+I – copiar, alterar, adicionar ou remover arquivos e programas da rede;
+II – criar ou usar programas para coletar e/ou bloquear informações da rede;
+III – violar ou tentar violar os sistemas de segurança dos recursos computacionais;
+IV – infringir  a  Lei  de  Proteção  da  Propriedade  Intelectual  (Lei  nº  9.609,  de 19  de
+fevereiro de 1998);
+V – utilizar os computadores da Biblioteca e seus recursos para cometer crimes, criar e/ou
+propagar vírus, worms, trojans, correntes, spams ou utilizá-los com finalidade política,
+religiosa ou comercial.
+
+--- TRECHO C0020 (ordem 20) ---
+CAPÍTULO  V – DO EMPRÉSTI MO DE  ACERVO
+BIBLIOGRÁFICO
+
+--- TRECHO C0021 (ordem 21) ---
+Art. 15 - O empréstimo de materiais é facultado aos usuários com cadastro ativo na
+Biblioteca,  desde  que  não  tenha  restrições  decorrentes  de  violações  de  quaisquer
+disposições deste regimento interno.
+
+--- TRECHO C0022 (ordem 22) ---
+Art. 16 - Cada usuário poderá tomar emprestado até 3 (três) livros por vez, pelo período
+máximo de 8 (oito) dias corridos.
+
+--- TRECHO C0023 (ordem 23) ---
+Art. 17 - O empréstimo de materiais poderá ser renovado 02 (duas) vezes, pelo mesmo
+prazo.
+
+--- TRECHO C0024 (ordem 24) ---
+Art. 18 - Os materiais emprestados devem ser devolvidos nas mesmas condições em que
+foram entregues, sem quaisquer danos, sob pena de restrição de empréstimos e outras
+penalidades cabíveis.
+
+--- TRECHO C0025 (ordem 25) ---
+Art. 19 - A não devolução de materiais emprestados poderá implicar no cancelamento do
+cadastro, sem prejuízo da aplicação de outras sanções previstas pela legislação em vigor
+e neste regimento interno.
+
+--- TRECHO C0026 (ordem 26) ---
+CAPÍTULO  VI - DAS NORMAS DE SEGURA    NÇA
+
+--- TRECHO C0027 (ordem 27) ---
+Art. 20 - O ambiente interno e externo da Biblioteca deverá ser monitorado por meio de
+câmeras de segurança e rondas regulares como forma de contribuir para a proteção dos
+frequentadores e do patrimônio público.
+
+--- TRECHO C0028 (ordem 28) ---
+Art. 21 - É proibido:
+I - danificar ou extraviar materiais bibliográficos, equipamentos ou móveis da Biblioteca;
+II - tocar em documentos ou objetos expostos sem autorização expressa;
+III - portar objetos perigosos ou que representem risco à segurança das pessoas ou ao
+acervo e patrimônio público;
+IV - circular com skates, bicicletas, patinetes ou similares dentro das dependências da
+Biblioteca;
+V  - praticar  atos  que  comprometam  a  ordem,  o  silêncio  e  o  bom  funcionamento  do
+ambiente.
+
+--- TRECHO C0029 (ordem 29) ---
+Art. 22 - A Biblioteca Benedito Leite não se responsabiliza por objetos pessoais deixados
+ou extraviados em suas dependências.
+
+--- TRECHO C0030 (ordem 30) ---
+CAPÍTULO V  II - DA LIMPEZA E CONSERV   AÇÃO DOS ESPAÇOS
+
+--- TRECHO C0031 (ordem 31) ---
+Art. 23 - Usuários, visitantes e servidores devem zelar pela limpeza e conservação das
+instalações, bem como pela integridade do acervo público.
+
+--- TRECHO C0032 (ordem 32) ---
+Art. 24 - O consumo de alimentos e bebidas é permitido somente nas áreas autorizadas e
+os usuários devem descartar corretamente os resíduos e manter o ambiente limpo.
+
+--- TRECHO C0033 (ordem 33) ---
+CAPÍTULO V  III - DAS CONDIÇÕES GERAIS    DE INGRESSO E
+PERMANÊNCIA
+
+--- TRECHO C0034 (ordem 34) ---
+Art. 25 - É vedada a entrada de animais na Biblioteca, exceto cães-guia ou animais de
+assistência emocional, conforme legislação vigente.
+
+--- TRECHO C0035 (ordem 35) ---
+Art.  26 - Durante  o  uso  das  dependências  da  Biblioteca,  os  visitantes  devem:
+I - manter o silêncio em espaços destinados à leitura e estudo;
+II - utilizar dispositivos eletrônicos de forma silenciosa ou com fones de ouvido;
+III - respeitar os demais usuários e os servidores da Biblioteca, em conformidade com o
+artigo 331 do Decreto Lei nº 2.848 de 07 de dezembro de 1940.
+
+--- TRECHO C0036 (ordem 36) ---
+Art. 27 - Para  acesso  às  dependências  da  Biblioteca,  os  usuários  devem  apresentar
+condições  mínimas  de  higiene e  vestimenta  adequadas  ao  ambiente,  sendo  vedada  a
+entrada  de  pessoas descalças, sem camisa ou usando trajes que comprometam a
+ordem e o bom funcionamento do espaço.
+
+--- TRECHO C0037 (ordem 37) ---
+Art. 28 - As visitas de grupos escolares, entidades e empresas devem ser agendadas
+previamente junto à administração da Biblioteca.
+
+--- TRECHO C0038 (ordem 38) ---
+CAPÍTULO  IX - DA REALIZAÇÃO DE EVE   NTOS E ATIVIDADES
+
+--- TRECHO C0039 (ordem 39) ---
+Art. 29 - A Biblioteca poderá sediar eventos culturais, palestras, exposições e outras
+atividades relacionadas à sua missão institucional.
+
+--- TRECHO C0040 (ordem 40) ---
+Art. 30 - Os interessados em realizar eventos na Biblioteca devem submeter solicitação
+por escrito à administração, com antecedência mínima de 15 dias, contendo informações
+detalhadas sobre o evento.
+
+--- TRECHO C0041 (ordem 41) ---
+Art. 31 - Todos os eventos devem seguir as diretrizes estabelecidas pela administração e
+não podem comprometer o funcionamento regular da Biblioteca.
+
+--- TRECHO C0042 (ordem 42) ---
+CAPÍTULO  X - DAS SANÇÕES
+
+--- TRECHO C0043 (ordem 43) ---
+Art. 32 - O descumprimento deste  regulamento poderá acarretar sanções ao usuário,
+sendo:
+I - Advertência formal;
+II – Em caso de reincidência, restrição ao acesso à Biblioteca por prazo determinado,
+podendo ser de 30 (trinta), 60 (sessenta) ou 90 (noventa) dias.
+
+--- TRECHO C0044 (ordem 44) ---
+Art. 33 - Os casos de danos ao patrimônio da Biblioteca serão tratados de acordo com a
+legislação aplicável, podendo o infrator ser responsabilizado civil e administrativamente,
+inclusive  podendo  ser  impedido  de  acessar  as  dependências  da  biblioteca por  prazo
+indeterminado.
+
+--- TRECHO C0045 (ordem 45) ---
+CAPÍTULO  XI - DISPOSIÇÕES FINAIS
+
+--- TRECHO C0046 (ordem 46) ---
+Art. 34 - O desconhecimento deste regulamento não exime o usuário ou visitante de sua
+responsabilidade  pelo  cumprimento  das  normas  aqui  estabelecidas, dos  usos, bons
+costumes e regra sociais.
+
+--- TRECHO C0047 (ordem 47) ---
+Art. 35 - A  Biblioteca  poderá  realizar  registros  fotográficos  e  audiovisuais  de  suas
+atividades para fins de divulgação institucional e documentação histórica.
+
+--- TRECHO C0048 (ordem 48) ---
+Art. 36 - Casos  omissos  neste  regulamento  serão  resolvidos  pela  administração  da
+Biblioteca, em conformidade com as diretrizes da Secretaria de Estado da Cultura do
+Maranhão.
+
+--- TRECHO C0049 (ordem 49) ---
+Art. 37 - Este regulamento entra em vigor na data de sua publicação.
+YURI ARRUDA MILHOMEM
+SECRETÁRIO DE ESTADO DA CULTURA DO MARANHÃO

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="0e8729ea-f2b4-4ead-b2ba-a7c6d3181688">
+    Realizar Empréstimo de Livros
+    <main_flow>
+      <phrase id="8ef13c72-696d-4180-be23-dadac46e8114">Usuário apresenta cadastro ativo na Biblioteca [Fonte: Art. 15].</phrase> OK
+      <phrase id="7b24977c-2150-411c-87e9-97f9bcb496fc">Sistema verifica se o usuário não possui restrições [Fonte: Art. 15].</phrase> OK
+      <phrase id="b34aa609-9a44-4cd0-8d90-c9040ba0dd1b">Usuário seleciona até 3 livros para empréstimo [Fonte: Art. 16].</phrase> OK
+      <phrase id="084fec37-0893-47dc-96fa-10f45854098f">Sistema registra o empréstimo dos livros por 8 dias corridos [Fonte: Art. 16].</phrase> OK
+    </main_flow>
+    <alternative_flow id="c5f107f0-0d8e-43bb-b432-0c00d2c17099" ext:parent_phrase_id="7b24977c-2150-411c-87e9-97f9bcb496fc" ext:kind="alternative">
+      Exceção: Usuário com Restrições
+      <flow id="f9f044c0-6e7f-42ac-9a00-162ae61422b1">Sistema identifica restrições no cadastro do usuário [Fonte: Art. 15].</flow> OK
+      <flow id="fa837c5f-b14c-4b4f-ad0f-7bf87e9a11b4">Sistema bloqueia o empréstimo e notifica o usuário sobre a restrição [Fonte: Art. 15].</flow> OK
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="0e8729ea-f2b4-4ead-b2ba-a7c6d3181688" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="d2bab1c7-2ec3-4659-996e-35ec9b2ce2e0">
+    Renovar Empréstimo de Livros
+    <main_flow>
+      <phrase id="bd20c49d-4a29-42d6-8134-f58015cb7e14">Usuário solicita renovação do empréstimo [Fonte: Art. 17].</phrase>
+      <phrase id="05b0d5fb-bb3c-4fbe-9d61-88074fff04c1">Sistema verifica se o empréstimo pode ser renovado [Fonte: Art. 17].</phrase>
+      <phrase id="cbce4aa1-ea02-4bc0-bf5f-d483b64edabf">Sistema renova o empréstimo por mais 8 dias corridos [Fonte: Art. 17].</phrase>
+    </main_flow>
+    <alternative_flow id="1909c63f-9c81-4733-9a58-01186cbb1c1f" ext:parent_phrase_id="05b0d5fb-bb3c-4fbe-9d61-88074fff04c1" ext:kind="alternative">
+      Exceção: Limite de Renovações Atingido
+      <flow id="ac76934b-9d65-4c7b-9172-f208ddc45160">Sistema identifica que o limite de 2 renovações foi atingido [Fonte: Art. 17].</flow>
+      <flow id="b9175c0a-bd31-4b4d-a37d-0f8d2a8ac46e">Sistema bloqueia a renovação e notifica o usuário [Fonte: Art. 17].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="d2bab1c7-2ec3-4659-996e-35ec9b2ce2e0" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="2b536a33-cf4d-430a-95c0-6261ad3319b9">
+    Devolver Livros Emprestados
+    <main_flow>
+      <phrase id="3a9c6012-2776-4992-9970-b7ee7da4d585">Usuário devolve os livros emprestados [Fonte: Art. 18].</phrase>
+      <phrase id="a8a56585-d0ab-415a-9cb3-b39fdccd4873">Sistema verifica as condições dos livros devolvidos [Fonte: Art. 18].</phrase>
+      <phrase id="bf67e411-5891-42e3-9157-186368c65471">Sistema registra a devolução dos livros [Fonte: Art. 18].</phrase>
+    </main_flow>
+    <alternative_flow id="4bffdec1-a15c-418b-888b-29b3d4c45d2d" ext:parent_phrase_id="a8a56585-d0ab-415a-9cb3-b39fdccd4873" ext:kind="alternative">
+      Exceção: Livro Danificado
+      <flow id="b1219c2f-0fcf-4ded-aa51-b7c4f65ac936">Sistema identifica danos nos livros devolvidos [Fonte: Art. 18].</flow>
+      <flow id="f62e6336-54f5-4902-8f9d-4baa2ef007ce">Sistema aplica restrição de empréstimos e notifica o usuário [Fonte: Art. 18].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="2b536a33-cf4d-430a-95c0-6261ad3319b9" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

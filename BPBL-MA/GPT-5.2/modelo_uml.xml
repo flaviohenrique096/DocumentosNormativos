@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="f9c28b84-56ff-4f1c-a49b-2d39b0742214">
+    Realizar Empréstimo de Livros
+    <main_flow>
+      <phrase id="b97ce023-62ea-4ca8-8217-2d31280d2cb5">Usuário solicita o empréstimo de 1 a 3 livros, identificando os exemplares desejados, estando com cadastro ativo na Biblioteca [Fonte: Art. 15; Art. 16].</phrase>
+      <phrase id="6e20b546-0818-41b1-81c0-4f5021f77f50">Sistema valida que o cadastro do usuário está ativo para habilitar o empréstimo [Fonte: Art. 15].</phrase>
+      <phrase id="09d9e465-71d1-4cf1-bf32-b7286e3fe207">Sistema valida que o usuário não possui restrições decorrentes de violações de quaisquer disposições do regimento interno, condição impeditiva para empréstimo [Fonte: Art. 15].</phrase>
+      <phrase id="9460635c-e2ce-469c-86be-6d53903a27ff">Sistema valida que a quantidade total de livros em empréstimo simultâneo para o usuário (incluindo o novo pedido) não excede 3 (três) livros [Fonte: Art. 16].</phrase>
+      <phrase id="c52efa32-ced7-47e4-8fd8-619569588cdf">Sistema registra o empréstimo dos livros e define o prazo de devolução de cada exemplar para o período máximo de 8 (oito) dias corridos [Fonte: Art. 16].</phrase>
+      <phrase id="a443f83f-ab86-46e5-bc39-c4d9e55cb26f">Sistema efetiva o empréstimo sem cobrança de taxa pelo uso do serviço oferecido pela Biblioteca [Fonte: Art. 7].</phrase>
+    </main_flow>
+    <alternative_flow id="a4bca248-c0b9-4643-94ab-e398dfd04040" ext:parent_phrase_id="b97ce023-62ea-4ca8-8217-2d31280d2cb5" ext:kind="alternative">
+      Exceção: Menor de 12 anos desacompanhado de pais ou responsáveis
+      <flow id="82854a4a-a20d-4404-aab2-230037900075">Sistema/atendimento identifica que o usuário é menor de 12 anos e não está acompanhado de pais ou responsáveis legais para adentrar e permanecer na Biblioteca [Fonte: Art. 11].</flow>
+      <flow id="311c4163-2138-4581-ad48-a4cb8abda603">Sistema/atendimento impede a continuidade do atendimento de empréstimo enquanto não houver acompanhamento por pais ou responsáveis legais [Fonte: Art. 11].</flow>
+    </alternative_flow>
+    <alternative_flow id="c777c030-962b-4eb6-a9d0-8c4c5c95be43" ext:parent_phrase_id="6e20b546-0818-41b1-81c0-4f5021f77f50" ext:kind="alternative">
+      Exceção: Cadastro não está ativo
+      <flow id="10a7d97c-a101-40f8-898b-9f06d075ceb8">Sistema identifica que o usuário não possui cadastro ativo na Biblioteca, condição necessária para empréstimo [Fonte: Art. 15].</flow>
+      <flow id="ee6623d7-b787-45be-9960-00d127014c6b">Sistema nega o empréstimo por ausência de cadastro ativo [Fonte: Art. 15].</flow>
+    </alternative_flow>
+    <alternative_flow id="fa7ab0eb-87d4-4880-99a4-bf6aa02c81e9" ext:parent_phrase_id="09d9e465-71d1-4cf1-bf32-b7286e3fe207" ext:kind="alternative">
+      Exceção: Usuário possui restrições decorrentes de violações do regimento
+      <flow id="5d1c5e0e-6a3a-4143-a465-4b39d5122e20">Sistema identifica a existência de restrições decorrentes de violações de disposições do regimento interno [Fonte: Art. 15].</flow>
+      <flow id="3276da20-b6ad-479d-ae0b-4dce578e2314">Sistema nega o empréstimo enquanto persistirem as restrições [Fonte: Art. 15].</flow>
+    </alternative_flow>
+    <alternative_flow id="54f752e0-9dee-442f-8f76-adc12e89315e" ext:parent_phrase_id="9460635c-e2ce-469c-86be-6d53903a27ff" ext:kind="alternative">
+      Exceção: Limite de 3 livros simultâneos excedido
+      <flow id="1336f563-3868-41d3-9b5f-f3b20c95d209">Sistema identifica que a operação resultaria em mais de 3 (três) livros emprestados simultaneamente pelo usuário [Fonte: Art. 16].</flow>
+      <flow id="66a101c9-6291-4253-8e55-ce2b0e89a155">Sistema nega o empréstimo de forma a manter o limite de até 3 (três) livros por vez [Fonte: Art. 16].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="f9c28b84-56ff-4f1c-a49b-2d39b0742214" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="c3f5208e-eeab-45ec-8f5f-bd3e61ced357">
+    Renovar Empréstimo de Livros
+    <main_flow>
+      <phrase id="5aaa4c40-e4d1-49b4-901a-00b2db45b24a">Usuário solicita a renovação de um empréstimo de livro [Fonte: Art. 17].</phrase>
+      <phrase id="88029717-1d57-431e-9429-1d9ce69ac81b">Sistema valida que o empréstimo do livro possui quantidade de renovações realizadas inferior a 2 (duas) [Fonte: Art. 17].</phrase>
+      <phrase id="68ca1198-45e8-45f7-8f4e-d0f611e64552">Sistema registra a renovação e prorroga o empréstimo pelo mesmo prazo do empréstimo original (8 (oito) dias corridos) [Fonte: Art. 16; Art. 17].</phrase>
+    </main_flow>
+    <alternative_flow id="7715eb12-f3aa-47c0-9a23-494c651508cf" ext:parent_phrase_id="88029717-1d57-431e-9429-1d9ce69ac81b" ext:kind="alternative">
+      Exceção: Limite de 2 renovações atingido
+      <flow id="455cd6a7-c258-4448-8fff-05d77af1c49b">Sistema identifica que o empréstimo já foi renovado 2 (duas) vezes [Fonte: Art. 17].</flow>
+      <flow id="9f28fe72-fa1d-4cf9-ad04-2394a2084189">Sistema nega a renovação por exceder o limite de 2 (duas) renovações permitido [Fonte: Art. 17].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="c3f5208e-eeab-45ec-8f5f-bd3e61ced357" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="d6af3bd3-4e06-44ac-9c7c-546a35fadde7">
+    Registrar Devolução de Livros Emprestados
+    <main_flow>
+      <phrase id="b1e97ccf-abed-4ba9-9b4d-4169d7794b54">Usuário devolve o(s) livro(s) emprestado(s) para encerramento do empréstimo [Fonte: Art. 18].</phrase>
+      <phrase id="6ece24c3-3169-434f-933a-9a5bebdc716b">Sistema registra a devolução do(s) livro(s) e realiza conferência do estado do material em relação à condição em que foi entregue [Fonte: Art. 18].</phrase>
+      <phrase id="68fe578a-b3aa-4df3-8bbe-f2e176332881">Sistema encerra o empréstimo quando o material é devolvido sem quaisquer danos [Fonte: Art. 18].</phrase>
+    </main_flow>
+    <alternative_flow id="7c3f73d8-2c86-4bef-ba39-e77ca5d9a841" ext:parent_phrase_id="6ece24c3-3169-434f-933a-9a5bebdc716b" ext:kind="alternative">
+      Exceção: Livro devolvido com danos
+      <flow id="79fb3f57-9a6b-4a06-b252-6b2fce6f26ed">Sistema registra que o material foi devolvido com danos, em desconformidade com a exigência de devolução nas mesmas condições em que foi entregue [Fonte: Art. 18].</flow>
+      <flow id="182313f4-6e49-4d4f-ba76-93862fb9beaf">Sistema aplica restrição de empréstimos ao usuário em decorrência dos danos e registra a ocorrência para aplicação de outras penalidades cabíveis [Fonte: Art. 18].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="d6af3bd3-4e06-44ac-9c7c-546a35fadde7" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="1e4177cf-24ac-4997-b800-6cf357fe8faf">
+    Cancelar Cadastro por Não Devolução de Livro Emprestado
+    <main_flow>
+      <phrase id="82f1bf3f-b022-4e9f-b772-be9916bdeebc">Administração identifica ocorrência de não devolução de material emprestado (livro) [Fonte: Art. 19].</phrase>
+      <phrase id="3c30bcad-412a-4dce-97ea-620d9bb0cadb">Administração solicita ao sistema o cancelamento do cadastro do usuário em decorrência da não devolução [Fonte: Art. 19].</phrase>
+      <phrase id="4c212370-e2a9-4742-b448-1e9265717e55">Sistema cancela o cadastro do usuário, registrando o cancelamento associado à ocorrência de não devolução [Fonte: Art. 19].</phrase>
+    </main_flow>
+    <alternative_flow id="2ebc810f-b3f2-4eac-a4f4-93d99540b879" ext:parent_phrase_id="3c30bcad-412a-4dce-97ea-620d9bb0cadb" ext:kind="variation">
+      Variação: Administração decide não cancelar o cadastro
+      <flow id="02619125-c57f-4b30-8af9-fbe68929b81a">Administração não solicita o cancelamento, considerando que a não devolução poderá (não obrigatoriamente) implicar cancelamento do cadastro [Fonte: Art. 19].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="1e4177cf-24ac-4997-b800-6cf357fe8faf" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

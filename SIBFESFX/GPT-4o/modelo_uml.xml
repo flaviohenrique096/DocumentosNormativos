@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="9651e568-99ec-457b-89fa-6abd848f260f">
+    Realizar Empréstimo de Livros
+    <main_flow>
+      <phrase id="f79b0ec8-5495-4fa1-b0dc-dc8b5920c022">Usuário solicita empréstimo de até 3 livros de títulos diferentes [Fonte: Art. 18º].</phrase>
+      <phrase id="f4390089-a402-4f68-a9d3-244285fc5e4b">Sistema verifica se o usuário está devidamente matriculado [Fonte: Art. 20].</phrase>
+      <phrase id="088a01a3-2a45-491d-b014-3650df8ea067">Sistema registra o empréstimo por 7 dias consecutivos [Fonte: Art. 18º].</phrase>
+    </main_flow>
+    <alternative_flow id="c1da1911-a1bd-4c23-91fe-fbda94230787" ext:parent_phrase_id="f79b0ec8-5495-4fa1-b0dc-dc8b5920c022" ext:kind="variation">
+      Exceção: Empréstimo por Hora
+      <flow id="7b50d170-fe27-4f76-8343-13aadab0c3c0">Sistema concede empréstimo por até 2 horas para obras de referência [Fonte: Art. 19].</flow>
+    </alternative_flow>
+    <alternative_flow id="53eebec0-8018-419a-a2f0-4b95edd19ca2" ext:parent_phrase_id="088a01a3-2a45-491d-b014-3650df8ea067" ext:kind="alternative">
+      Exceção: Usuário com Empréstimos em Atraso
+      <flow id="405f8728-a74d-46fa-9003-468a247b58db">Sistema identifica empréstimos em atraso e bloqueia novos empréstimos [Fonte: Art. 24º].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="9651e568-99ec-457b-89fa-6abd848f260f" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="6ff25688-76a3-4e2b-a972-68cba6fc8602">
+    Renovar Empréstimo de Livros
+    <main_flow>
+      <phrase id="e9c79331-5a10-47dd-b2dc-ce8cb1c2b82e">Usuário solicita renovação do empréstimo através do catálogo online [Fonte: Art. 23º].</phrase>
+      <phrase id="abfae857-2755-4003-beb3-d4b0744b70da">Sistema verifica se não há reservas para a obra [Fonte: Art. 23º].</phrase>
+      <phrase id="32230b53-9548-4b42-80ea-af91de4cfd85">Sistema permite renovação por mais 7 dias [Fonte: Art. 23º].</phrase>
+    </main_flow>
+    <alternative_flow id="4852caff-764c-49a4-862d-db391176f96f" ext:parent_phrase_id="e9c79331-5a10-47dd-b2dc-ce8cb1c2b82e" ext:kind="alternative">
+      Exceção: Renovação Não Permitida
+      <flow id="5e490a52-c807-4dd3-9007-090488634d3c">Sistema identifica que o usuário possui valores pendentes e bloqueia a renovação [Fonte: Art. 24º].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="6ff25688-76a3-4e2b-a972-68cba6fc8602" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="711c0a31-1c84-434c-b08f-a5b3f9273b69">
+    Devolver Livros Emprestados
+    <main_flow>
+      <phrase id="e4c228d8-4c4c-4622-92c5-457e6f579a7e">Usuário devolve o material no setor de empréstimo de qualquer biblioteca [Fonte: Art. 25].</phrase>
+      <phrase id="e1e56019-7d41-41c0-8632-652efa4d7023">Funcionário da biblioteca realiza a verificação e baixa no empréstimo [Fonte: Art. 25].</phrase>
+    </main_flow>
+    <alternative_flow id="633843c3-5437-433d-8557-2a62f3a1fd38" ext:parent_phrase_id="e4c228d8-4c4c-4622-92c5-457e6f579a7e" ext:kind="alternative">
+      Exceção: Devolução em Atraso
+      <flow id="6f3d9600-bc39-4558-9d8e-ceddef1e2000">Sistema aplica multa de R$ 1,00 por dia de atraso por exemplar [Fonte: Art. 26º].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="711c0a31-1c84-434c-b08f-a5b3f9273b69" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="b3161e26-ebee-483f-bf1d-194c8b9a1b6f">
+    Reservar Livro
+    <main_flow>
+      <phrase id="5b609a4b-6d76-480d-b3e2-10bbbfe17168">Usuário solicita reserva de obra com todos os exemplares emprestados [Fonte: Art. 27º].</phrase>
+      <phrase id="002f2033-452c-4f69-8fd0-2664524027d8">Sistema registra a reserva e informa o usuário sobre a disponibilidade [Fonte: Art. 27º].</phrase>
+    </main_flow>
+    <alternative_flow id="607be8cf-f207-4aa1-aae2-fb6e964fdbf6" ext:parent_phrase_id="002f2033-452c-4f69-8fd0-2664524027d8" ext:kind="alternative">
+      Exceção: Reserva Não Retirada
+      <flow id="293187b4-99c9-42fe-9b0f-6911f03e850a">Sistema cancela a reserva após 24 horas sem retirada [Fonte: Art. 28º].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="b3161e26-ebee-483f-bf1d-194c8b9a1b6f" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audit_report date="2026-02-24T16:33:54.128Z">
+  <status>HAS_FINDINGS</status>
+  <counts gaps="9" ambiguities="3"/>
+  <gaps>
+    <gap_item id="GAP_01">
+      <context>Condições de empréstimo e demais serviços de circulação remetidos ao Regulamento de Circulação [Fonte: Art. 14, Parágrafo único].</context>
+      <technical_finding>O texto afirma que as condições de cadastro, empréstimo, consulta local, empréstimo entre bibliotecas e sanções estão previstas no Regulamento de Circulação do SiBi/UFPR, mas não apresenta os critérios no trecho fornecido.</technical_finding>
+      <client_question>Qual é o prazo (duração) de empréstimo de livros, por categoria de usuário e/ou por tipo de material, conforme o Regulamento de Circulação do SiBi/UFPR?</client_question>
+      <expected_type>duration</expected_type>
+      <suggested_location>Regulamento de Circulação do SiBi/UFPR (seção de empréstimo/prazos)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_02">
+      <context>Condições de empréstimo remetidas ao Regulamento de Circulação [Fonte: Art. 14, Parágrafo único].</context>
+      <technical_finding>O texto não informa a quantidade máxima de itens/livros permitida por usuário em empréstimo.</technical_finding>
+      <client_question>Qual é o limite (quantidade) de livros que podem ser emprestados simultaneamente por usuário, por categoria de usuário, conforme o Regulamento de Circulação?</client_question>
+      <expected_type>quantity</expected_type>
+      <suggested_location>Regulamento de Circulação do SiBi/UFPR (limites por usuário/categoria)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_03">
+      <context>Serviços incluem renovação, mas regras estão fora do trecho [Fonte: Art. 13, VI; Art. 14, Parágrafo único].</context>
+      <technical_finding>O texto lista o serviço de renovação, porém não define condições (quantidade de renovações, prazos, bloqueios).</technical_finding>
+      <client_question>Quantas renovações são permitidas para empréstimo de livros e quais condições/restrições impedem a renovação, conforme o Regulamento de Circulação?</client_question>
+      <expected_type>quantity</expected_type>
+      <suggested_location>Regulamento de Circulação do SiBi/UFPR (seção de renovação)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_04">
+      <context>Serviços incluem reserva, mas regras estão fora do trecho [Fonte: Art. 13, VI; Art. 14, Parágrafo único].</context>
+      <technical_finding>O texto lista o serviço de reserva, porém não define limites e prazos relacionados à reserva de livros.</technical_finding>
+      <client_question>Qual é o limite de reservas por usuário e o prazo para retirada após disponibilidade do livro reservado, conforme o Regulamento de Circulação?</client_question>
+      <expected_type>quantity</expected_type>
+      <suggested_location>Regulamento de Circulação do SiBi/UFPR (seção de reserva)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_05">
+      <context>Sanções por descumprimento remetidas ao Regulamento de Circulação [Fonte: Art. 14, Parágrafo único].</context>
+      <technical_finding>O texto prevê sanções aplicáveis em caso de descumprimento das normas, mas não detalha tipos, valores, prazos de suspensão ou critérios.</technical_finding>
+      <client_question>Quais sanções são aplicáveis a atrasos/descumprimentos relacionados a empréstimo de livros (ex.: multa, bloqueio, suspensão), incluindo valores e prazos, conforme o Regulamento de Circulação?</client_question>
+      <expected_type>enum</expected_type>
+      <suggested_location>Regulamento de Circulação do SiBi/UFPR (seção de penalidades/sanções)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_06">
+      <context>Cadastro e atualização cadastral citados como procedimentos de circulação sem critérios [Fonte: Art. 7º, §2º; Art. 13, IV; Art. 14, Parágrafo único].</context>
+      <technical_finding>O texto menciona atualização cadastral e condições de cadastro, mas não define quais dados são obrigatórios nem regras para habilitação ao empréstimo de livros.</technical_finding>
+      <client_question>Quais são os requisitos de cadastro e de atualização cadastral para habilitar o usuário ao empréstimo de livros (dados exigidos, periodicidade, validações), conforme o Regulamento de Circulação?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Regulamento de Circulação do SiBi/UFPR (seção de cadastro/atualização cadastral)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_07">
+      <context>Categorias de usuários e impacto nas condições de empréstimo [Fonte: Art. 14, caput; Art. 14, Parágrafo único].</context>
+      <technical_finding>O texto define categorias gerais de usuários (comunidade universitária com vínculo regular ou temporário e comunidade externa), mas não explicita diferenças de regras de empréstimo por categoria.</technical_finding>
+      <client_question>Quais categorias/perfis de usuário existem no Regulamento de Circulação e quais regras específicas de empréstimo de livros se aplicam a cada uma (prazos, limites, renovações, reservas, penalidades)?</client_question>
+      <expected_type>enum</expected_type>
+      <suggested_location>Regulamento de Circulação do SiBi/UFPR (definições de usuários e regras por perfil)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_08">
+      <context>Tipos de materiais do acervo e elegibilidade ao empréstimo [Fonte: Art. 10; Art. 13, VI; Art. 14, Parágrafo único].</context>
+      <technical_finding>O texto informa que o acervo possui materiais em diversos suportes e lista o serviço de empréstimo, mas não define quais tipos de materiais são emprestáveis (incluindo livros) e quais restrições por tipo.</technical_finding>
+      <client_question>Quais tipos de materiais informacionais são elegíveis ao empréstimo (incluindo livros) e quais regras específicas (prazos/limites/restrições) se aplicam por tipo de material, conforme o Regulamento de Circulação?</client_question>
+      <expected_type>enum</expected_type>
+      <suggested_location>Regulamento de Circulação do SiBi/UFPR (regras por tipo de material/coleção)</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_09">
+      <context>Atendimento prioritário a usuários com deficiência e possível impacto no empréstimo [Fonte: Art. 15].</context>
+      <technical_finding>O texto assegura atendimento prioritário a usuários com deficiência, mas não especifica se há condições diferenciadas para empréstimo de livros (prazos, limites, procedimentos).</technical_finding>
+      <client_question>O atendimento prioritário a usuários com deficiência implica regras específicas para empréstimo de livros (ex.: prazos/limites/procedimentos diferenciados) ou apenas prioridade no atendimento?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Regulamento de Circulação do SiBi/UFPR ou norma específica de acessibilidade aplicável ao SiBi/UFPR</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+  </gaps>
+  <ambiguities>
+    <amb_item id="AMB_01">
+      <context>Execução dos serviços de circulação &apos;em conformidade com as normativas vigentes&apos; [Fonte: Art. 7º, §2º].</context>
+      <issue>Vagueza: a expressão &apos;normativas vigentes&apos; não identifica quais normas (nem sua hierarquia) devem ser aplicadas especificamente ao empréstimo de livros.</issue>
+      <client_question>Quais normativas específicas compõem o conjunto de &apos;normativas vigentes&apos; aplicáveis ao empréstimo de livros (lista de documentos e precedência entre eles)?</client_question>
+      <impacted_use_cases>Realizar Empréstimo de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_02">
+      <context>Referência ao &apos;Regulamento de Circulação do SiBi/UFPR&apos; sem identificação de versão/vigência no trecho [Fonte: Art. 14, caput; Art. 14, Parágrafo único].</context>
+      <issue>Condição incompleta: o documento remete regras essenciais do empréstimo ao Regulamento de Circulação, porém o trecho não informa número/versão/data de vigência, dificultando rastreabilidade e implementação.</issue>
+      <client_question>Qual é a identificação formal do Regulamento de Circulação vigente (número, data, instância de aprovação) que define as regras de empréstimo de livros?</client_question>
+      <impacted_use_cases>Realizar Empréstimo de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_03">
+      <context>Categorias de usuários incluem &apos;comunidade externa&apos; e vínculos &apos;regular ou temporário&apos; [Fonte: Art. 14].</context>
+      <issue>Ambiguidade: o trecho define quem são os usuários, mas não esclarece se a &apos;comunidade externa&apos; e usuários com &apos;vínculo temporário&apos; possuem direito a empréstimo de livros ou apenas acesso/consulta.</issue>
+      <client_question>A comunidade externa e usuários com vínculo temporário têm direito a empréstimo de livros? Em caso afirmativo, sob quais condições específicas (prazos/limites/garantias)?</client_question>
+      <impacted_use_cases>Realizar Empréstimo de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+  </ambiguities>
+</audit_report>

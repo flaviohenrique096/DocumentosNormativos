@@ -1,0 +1,150 @@
+{
+  "useCases": [
+    {
+      "name": "Realizar Empréstimo Domiciliar",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário interno solicita empréstimo domiciliar de material impresso ou multimeios [Fonte: Art. 11; Art. 12].",
+          "source": "Art. 11; Art. 12",
+          "generatedId": "356c67a8-d950-4688-83a3-a58bdbd8b046"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema verifica se o usuário está em dia com o prazo de devolução e não possui débitos/multas pendentes [Fonte: Art. 10].",
+          "source": "Art. 10",
+          "generatedId": "0ea0390e-9de4-4280-8228-e393ebd6fc27"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema permite a retirada de até 7 itens impressos e 7 multimeios para estudantes, com prazo de 14 e 7 dias respectivamente [Fonte: Art. 18].",
+          "source": "Art. 18",
+          "generatedId": "3986dc87-4add-4982-b456-064e9a3c3406"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema registra o empréstimo no sistema Pergamum [Fonte: Art. 16].",
+          "source": "Art. 16",
+          "generatedId": "3ff28c19-6a8a-4336-a26c-0923cc0b0f2e"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 3,
+          "name": "Variação: Estudantes Concluintes e Colaboradores",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema permite a retirada de até 10 itens impressos e 7 multimeios, com prazo de 14 e 7 dias respectivamente [Fonte: Art. 18].",
+              "source": "Art. 18",
+              "generatedId": "cde7f5a1-534c-49c1-b6ca-4dabb1d6ed05"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Usuário com Débito ou Multa",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica pendência de débito ou multa [Fonte: Art. 10].",
+              "source": "Art. 10",
+              "generatedId": "694ee78d-422b-490a-8569-7cb275841bb4"
+            },
+            {
+              "text": "Sistema bloqueia o empréstimo e notifica o usuário sobre a necessidade de regularização [Fonte: Art. 10].",
+              "source": "Art. 10",
+              "generatedId": "98abd3d7-1090-450a-8a44-7c3e55ea8ae4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Renovar Empréstimo",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita renovação do empréstimo de material [Fonte: Art. 21].",
+          "source": "Art. 21",
+          "generatedId": "3264b823-b55b-49e5-b4eb-d7a50407f86b"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema verifica se o material não possui reservas e se o usuário não possui pendências [Fonte: Art. 21].",
+          "source": "Art. 21",
+          "generatedId": "5ddbbe35-bf2f-4a8c-9535-4f38cc9e9a57"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema permite até 5 renovações consecutivas [Fonte: Art. 21].",
+          "source": "Art. 21",
+          "generatedId": "5cbc5a9f-4fec-4d30-b10b-385e634498e9"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Material Reservado ou Pendência do Usuário",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o material possui reserva ou o usuário possui pendência [Fonte: Art. 21].",
+              "source": "Art. 21",
+              "generatedId": "a12e5cc2-2b06-427f-b66f-a2ccb0a535d8"
+            },
+            {
+              "text": "Sistema bloqueia a renovação e notifica o usuário sobre a impossibilidade [Fonte: Art. 21].",
+              "source": "Art. 21",
+              "generatedId": "ebaa724e-94e5-4ff7-abb0-ac398eec8ff1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_info": [],
+  "ambiguous_info": [],
+  "extracted_rules": [
+    {
+      "rule_id": "RULE_01",
+      "name": "Quantidade de Empréstimo para Estudantes",
+      "value": 7,
+      "unit": "items",
+      "condition": "Estudante",
+      "source": "Art. 18"
+    },
+    {
+      "rule_id": "RULE_02",
+      "name": "Prazo de Empréstimo para Estudantes",
+      "value": 14,
+      "unit": "days",
+      "condition": "Estudante",
+      "source": "Art. 18"
+    },
+    {
+      "rule_id": "RULE_03",
+      "name": "Quantidade de Empréstimo para Concluintes e Colaboradores",
+      "value": 10,
+      "unit": "items",
+      "condition": "Concluintes e Colaboradores",
+      "source": "Art. 18"
+    },
+    {
+      "rule_id": "RULE_04",
+      "name": "Prazo de Empréstimo para Concluintes e Colaboradores",
+      "value": 14,
+      "unit": "days",
+      "condition": "Concluintes e Colaboradores",
+      "source": "Art. 18"
+    },
+    {
+      "rule_id": "RULE_05",
+      "name": "Máximo de Renovações",
+      "value": 5,
+      "unit": "times",
+      "condition": "Sem reservas e sem pendências",
+      "source": "Art. 21"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audit_report date="2026-02-24T17:49:30.122Z">
+  <status>HAS_FINDINGS</status>
+  <counts gaps="7" ambiguities="8"/>
+  <gaps>
+    <gap_item id="GAP_01">
+      <context>Prazo aplicado após renovação do empréstimo [Art. 23º; Art. 24º]</context>
+      <technical_finding>O regulamento permite renovar o empréstimo (até 3 vezes) e define condições, mas não informa o novo prazo/duração do empréstimo após a renovação no trecho fornecido.</technical_finding>
+      <client_question>Após cada renovação, qual é o novo prazo de devolução (ex.: +7 dias consecutivos, ou outro prazo) e ele é igual para todos os perfis e tipos de obra?</client_question>
+      <expected_type>duration</expected_type>
+      <suggested_location>Capítulo VII (Empréstimo), Seção III (Da renovação do empréstimo) ou anexo/tabela de prazos</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_02">
+      <context>Parâmetros e critérios para restringir/ampliar prazo e número de exemplares, ou suspender circulação [Art. 22]</context>
+      <technical_finding>O regulamento autoriza o biblioteconomista a restringir/ampliar prazo de empréstimo, número de exemplares ou suspender circulação de obras, mas não explicita critérios objetivos nem valores/limites resultantes.</technical_finding>
+      <client_question>Quais são os critérios objetivos e os valores (prazos e quantidades) que podem ser configurados/alterados pelo biblioteconomista e em quais condições cada alteração é aplicada?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Capítulo VII (Empréstimo), Seção II (Procedimentos do empréstimo) ou Procedimento do Sistema de Bibliotecas</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_03">
+      <context>Valor anual da multa por atraso e sua compatibilização com o valor fixo de R$ 1,00 [Art. 29º; Art. 26º]</context>
+      <technical_finding>O regulamento afirma que o valor da multa será estipulado a cada ano letivo e cobrado conforme o Art. 26º, mas o Art. 26º fixa R$ 1,00 por exemplar por dia.</technical_finding>
+      <client_question>Qual é o valor vigente da multa por atraso no ano letivo atual e como ele deve ser parametrizado (fixo em R$ 1,00 ou definido anualmente por outro ato/tabela)?</client_question>
+      <expected_type>money</expected_type>
+      <suggested_location>Capítulo VIII (Sanções), Art. 29º (possível ato anual), comunicados/tabela de valores do ano letivo</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_04">
+      <context>Cálculo do afastamento proporcional ao tempo de atraso (sem multa) [Art. 26º, Parágrafo único]</context>
+      <technical_finding>O regulamento estabelece afastamento proporcional ao tempo de atraso (máximo 15 dias) para determinados alunos, mas não define a fórmula de proporcionalidade (ex.: 1 dia de afastamento por dia de atraso).</technical_finding>
+      <client_question>Qual é a regra de cálculo do afastamento proporcional ao tempo de atraso (fórmula, arredondamentos e contagem de dias)?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Capítulo VII/ VIII (sanções por atraso) ou procedimento operacional interno</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_05">
+      <context>Definição de &apos;valores pendentes na biblioteca&apos; que impedem renovação [Art. 24º]</context>
+      <technical_finding>O regulamento impede renovação quando houver &apos;valores pendentes na biblioteca&apos;, mas não define quais tipos de valores entram nesse conceito (ex.: multa, reposição, outros).</technical_finding>
+      <client_question>Quais débitos são considerados &apos;valores pendentes na biblioteca&apos; para fins de bloqueio de renovação e como eles são apurados no sistema?</client_question>
+      <expected_type>enum</expected_type>
+      <suggested_location>Capítulo VII (Empréstimo), Seção III (Renovação) ou política de cobrança/sanções</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_06">
+      <context>Critério para determinar &apos;valor igual ao da obra perdida&apos; em reposição de obra esgotada [Art. 32º, Parágrafo único]</context>
+      <technical_finding>Para obra esgotada, o regulamento determina reposição por títulos indicados pela Biblioteca no valor igual ao da obra perdida, mas não define como se calcula o valor de referência.</technical_finding>
+      <client_question>Qual fonte/critério deve ser usada para determinar o &apos;valor da obra perdida&apos; (nota fiscal, preço de capa, pesquisa de mercado, tabela interna) e como o sistema deve registrar esse valor?</client_question>
+      <expected_type>money</expected_type>
+      <suggested_location>Capítulo VIII (multas, perdas e danos) ou procedimento de reposição/indenização</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_07">
+      <context>Data/critério operacional para &apos;final do ano letivo&apos; (inventário) [Art. 43º]</context>
+      <technical_finding>O regulamento exige devolução de todo material emprestado no final do ano letivo para inventário, mas não informa a data específica, janela ou regra de calendário para disparo da exigência.</technical_finding>
+      <client_question>Em qual data ou período (por segmento/unidade) ocorre a exigência de devolução para inventário e como isso deve ser parametrizado no sistema?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Calendário escolar por segmento (referido no Art. 8º) e procedimentos de inventário</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+  </gaps>
+  <ambiguities>
+    <amb_item id="AMB_01">
+      <context>Serviços em pandemia/crise sanitária e uso das bibliotecas [Art. 13º; Art. 16º, Parágrafo único]</context>
+      <issue>Conflito: Art. 13º prevê consultas/pesquisa/serviços mediados por tecnologia em crise sanitária/fechamento; Art. 16º (parágrafo único) proíbe uso das bibliotecas para consultas/pesquisas/serviços em casos de pandemia, férias e feriados, entre outras situações atípicas.</issue>
+      <client_question>Em caso de pandemia/crise sanitária, os serviços de empréstimo/renovação/reserva devem ser permitidos via tecnologia (Art. 13º) ou totalmente proibidos (Art. 16º, parágrafo único)?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Renovar Empréstimo de Livro; Reservar Livro; Retirar Livro Reservado; Devolver Livro Emprestado</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_02">
+      <context>Valor da multa por atraso: fixo vs anual [Art. 26º; Art. 29º]</context>
+      <issue>Conflito: Art. 26º fixa multa de R$ 1,00 por exemplar por dia; Art. 29º afirma que o valor da multa será estipulado a cada ano letivo e cobrado conforme Art. 26º.</issue>
+      <client_question>O valor da multa deve ser sempre R$ 1,00 ou deve ser parametrizável e atualizado anualmente por ato específico?</client_question>
+      <impacted_use_cases>Tratar Atraso na Devolução de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_03">
+      <context>Penalidade de atraso para alunos (multa vs bloqueio/afastamento e limites de 30 vs 15 dias) [Art. 26º; Art. 26º, Parágrafo único]</context>
+      <issue>Conflito: Art. 26º prevê bloqueio de serviços para alunos do Ensino Infantil e Fundamental I &apos;não excedendo 30 dias&apos;; parágrafo único afirma que alunos do Fundamental I, Infantil e Técnico não pagam multa e ficam afastados proporcionalmente ao tempo de atraso, com máximo de 15 dias.</issue>
+      <client_question>Qual regra prevalece para cada segmento (Infantil, Fundamental I, Técnico) e qual limite máximo deve ser aplicado (30 dias ou 15 dias)?</client_question>
+      <impacted_use_cases>Tratar Atraso na Devolução de Livro; Realizar Empréstimo Domiciliar de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_04">
+      <context>Exceções para frequentar bibliotecas fora do segmento [Art. 8º, Parágrafo único]</context>
+      <issue>Termo vago/condição incompleta: permite frequentar bibliotecas do próprio segmento, exceto em &apos;situação atípicas como pandemia, férias escolares, entre outras situações não previstas&apos;, sem definir quais situações nem como são autorizadas.</issue>
+      <client_question>Quais situações atípicas permitem atendimento fora do segmento e como o sistema deve registrar/autorizar essas exceções (quem autoriza e por quanto tempo)?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Devolver Livro Emprestado</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_05">
+      <context>Poder discricionário do biblioteconomista para alterar prazo/quantidade/suspender circulação [Art. 22]</context>
+      <issue>Termo vago: &apos;quando necessário&apos; sem critérios objetivos e sem limites parametrizados no texto.</issue>
+      <client_question>Quais critérios objetivos e quais limites máximos/mínimos devem governar restrições/ampliações e suspensão de circulação para que o sistema possa aplicar/registrar auditoria?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Renovar Empréstimo de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_06">
+      <context>Desistência de reserva &apos;com antecedência&apos; [Art. 28º]</context>
+      <issue>Termo vago: a desistência deve ser comunicada &apos;com antecedência&apos; sem indicar prazo (horas/dias) nem canal.</issue>
+      <client_question>Qual é o prazo mínimo de antecedência e por quais canais a desistência deve ser comunicada para liberar a obra ao próximo da lista?</client_question>
+      <impacted_use_cases>Reservar Livro; Retirar Livro Reservado</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_07">
+      <context>Escopo do &apos;bloqueio dos serviços&apos; [Art. 26º]</context>
+      <issue>Ambiguidade: o regulamento menciona &apos;bloqueio dos serviços&apos; e &apos;afastamento&apos;, mas não explicita se isso bloqueia apenas empréstimos, também renovações, reservas e/ou acesso ao espaço físico.</issue>
+      <client_question>Quais funcionalidades devem ser bloqueadas durante suspensão/afastamento (empréstimo, renovação, reserva, retirada de reserva, acesso físico)?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Renovar Empréstimo de Livro; Reservar Livro; Retirar Livro Reservado; Tratar Atraso na Devolução de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_08">
+      <context>Cobrança no boleto da mensalidade para perfis não vinculados a mensalidade (ex.: docentes/colaboradores) [Art. 26º, Parágrafo único]</context>
+      <issue>Condição incompleta: o regulamento define cobrança no boleto da mensalidade (com exceção de bolsa 100%), mas não esclarece como ocorre a cobrança para docentes/colaboradores administrativos (sem mensalidade).</issue>
+      <client_question>Qual é o mecanismo de cobrança de multa para docentes e colaboradores administrativos (tesouraria, desconto em folha, outro), e como o sistema deve registrar/integra-lo?</client_question>
+      <impacted_use_cases>Tratar Atraso na Devolução de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+  </ambiguities>
+</audit_report>

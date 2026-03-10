@@ -1,0 +1,827 @@
+{
+  "useCases": [
+    {
+      "name": "Realizar Empréstimo Domiciliar de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário apresenta carteira de identificação e o livro ao atendente para solicitação de empréstimo domiciliar [Fonte: Art. 10, Inc. III; Art. 14, Inc. VII].",
+          "source": "Art. 10, Inc. III; Art. 14, Inc. VII",
+          "generatedId": "6fbdced8-f5a8-4351-8498-6caf4996b738"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Atendente identifica/cadastra o usuário no sistema para aplicação das regras de empréstimo [Fonte: Art. 12; Anexo I].",
+          "source": "Art. 12; Anexo I",
+          "generatedId": "34d9f84d-f1f1-4d75-ab55-8388ebb3635c"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema valida que o usuário está enquadrado como: docente; funcionário; discente de graduação matriculado; discente de pós-graduação lato sensu ou stricto sensu matriculado; egresso com situação regular e devidamente cadastrado; ou instituição (conforme Anexo I) [Fonte: Art. 12; Anexo I].",
+          "source": "Art. 12; Anexo I",
+          "generatedId": "080505f1-4062-469d-9e01-1beee3b86adc"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema valida que o usuário não possui pendências de multas, materiais extraviados e/ou atrasos (condição impeditiva para realizar empréstimo) [Fonte: Art. 18; Art. 14, Inc. IV].",
+          "source": "Art. 18; Art. 14, Inc. IV",
+          "generatedId": "63b1ad56-699f-4bab-a3fe-a79e07de6861"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Sistema valida que o usuário não excede o limite de 3 registros para empréstimo (Alunos de Graduação) [Fonte: Anexo I - Tabela de Empréstimo (Alunos de Graduação; Quantidade: 3 registros)].",
+          "source": "Anexo I - Tabela de Empréstimo (Alunos de Graduação; Quantidade: 3 registros)",
+          "generatedId": "eb08e0ac-4ba5-4cc4-83e5-a1ecbb68f3c8"
+        },
+        {
+          "stepIndex": 6,
+          "text": "Sistema registra o empréstimo domiciliar do livro com prazo de 7 dias (Alunos de Graduação) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação; Livros: 7 dias)].",
+          "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação; Livros: 7 dias)",
+          "generatedId": "8a273048-36f8-4a78-bd35-6bc821f73e00"
+        },
+        {
+          "stepIndex": 7,
+          "text": "Sistema emite comprovante de empréstimo [Fonte: Art. 13, Inc. VI].",
+          "source": "Art. 13, Inc. VI",
+          "generatedId": "cc41f37e-73fa-4d7e-a6bc-78d43b6ed2fa"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Livro classificado como material de consulta interna",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o livro é material de consulta interna (indicada por tarja verde) [Fonte: Art. 21].",
+              "source": "Art. 21",
+              "generatedId": "a0cbd3c0-9443-4cac-8b78-10a1ed1d3e10"
+            },
+            {
+              "text": "Sistema impede empréstimo domiciliar por se tratar de material de consulta interna disponibilizado apenas para consulta no interior da biblioteca [Fonte: Art. 21].",
+              "source": "Art. 21",
+              "generatedId": "77aeace7-de83-4d0a-a102-4d8e0f8d9b34"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Usuário possui pendências (multas, extravio ou atraso)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica pendências de multas, materiais extraviados e/ou atrasos [Fonte: Art. 18].",
+              "source": "Art. 18",
+              "generatedId": "9f1f4a1d-1b11-4a86-9382-a6ca24a87935"
+            },
+            {
+              "text": "Sistema bloqueia a realização do empréstimo enquanto houver pendências [Fonte: Art. 18; Art. 14, Inc. IV].",
+              "source": "Art. 18; Art. 14, Inc. IV",
+              "generatedId": "189a0774-24c9-4b4a-852c-d5e47fb359c0"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Exceção: Limite de registros excedido",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o usuário excede o limite de registros aplicável ao seu tipo [Fonte: Anexo I].",
+              "source": "Anexo I",
+              "generatedId": "7bcaa8d4-af4a-4b3f-8e1c-9bd055e51f88"
+            },
+            {
+              "text": "Sistema nega o empréstimo por exceder a quantidade permitida [Fonte: Anexo I].",
+              "source": "Anexo I",
+              "generatedId": "2f2c3eb9-e1c1-4940-af67-a68ff1418267"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Retirada por terceiro sem tratamento excepcional/sem autorização protocolada",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica tentativa de retirada por terceiro sem enquadramento em tratamento excepcional com autorização protocolada [Fonte: Art. 15, Inc. II; Art. 13, Parágrafo único].",
+              "source": "Art. 15, Inc. II; Art. 13, Parágrafo único",
+              "generatedId": "3ce588c7-a65a-44d2-8258-4e7e9d0f2e08"
+            },
+            {
+              "text": "Sistema bloqueia o empréstimo por vedação de retirada por terceiros [Fonte: Art. 15, Inc. II].",
+              "source": "Art. 15, Inc. II",
+              "generatedId": "9d7969c0-0307-49a3-9a5e-1153f572e56e"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Alunos de Graduação Concluintes",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema valida que o usuário não excede o limite de 5 registros para empréstimo (Alunos de Graduação Concluintes) [Fonte: Anexo I - Tabela de Empréstimo (Alunos de Graduação Concluintes; Quantidade: 5 registros)].",
+              "source": "Anexo I - Tabela de Empréstimo (Alunos de Graduação Concluintes; Quantidade: 5 registros)",
+              "generatedId": "6b537588-7128-42f6-9a25-42be11fb9fcc"
+            },
+            {
+              "text": "Sistema registra o empréstimo domiciliar do livro com prazo de 7 dias (Alunos de Graduação Concluintes) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação Concluintes; Livros: 7 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação Concluintes; Livros: 7 dias)",
+              "generatedId": "c6c0de44-c1ec-4f4c-bb78-af226cf268ab"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Alunos de Especialização",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema valida que o usuário não excede o limite de 3 registros para empréstimo (Alunos de Especialização) [Fonte: Anexo I - Tabela de Empréstimo (Alunos de Especialização; Quantidade: 3 registros)].",
+              "source": "Anexo I - Tabela de Empréstimo (Alunos de Especialização; Quantidade: 3 registros)",
+              "generatedId": "d4014524-9d64-4f19-9817-c0d3a1bba934"
+            },
+            {
+              "text": "Sistema registra o empréstimo domiciliar do livro com prazo de 15 dias (Alunos de Especialização) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Especialização; Livros: 15 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Especialização; Livros: 15 dias)",
+              "generatedId": "c2bd0394-e898-460d-aa79-d44671d924d1"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Alunos de Mestrado",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema valida que o usuário não excede o limite de 8 registros para empréstimo (Alunos de Mestrado) [Fonte: Anexo I - Tabela de Empréstimo (Alunos de Mestrado; Quantidade: 8 registros)].",
+              "source": "Anexo I - Tabela de Empréstimo (Alunos de Mestrado; Quantidade: 8 registros)",
+              "generatedId": "72df39cc-def0-425a-8c22-39a2dd237b46"
+            },
+            {
+              "text": "Sistema registra o empréstimo domiciliar do livro com prazo de 15 dias (Alunos de Mestrado) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Mestrado; Livros: 15 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Mestrado; Livros: 15 dias)",
+              "generatedId": "a1d4a630-a86c-4b45-bea0-d16a7e38c450"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Alunos de Doutorado",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema valida que o usuário não excede o limite de 8 registros para empréstimo (Alunos de Doutorado) [Fonte: Anexo I - Tabela de Empréstimo (Alunos de Doutorado; Quantidade: 8 registros)].",
+              "source": "Anexo I - Tabela de Empréstimo (Alunos de Doutorado; Quantidade: 8 registros)",
+              "generatedId": "17aca35b-4018-4267-a5b0-08c831a71c4c"
+            },
+            {
+              "text": "Sistema registra o empréstimo domiciliar do livro com prazo de 15 dias (Alunos de Doutorado) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Doutorado; Livros: 15 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Doutorado; Livros: 15 dias)",
+              "generatedId": "a81a4da5-d452-4c43-abc5-1277893e3262"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Ex-Alunos",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema valida que o usuário não excede o limite de 3 registros para empréstimo (Ex-Alunos) [Fonte: Anexo I - Tabela de Empréstimo (Ex-Alunos; Quantidade: 3 registros)].",
+              "source": "Anexo I - Tabela de Empréstimo (Ex-Alunos; Quantidade: 3 registros)",
+              "generatedId": "2a5ca30a-b8fa-437c-83dd-51a826c17569"
+            },
+            {
+              "text": "Sistema registra o empréstimo domiciliar do livro com prazo de 7 dias (Ex-Alunos) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Ex-Alunos; Livros: 7 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Ex-Alunos; Livros: 7 dias)",
+              "generatedId": "8b1fc32f-42f5-45bf-98a8-bcaec858abe9"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Funcionários",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema valida que o usuário não excede o limite de 3 registros para empréstimo (Funcionários) [Fonte: Anexo I - Tabela de Empréstimo (Funcionários; Quantidade: 3 registros)].",
+              "source": "Anexo I - Tabela de Empréstimo (Funcionários; Quantidade: 3 registros)",
+              "generatedId": "25c3693a-f91e-4791-ae94-8ab8f5752eef"
+            },
+            {
+              "text": "Sistema registra o empréstimo domiciliar do livro com prazo de 7 dias (Funcionários) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Funcionários; Livros: 7 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Funcionários; Livros: 7 dias)",
+              "generatedId": "73f637b7-a0f4-4dd9-8bad-ec245236e00b"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Professores",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema valida que o usuário não excede o limite de 5 registros para empréstimo (Professores) [Fonte: Anexo I - Tabela de Empréstimo (Professores; Quantidade: 5 registros)].",
+              "source": "Anexo I - Tabela de Empréstimo (Professores; Quantidade: 5 registros)",
+              "generatedId": "31eb4e8b-27d2-4cb4-922b-1068486f2ca0"
+            },
+            {
+              "text": "Sistema registra o empréstimo domiciliar do livro com prazo de 15 dias (Professores) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Professores; Livros: 15 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Professores; Livros: 15 dias)",
+              "generatedId": "7cc29943-0f17-489a-a0a9-5730980b17a1"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Instituições",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema valida que o usuário não excede o limite de 3 registros para empréstimo (Instituições) [Fonte: Anexo I - Tabela de Empréstimo (Instituições; Quantidade: 3 registros)].",
+              "source": "Anexo I - Tabela de Empréstimo (Instituições; Quantidade: 3 registros)",
+              "generatedId": "f823bac2-1c28-4b63-b16b-e675232ddc21"
+            },
+            {
+              "text": "Sistema registra o empréstimo domiciliar do livro com prazo de 7 dias (Instituições) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Instituições; Livros: 7 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Instituições; Livros: 7 dias)",
+              "generatedId": "028e563a-2675-4285-a2ba-10b07e4f23a1"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: Usuário em tratamento excepcional com retirada por terceiro",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Atendente registra no sistema a autorização protocolada do usuário em tratamento excepcional para retirada por terceiro [Fonte: Art. 13, Parágrafo único].",
+              "source": "Art. 13, Parágrafo único",
+              "generatedId": "c156997c-31a1-4744-a655-f714bd76b9f2"
+            },
+            {
+              "text": "Terceiro designado apresenta documento de identidade no ato do empréstimo [Fonte: Art. 13, Parágrafo único].",
+              "source": "Art. 13, Parágrafo único",
+              "generatedId": "52792de0-871b-4c63-a678-19767da50efa"
+            },
+            {
+              "text": "Sistema permite a retirada do material por terceiro para usuário em tratamento excepcional [Fonte: Art. 13, Parágrafo único; Art. 15, Inc. II].",
+              "source": "Art. 13, Parágrafo único; Art. 15, Inc. II",
+              "generatedId": "31c27645-7c34-4004-9726-194c92c116f6"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Renovar Empréstimo Domiciliar de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita a renovação do empréstimo domiciliar de livro [Fonte: Art. 13, Inc. IV].",
+          "source": "Art. 13, Inc. IV",
+          "generatedId": "2dcdac27-a8f4-4ede-adbe-6056daae0d75"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que o usuário não possui pendências de multas e/ou atrasos antes de permitir a renovação [Fonte: Art. 14, Inc. IV; Art. 18].",
+          "source": "Art. 14, Inc. IV; Art. 18",
+          "generatedId": "f7916ef8-add5-4eed-b93c-bd9d1335072a"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra a renovação do empréstimo de livro aplicando o prazo de 7 dias (Alunos de Graduação) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação; Livros: 7 dias)].",
+          "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação; Livros: 7 dias)",
+          "generatedId": "d8440335-2115-436c-9862-f7299f963027"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema emite comprovante de empréstimo atualizado ao usuário [Fonte: Art. 13, Inc. VI].",
+          "source": "Art. 13, Inc. VI",
+          "generatedId": "46fb9b1f-a5aa-4f63-814f-ceed29364373"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Usuário possui pendências (multas, extravio ou atraso)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica pendências que impedem renovação (multas e/ou atrasos) [Fonte: Art. 14, Inc. IV; Art. 18].",
+              "source": "Art. 14, Inc. IV; Art. 18",
+              "generatedId": "363dd60d-b31c-4b11-bad4-b07189247e54"
+            },
+            {
+              "text": "Sistema bloqueia a renovação enquanto houver pendências [Fonte: Art. 14, Inc. IV; Art. 18].",
+              "source": "Art. 14, Inc. IV; Art. 18",
+              "generatedId": "ad46c061-ae41-44a8-bf91-a9339356f9c0"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Variação: Alunos de Graduação Concluintes",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra a renovação do empréstimo de livro aplicando o prazo de 7 dias (Alunos de Graduação Concluintes) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação Concluintes; Livros: 7 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Graduação Concluintes; Livros: 7 dias)",
+              "generatedId": "2c218240-156c-4b3a-8ba3-bd2026d49435"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Variação: Alunos de Especialização",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra a renovação do empréstimo de livro aplicando o prazo de 15 dias (Alunos de Especialização) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Especialização; Livros: 15 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Especialização; Livros: 15 dias)",
+              "generatedId": "7da71585-c5b5-4a9d-87e7-d5df6208e110"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Variação: Alunos de Mestrado",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra a renovação do empréstimo de livro aplicando o prazo de 15 dias (Alunos de Mestrado) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Mestrado; Livros: 15 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Mestrado; Livros: 15 dias)",
+              "generatedId": "851e9141-034f-4d8e-a699-d7713536a299"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Variação: Alunos de Doutorado",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra a renovação do empréstimo de livro aplicando o prazo de 15 dias (Alunos de Doutorado) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Doutorado; Livros: 15 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Alunos de Doutorado; Livros: 15 dias)",
+              "generatedId": "3f2589d6-2f4a-4416-975c-1aa74cf94499"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Variação: Ex-Alunos",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra a renovação do empréstimo de livro aplicando o prazo de 7 dias (Ex-Alunos) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Ex-Alunos; Livros: 7 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Ex-Alunos; Livros: 7 dias)",
+              "generatedId": "b1cdf1a8-1803-47a4-969e-518eaf3e03a3"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Variação: Funcionários",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra a renovação do empréstimo de livro aplicando o prazo de 7 dias (Funcionários) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Funcionários; Livros: 7 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Funcionários; Livros: 7 dias)",
+              "generatedId": "bccea3ec-e195-4330-aa6a-93d47797518d"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Variação: Professores",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra a renovação do empréstimo de livro aplicando o prazo de 15 dias (Professores) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Professores; Livros: 15 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Professores; Livros: 15 dias)",
+              "generatedId": "07cbcb4d-b942-4f41-9911-ad06ca3c165b"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Variação: Instituições",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra a renovação do empréstimo de livro aplicando o prazo de 7 dias (Instituições) [Fonte: Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Instituições; Livros: 7 dias)].",
+              "source": "Art. 13, Inc. IV; Anexo I - Tabela de Empréstimo (Instituições; Livros: 7 dias)",
+              "generatedId": "4f47c40b-971a-4b4c-b15f-a28fdb23d5a2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Registrar Devolução de Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário devolve o livro na biblioteca para registro no sistema [Fonte: Art. 14, Inc. II].",
+          "source": "Art. 14, Inc. II",
+          "generatedId": "86b7bacf-2acb-43cd-a9c5-95617611b56c"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Atendente registra a devolução do livro no sistema [Fonte: Art. 14, Inc. II].",
+          "source": "Art. 14, Inc. II",
+          "generatedId": "b521a5d2-44a3-4995-aca4-dff334a7f3ea"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema emite comprovante de devolução ao usuário [Fonte: Art. 13, Inc. VII; Art. 14, Inc. II].",
+          "source": "Art. 13, Inc. VII; Art. 14, Inc. II",
+          "generatedId": "ccbbab8e-58f2-4e91-9ac3-504d4071111f"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Devolução em atraso (sujeita a multa)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que a devolução ocorreu com atraso e registra a sujeição do usuário ao pagamento de multa [Fonte: Art. 16].",
+              "source": "Art. 16",
+              "generatedId": "bda076a7-4ed6-47ad-b223-b8f0646c8c03"
+            },
+            {
+              "text": "Sistema registra pendência que impede novos empréstimos até regularização [Fonte: Art. 18].",
+              "source": "Art. 18",
+              "generatedId": "5d329366-9aff-44b7-8d37-1147427c3e9a"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 0,
+          "name": "Exceção: Extravio ou dano do livro",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema registra ocorrência de extravio ou dano do material bibliográfico [Fonte: Art. 17].",
+              "source": "Art. 17",
+              "generatedId": "db8c64e4-47cd-4684-802d-d8ce64b3a142"
+            },
+            {
+              "text": "Sistema exige reposição de obra de mesmo título, edição e ano [Fonte: Art. 17].",
+              "source": "Art. 17",
+              "generatedId": "6e40fa48-8325-4e61-9d68-9a8707767b15"
+            },
+            {
+              "text": "Sistema registra que a impossibilidade de reposição implica ressarcimento financeiro com valor definido pela PROAD [Fonte: Art. 17, Parágrafo único].",
+              "source": "Art. 17, Parágrafo único",
+              "generatedId": "92ad559e-a482-4189-b5f6-4554e33d791e"
+            },
+            {
+              "text": "Sistema impede novos empréstimos enquanto houver pendência relacionada a material extraviado/danificado [Fonte: Art. 18].",
+              "source": "Art. 18",
+              "generatedId": "25bb2b10-6685-46ff-8b2c-f534737dc80b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Realizar Empréstimo Especial de Livro de Consulta Interna",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Atendente seleciona livro identificado como material de consulta interna (tarja verde) para empréstimo especial [Fonte: Art. 21; Anexo I (observação sobre consulta interna)].",
+          "source": "Art. 21; Anexo I (observação sobre consulta interna)",
+          "generatedId": "485154a1-c5e0-4afc-9f12-a2f45ca10d9d"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que o usuário não excede o limite de 10 registros para empréstimo especial de materiais de consulta interna [Fonte: Anexo I (observação: \"10 registros\")].",
+          "source": "Anexo I (observação: \"10 registros\")",
+          "generatedId": "60f35638-e4de-4f62-8362-31f292257d86"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra o empréstimo especial com devolução até as 22h do mesmo dia [Fonte: Anexo I (observação: \"devolver até as 22h do mesmo dia\")].",
+          "source": "Anexo I (observação: \"devolver até as 22h do mesmo dia\")",
+          "generatedId": "0fe858e3-bcec-489e-8b90-7a23f5542cc4"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema emite comprovante de empréstimo [Fonte: Art. 13, Inc. VI].",
+          "source": "Art. 13, Inc. VI",
+          "generatedId": "3be01cd0-3433-4d97-9b2c-e32cf59ad6af"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Limite de 10 registros excedido",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o usuário excede o limite de 10 registros para consulta interna em empréstimo especial [Fonte: Anexo I (observação: \"10 registros\")].",
+              "source": "Anexo I (observação: \"10 registros\")",
+              "generatedId": "388bcfd3-4fd4-4cd1-be28-17c6a4b2f497"
+            },
+            {
+              "text": "Sistema nega o empréstimo especial por exceder a quantidade permitida [Fonte: Anexo I (observação: \"10 registros\")].",
+              "source": "Anexo I (observação: \"10 registros\")",
+              "generatedId": "634c8bd0-75e4-4dfa-ab72-8eebb2cd9ad2"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Devolução após a data e horário estipulados no empréstimo especial",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica devolução do empréstimo especial após a data e horário estipulados [Fonte: Art. 14, Inc. III].",
+              "source": "Art. 14, Inc. III",
+              "generatedId": "48c6ec04-4d6c-46a6-ad36-2e08b5f3a762"
+            },
+            {
+              "text": "Sistema registra sujeição do usuário à multa diária (tabela definida pela PROAD e disponível na página da UTP) [Fonte: Art. 14, Inc. III].",
+              "source": "Art. 14, Inc. III",
+              "generatedId": "4ed7cc36-0f49-4fcc-9e69-8c75535f1a67"
+            },
+            {
+              "text": "Sistema registra pendência que impede novos empréstimos até regularização [Fonte: Art. 18; Art. 14, Inc. IV].",
+              "source": "Art. 18; Art. 14, Inc. IV",
+              "generatedId": "f4c1b94f-d2b2-452d-9dbd-ecf6c7a51cdc"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "GAP_01",
+      "context": "Multa por atraso na devolução de material retirado sob qualquer forma de empréstimo (inclui livros) [Art. 16].",
+      "affirmation": "O regulamento determina pagamento de multa por atraso, mas remete o valor/forma de cálculo ao Manual de Serviços da Biblioteca.",
+      "question": "Qual é o valor da multa por atraso (por dia/por item) e como deve ser calculada/aplicada para livros em empréstimo domiciliar?",
+      "expected_type": "money",
+      "suggested_location": "Manual de Serviços da Biblioteca"
+    },
+    {
+      "id": "GAP_02",
+      "context": "Multa diária por atraso de materiais retirados como empréstimo especial [Art. 14, Inc. III].",
+      "affirmation": "O regulamento prevê multa diária e informa que existe tabela definida pela PROAD e disponível na página da UTP, mas não apresenta os valores.",
+      "question": "Qual é o valor da multa diária do empréstimo especial e quais condições de aplicação (por item, por dia, teto, carência)?",
+      "expected_type": "money",
+      "suggested_location": "Tabela definida pela PROAD disponível na página da UTP (referida no Art. 14, Inc. III)"
+    },
+    {
+      "id": "GAP_03",
+      "context": "Ressarcimento financeiro quando houver impossibilidade de reposição de obra extraviada/danificada [Art. 17, Parágrafo único].",
+      "affirmation": "O regulamento determina ressarcimento financeiro com valor definido pela PROAD, mas não apresenta o critério/valor.",
+      "question": "Como a PROAD define o valor do ressarcimento financeiro (preço de mercado, nota fiscal, tabela interna) e quais são os procedimentos de cobrança?",
+      "expected_type": "text",
+      "suggested_location": "Norma/ato da PROAD ou Manual de Serviços da Biblioteca"
+    },
+    {
+      "id": "GAP_04",
+      "context": "Regras operacionais de renovação do empréstimo domiciliar (livros) [Art. 13, Inc. IV].",
+      "affirmation": "O regulamento assegura o direito de renovar o empréstimo domiciliar, respeitados os prazos do Anexo I, mas não informa limites e condições de renovação.",
+      "question": "Quantas renovações são permitidas por empréstimo de livro e quais condições bloqueiam a renovação (ex.: reservas, atrasos, limites por usuário)?",
+      "expected_type": "quantity",
+      "suggested_location": "Manual de Serviços da Biblioteca"
+    },
+    {
+      "id": "GAP_05",
+      "context": "Cálculo do novo vencimento em caso de renovação do empréstimo domiciliar de livro [Art. 13, Inc. IV; Anexo I].",
+      "affirmation": "O regulamento define prazos por tipo de usuário, mas não explicita como calcular a nova data de devolução na renovação (a partir da data da renovação ou do vencimento anterior).",
+      "question": "Na renovação, o novo prazo conta a partir de qual marco temporal (data da renovação, data original do empréstimo ou data de vencimento anterior)?",
+      "expected_type": "text",
+      "suggested_location": "Manual de Serviços da Biblioteca"
+    }
+  ],
+  "ambiguous_info": [
+    {
+      "id": "AMB_01",
+      "context": "Tipo de usuário 'Instituições' aparece no Anexo I, mas não consta no rol de usuários do Art. 12 [Art. 12; Anexo I].",
+      "issue": "Possível conflito/omissão de categoria de usuário para empréstimo.",
+      "question": "Instituições são consideradas usuárias aptas a empréstimo domiciliar? Se sim, qual base normativa/cadastro e quais regras adicionais se aplicam?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo Domiciliar de Livro",
+        "Renovar Empréstimo Domiciliar de Livro"
+      ]
+    },
+    {
+      "id": "AMB_02",
+      "context": "Comunidade externa pode utilizar a biblioteca para fins de estudos e pesquisas no local [Art. 12, Parágrafo único].",
+      "issue": "Elegibilidade para empréstimo domiciliar não é explicitada para comunidade externa (apenas uso no local).",
+      "question": "Membros da comunidade externa podem realizar empréstimo domiciliar de livros ou somente consulta local? Há necessidade de cadastro e quais limites/prazos se aplicam?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo Domiciliar de Livro",
+        "Renovar Empréstimo Domiciliar de Livro",
+        "Realizar Empréstimo Especial de Livro de Consulta Interna"
+      ]
+    },
+    {
+      "id": "AMB_03",
+      "context": "Material de consulta interna é 'apenas para consulta no interior da biblioteca' e pode ser retirado para fotocópia 'com retorno breve' [Art. 21] versus Anexo I permitindo retirada como empréstimo especial até 22h do mesmo dia [Anexo I].",
+      "issue": "Conflito aparente e termo vago ('retorno breve') sobre a possibilidade e extensão da retirada de consulta interna.",
+      "question": "O empréstimo especial de consulta interna permite levar o material para fora da biblioteca ou apenas circular internamente? O que significa 'retorno breve' e como se relaciona com o limite de devolução até 22h do mesmo dia?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo Domiciliar de Livro",
+        "Realizar Empréstimo Especial de Livro de Consulta Interna"
+      ]
+    },
+    {
+      "id": "AMB_04",
+      "context": "Limite '10 registros' associado à observação do Anexo I sobre consulta interna [Anexo I].",
+      "issue": "Ambiguidade sobre a unidade e a forma de contagem/aplicação do limite.",
+      "question": "Os '10 registros' são limite simultâneo por usuário, limite por transação, por dia, ou total geral (incluindo outros materiais além de livros)?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo Especial de Livro de Consulta Interna"
+      ]
+    },
+    {
+      "id": "AMB_05",
+      "context": "Egressos podem ser usuários se tiverem 'situação regular na instituição' e estiverem 'devidamente cadastrados' [Art. 12, Inc. V].",
+      "issue": "Critério vago ('situação regular') para elegibilidade ao empréstimo domiciliar.",
+      "question": "Quais critérios objetivos definem 'situação regular' do egresso (financeiro, documental, acadêmico) para permitir empréstimo domiciliar?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo Domiciliar de Livro",
+        "Renovar Empréstimo Domiciliar de Livro"
+      ]
+    },
+    {
+      "id": "AMB_06",
+      "context": "Usuário em 'tratamento excepcional' pode permitir retirada por terceiros mediante autorização protocolada [Art. 13, Parágrafo único].",
+      "issue": "Condição de aplicação ('tratamento excepcional') não é definida.",
+      "question": "Quais situações caracterizam 'tratamento excepcional' e quais requisitos mínimos devem constar na autorização protocolada (prazo de validade, identificação do terceiro, itens autorizados)?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo Domiciliar de Livro"
+      ]
+    }
+  ],
+  "extracted_rules": [
+    {
+      "rule_id": "RULE_01",
+      "name": "Limite de registros para empréstimo de livros - Alunos de Graduação",
+      "value": 3,
+      "unit": "records",
+      "condition": "Tipo de usuário = Alunos de Graduação; operação = empréstimo domiciliar de livro",
+      "source": "Anexo I - Tabela de Empréstimo (Alunos de Graduação; Quantidade: 3 registros)"
+    },
+    {
+      "rule_id": "RULE_02",
+      "name": "Prazo de empréstimo de livros - Alunos de Graduação",
+      "value": 7,
+      "unit": "days",
+      "condition": "Tipo de usuário = Alunos de Graduação; acervo = Livros",
+      "source": "Anexo I - Tabela de Empréstimo (Alunos de Graduação; Livros: 7 dias)"
+    },
+    {
+      "rule_id": "RULE_03",
+      "name": "Limite de registros para empréstimo de livros - Alunos de Graduação Concluintes",
+      "value": 5,
+      "unit": "records",
+      "condition": "Tipo de usuário = Alunos de Graduação Concluintes; operação = empréstimo domiciliar de livro",
+      "source": "Anexo I - Tabela de Empréstimo (Alunos de Graduação Concluintes; Quantidade: 5 registros)"
+    },
+    {
+      "rule_id": "RULE_04",
+      "name": "Prazo de empréstimo de livros - Alunos de Graduação Concluintes",
+      "value": 7,
+      "unit": "days",
+      "condition": "Tipo de usuário = Alunos de Graduação Concluintes; acervo = Livros",
+      "source": "Anexo I - Tabela de Empréstimo (Alunos de Graduação Concluintes; Livros: 7 dias)"
+    },
+    {
+      "rule_id": "RULE_05",
+      "name": "Limite de registros para empréstimo de livros - Alunos de Especialização",
+      "value": 3,
+      "unit": "records",
+      "condition": "Tipo de usuário = Alunos de Especialização; operação = empréstimo domiciliar de livro",
+      "source": "Anexo I - Tabela de Empréstimo (Alunos de Especialização; Quantidade: 3 registros)"
+    },
+    {
+      "rule_id": "RULE_06",
+      "name": "Prazo de empréstimo de livros - Alunos de Especialização",
+      "value": 15,
+      "unit": "days",
+      "condition": "Tipo de usuário = Alunos de Especialização; acervo = Livros",
+      "source": "Anexo I - Tabela de Empréstimo (Alunos de Especialização; Livros: 15 dias)"
+    },
+    {
+      "rule_id": "RULE_07",
+      "name": "Limite de registros para empréstimo de livros - Alunos de Mestrado",
+      "value": 8,
+      "unit": "records",
+      "condition": "Tipo de usuário = Alunos de Mestrado; operação = empréstimo domiciliar de livro",
+      "source": "Anexo I - Tabela de Empréstimo (Alunos de Mestrado; Quantidade: 8 registros)"
+    },
+    {
+      "rule_id": "RULE_08",
+      "name": "Prazo de empréstimo de livros - Alunos de Mestrado",
+      "value": 15,
+      "unit": "days",
+      "condition": "Tipo de usuário = Alunos de Mestrado; acervo = Livros",
+      "source": "Anexo I - Tabela de Empréstimo (Alunos de Mestrado; Livros: 15 dias)"
+    },
+    {
+      "rule_id": "RULE_09",
+      "name": "Limite de registros para empréstimo de livros - Alunos de Doutorado",
+      "value": 8,
+      "unit": "records",
+      "condition": "Tipo de usuário = Alunos de Doutorado; operação = empréstimo domiciliar de livro",
+      "source": "Anexo I - Tabela de Empréstimo (Alunos de Doutorado; Quantidade: 8 registros)"
+    },
+    {
+      "rule_id": "RULE_10",
+      "name": "Prazo de empréstimo de livros - Alunos de Doutorado",
+      "value": 15,
+      "unit": "days",
+      "condition": "Tipo de usuário = Alunos de Doutorado; acervo = Livros",
+      "source": "Anexo I - Tabela de Empréstimo (Alunos de Doutorado; Livros: 15 dias)"
+    },
+    {
+      "rule_id": "RULE_11",
+      "name": "Limite de registros para empréstimo de livros - Ex-Alunos",
+      "value": 3,
+      "unit": "records",
+      "condition": "Tipo de usuário = Ex-Alunos; operação = empréstimo domiciliar de livro",
+      "source": "Anexo I - Tabela de Empréstimo (Ex-Alunos; Quantidade: 3 registros)"
+    },
+    {
+      "rule_id": "RULE_12",
+      "name": "Prazo de empréstimo de livros - Ex-Alunos",
+      "value": 7,
+      "unit": "days",
+      "condition": "Tipo de usuário = Ex-Alunos; acervo = Livros",
+      "source": "Anexo I - Tabela de Empréstimo (Ex-Alunos; Livros: 7 dias)"
+    },
+    {
+      "rule_id": "RULE_13",
+      "name": "Limite de registros para empréstimo de livros - Funcionários",
+      "value": 3,
+      "unit": "records",
+      "condition": "Tipo de usuário = Funcionários; operação = empréstimo domiciliar de livro",
+      "source": "Anexo I - Tabela de Empréstimo (Funcionários; Quantidade: 3 registros)"
+    },
+    {
+      "rule_id": "RULE_14",
+      "name": "Prazo de empréstimo de livros - Funcionários",
+      "value": 7,
+      "unit": "days",
+      "condition": "Tipo de usuário = Funcionários; acervo = Livros",
+      "source": "Anexo I - Tabela de Empréstimo (Funcionários; Livros: 7 dias)"
+    },
+    {
+      "rule_id": "RULE_15",
+      "name": "Limite de registros para empréstimo de livros - Professores",
+      "value": 5,
+      "unit": "records",
+      "condition": "Tipo de usuário = Professores; operação = empréstimo domiciliar de livro",
+      "source": "Anexo I - Tabela de Empréstimo (Professores; Quantidade: 5 registros)"
+    },
+    {
+      "rule_id": "RULE_16",
+      "name": "Prazo de empréstimo de livros - Professores",
+      "value": 15,
+      "unit": "days",
+      "condition": "Tipo de usuário = Professores; acervo = Livros",
+      "source": "Anexo I - Tabela de Empréstimo (Professores; Livros: 15 dias)"
+    },
+    {
+      "rule_id": "RULE_17",
+      "name": "Limite de registros para empréstimo de livros - Instituições",
+      "value": 3,
+      "unit": "records",
+      "condition": "Tipo de usuário = Instituições; operação = empréstimo domiciliar de livro",
+      "source": "Anexo I - Tabela de Empréstimo (Instituições; Quantidade: 3 registros)"
+    },
+    {
+      "rule_id": "RULE_18",
+      "name": "Prazo de empréstimo de livros - Instituições",
+      "value": 7,
+      "unit": "days",
+      "condition": "Tipo de usuário = Instituições; acervo = Livros",
+      "source": "Anexo I - Tabela de Empréstimo (Instituições; Livros: 7 dias)"
+    },
+    {
+      "rule_id": "RULE_19",
+      "name": "Horário limite de devolução do empréstimo especial de consulta interna",
+      "value": 22,
+      "unit": "hour_of_day",
+      "condition": "Operação = empréstimo especial de material de consulta interna; devolução até 22h do mesmo dia",
+      "source": "Anexo I (observação: \"devolver até as 22h do mesmo dia\")"
+    },
+    {
+      "rule_id": "RULE_20",
+      "name": "Limite de registros do empréstimo especial de consulta interna",
+      "value": 10,
+      "unit": "records",
+      "condition": "Operação = empréstimo especial de material de consulta interna",
+      "source": "Anexo I (observação: \"10 registros\")"
+    }
+  ]
+}

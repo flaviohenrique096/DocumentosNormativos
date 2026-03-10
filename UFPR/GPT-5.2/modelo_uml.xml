@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="f548c566-2fbf-4c76-84b3-972cc8a65535">
+    Realizar Empréstimo de Livro
+    <main_flow>
+      <phrase id="0b7e64a6-10b8-42b1-bcf2-b330e82554cf">Usuário solicita o empréstimo de um livro do acervo da Biblioteca [Fonte: Art. 13, VI; Art. 10].</phrase>
+      <phrase id="2b8f0911-f26f-4e3d-a69f-2cd4f16cd81f">Sistema executa o serviço de circulação referente ao procedimento de empréstimo [Fonte: Art. 7º, §2º; Art. 13, VI].</phrase>
+      <phrase id="353a79ac-afcd-41a3-a840-0dc6bcdc7856">Sistema registra o empréstimo, assegurando a regularidade dos registros [Fonte: Art. 7º, §2º].</phrase>
+    </main_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="f548c566-2fbf-4c76-84b3-972cc8a65535" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

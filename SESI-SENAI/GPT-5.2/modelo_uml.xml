@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="6df46458-f883-482f-919f-8f528ab0ab6e">
+    Realizar Empréstimo Domiciliar de Livro
+    <main_flow>
+      <phrase id="8785da13-b1fd-43f5-9665-8b01a716a465">Usuário solicita o empréstimo domiciliar de 1 (um) livro impresso (livro técnico ou literatura) do acervo em regime de livre acesso [Fonte: Art. 5º; Art. 11].</phrase>
+      <phrase id="721a6d64-2643-4e6b-a227-65521dabd8c1">Sistema valida que o item solicitado é obra circulante (disponível para empréstimo domiciliar) [Fonte: Art. 3º, §1º].</phrase>
+      <phrase id="d3ee886c-de07-48d6-ab95-5d481ff365fc">Sistema valida que o solicitante é usuário interno (empréstimo domiciliar facultado somente a usuários internos) [Fonte: Art. 6º, Parágrafo único].</phrase>
+      <phrase id="ac5094f5-5602-4f93-969d-17c91a0de252">Usuário apresenta identificação para efetivação do empréstimo: no primeiro empréstimo, documento com foto para cadastramento de biometria [Fonte: Art. 8º].</phrase>
+      <phrase id="3bfdc517-c21c-4dd9-8a54-10482e28b19c">Sistema valida que o usuário está em dia com prazos de devolução e não possui débito/multa pendente [Fonte: Art. 10; Art. 25, §1º].</phrase>
+      <phrase id="018d5cc1-3b87-45b5-9bce-51728f4edcdd">Sistema valida o limite simultâneo para a categoria Estudante: até 7 (sete) livros impressos (técnicos e literatura) [Fonte: Art. 11].</phrase>
+      <phrase id="35df528a-1cf8-4bf2-8666-85375cee9bd3">Sistema registra o empréstimo como pessoal e intransferível, vinculando-o ao usuário, com prazo de 14 (quatorze) dias [Fonte: Art. 9º; Art. 11].</phrase>
+      <phrase id="402fbe7c-8db8-4559-8b79-3505be9d359b">Sistema confirma o empréstimo e informa a data de devolução estipulada [Fonte: Art. 8º; Art. 11].</phrase>
+    </main_flow>
+    <alternative_flow id="b257dab1-494e-4b74-a405-f6ea28a13c3f" ext:parent_phrase_id="721a6d64-2643-4e6b-a227-65521dabd8c1" ext:kind="alternative">
+      Exceção: Livro é obra não circulante (consulta interna)
+      <flow id="35a482a0-a35a-4701-ae06-fbf914fa9118">Sistema identifica que o item é obra não circulante/de consulta interna, cujo uso é restrito à consulta local [Fonte: Art. 3º, §2º].</flow>
+      <flow id="94a4fef4-177b-4445-9c88-eaaca73fb7f1">Sistema bloqueia o empréstimo domiciliar do item e informa que o empréstimo de obras não circulantes é tratado a critério/disponibilidade da Biblioteca (condições não especificadas no trecho) [Fonte: Art. 3º, §2º; Art. 11 (OBS)].</flow>
+    </alternative_flow>
+    <alternative_flow id="cab46238-5ab8-4e79-ac22-e05927a6d64c" ext:parent_phrase_id="d3ee886c-de07-48d6-ab95-5d481ff365fc" ext:kind="alternative">
+      Exceção: Usuário externo solicita empréstimo domiciliar
+      <flow id="bfddfa93-8d6e-4434-b1f9-bc7a88748e95">Sistema identifica que o solicitante é usuário externo (comunidade em geral) [Fonte: Art. 6º, Externos, Inc. I].</flow>
+      <flow id="485b0621-4af0-405a-b7dd-b4725d809c17">Sistema nega o empréstimo domiciliar, pois é facultado somente aos usuários internos [Fonte: Art. 6º, Parágrafo único].</flow>
+    </alternative_flow>
+    <alternative_flow id="0f31ac30-54fa-41c9-a79e-fef1ea795a29" ext:parent_phrase_id="ac5094f5-5602-4f93-969d-17c91a0de252" ext:kind="variation">
+      Variação: Unidade não utiliza biometria (Estudante)
+      <flow id="95d50df4-1f13-46c9-86d6-0dae2200fda8">Usuário (aluno) apresenta documento com foto em todos os empréstimos, pois a unidade não utiliza biometria [Fonte: Art. 8º].</flow>
+    </alternative_flow>
+    <alternative_flow id="8ace2134-c676-45fe-b926-806dd5f61f38" ext:parent_phrase_id="ac5094f5-5602-4f93-969d-17c91a0de252" ext:kind="variation">
+      Variação: Colaborador utiliza crachá para efetivação
+      <flow id="ef31ad3b-0e7b-4944-903c-bfcaeb50039c">Usuário (colaborador) apresenta crachá para efetivação de empréstimos [Fonte: Art. 8º].</flow>
+    </alternative_flow>
+    <alternative_flow id="1e3a28dc-d01c-4864-a0b7-18c576d0ac5d" ext:parent_phrase_id="3bfdc517-c21c-4dd9-8a54-10482e28b19c" ext:kind="alternative">
+      Exceção: Usuário com material atrasado e/ou débito/multa pendente
+      <flow id="36b19f0a-fbb6-4ab4-af2f-ee708fa81f18">Sistema identifica pendência de prazo de devolução e/ou débito/multa pendente do usuário [Fonte: Art. 10].</flow>
+      <flow id="80e9cf76-7fa4-486e-821e-c5805cec37ee">Sistema nega a efetivação do empréstimo, pois não é permitido empréstimo a usuário em débito com a Biblioteca [Fonte: Art. 25, §1º].</flow>
+    </alternative_flow>
+    <alternative_flow id="76c197ff-556b-42e5-847c-f5a19b459a7a" ext:parent_phrase_id="018d5cc1-3b87-45b5-9bce-51728f4edcdd" ext:kind="alternative">
+      Exceção: Limite de quantidade de livros excedido (Estudante)
+      <flow id="4dc59adf-68e0-443f-bab4-ba61d1435eb2">Sistema identifica que o empréstimo excede o limite de 7 (sete) livros impressos para a categoria Estudante [Fonte: Art. 11].</flow>
+      <flow id="1357271c-1449-48cd-8af2-6211d5fe3275">Sistema bloqueia a operação e informa o limite aplicável [Fonte: Art. 11].</flow>
+    </alternative_flow>
+    <alternative_flow id="26c4bcb7-79d0-4e1f-8129-75692c630f11" ext:parent_phrase_id="018d5cc1-3b87-45b5-9bce-51728f4edcdd" ext:kind="variation">
+      Variação: Categoria com limite de 10 livros impressos
+      <flow id="c68f6bce-edc5-4e0f-b55c-92831198bd17">Sistema valida o limite simultâneo de 10 (dez) materiais impressos para Estudantes concluintes do Tecnólogo e Pós-Graduação/Colaboradores/Professores/Instituto [Fonte: Art. 11].</flow>
+      <flow id="06ea77d1-22b6-4fce-91ca-30c471eb1eb3">Sistema registra o empréstimo com prazo de 14 (quatorze) dias [Fonte: Art. 11].</flow>
+    </alternative_flow>
+    <alternative_flow id="8954fca4-b1c4-41bc-85ee-b2fdcef4beec" ext:parent_phrase_id="8785da13-b1fd-43f5-9665-8b01a716a465" ext:kind="variation">
+      Variação: Retirar dois exemplares da mesma obra (sob análise do bibliotecário)
+      <flow id="1d5fc906-768c-4e82-960a-8309a7349943">Usuário solicita retirar, de uma só vez, 2 (dois) exemplares da mesma obra [Fonte: Art. 15º].</flow>
+      <flow id="624f4401-d183-4543-b69b-2b605b5e4699">Sistema encaminha a solicitação para análise do bibliotecário, por se tratar de retirada de dois exemplares da mesma obra (critérios de análise não especificados no trecho) [Fonte: Art. 15º].</flow>
+      <flow id="8e5dc036-3cb2-4464-970e-2a2d8e22f593">Sistema registra o empréstimo de 2 (dois) exemplares, se aprovado pelo bibliotecário [Fonte: Art. 15º].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="6df46458-f883-482f-919f-8f528ab0ab6e" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="5d08d51b-c6e7-4346-8ad3-104edc651e09">
+    Renovar Empréstimo de Livro
+    <main_flow>
+      <phrase id="403333bb-ba66-474e-b11b-86789fbecf81">Usuário solicita a renovação de um empréstimo de livro [Fonte: Art. 12; Art. 21].</phrase>
+      <phrase id="fbaf4352-4d55-4922-ac4a-8d728079551e">Sistema valida que não há reserva do livro por outro usuário [Fonte: Art. 12; Art. 21].</phrase>
+      <phrase id="29a0129b-fbcc-459e-be35-5586abadfd01">Sistema valida que o usuário não possui pendências de multa nem material atrasado [Fonte: Art. 12; Art. 21].</phrase>
+      <phrase id="1234058e-9a44-45e0-89f8-581b05366acf">Sistema valida que a renovação não excede 5 (cinco) renovações consecutivas e registra a renovação quando o total for menor que 5 (cinco) [Fonte: Art. 21].</phrase>
+      <phrase id="effb52b2-57b2-40c5-86eb-33d853e157c7">Sistema Pergamum envia mensagem (e-mail) com aviso de devolução como lembrete, sem transferir a responsabilidade da devolução ao sistema [Fonte: Art. 22].</phrase>
+    </main_flow>
+    <alternative_flow id="7756db21-1fd5-475e-9cfe-ef717d05eb0c" ext:parent_phrase_id="fbaf4352-4d55-4922-ac4a-8d728079551e" ext:kind="alternative">
+      Exceção: Livro possui reserva por outro usuário
+      <flow id="821da200-82bd-49eb-ae5d-e3f048600629">Sistema identifica que o livro possui reserva por outro usuário [Fonte: Art. 12; Art. 21].</flow>
+      <flow id="b76ea7bb-5554-4521-a063-05fbd7ca538d">Sistema nega a renovação [Fonte: Art. 12; Art. 21].</flow>
+    </alternative_flow>
+    <alternative_flow id="1f66c3c1-61c7-4c4d-8299-141cca900e08" ext:parent_phrase_id="29a0129b-fbcc-459e-be35-5586abadfd01" ext:kind="alternative">
+      Exceção: Usuário com pendência de multa e/ou material atrasado
+      <flow id="403a13eb-9f68-459d-89c6-3bab6bce1b29">Sistema identifica pendência de multa ou existência de material atrasado [Fonte: Art. 12; Art. 21].</flow>
+      <flow id="046a4a67-453e-478d-ba0f-5b08af969ecd">Sistema nega a renovação [Fonte: Art. 12; Art. 21].</flow>
+    </alternative_flow>
+    <alternative_flow id="461b7818-8109-41b4-85ef-f64671fe758d" ext:parent_phrase_id="403333bb-ba66-474e-b11b-86789fbecf81" ext:kind="alternative">
+      Exceção: Empréstimo já está em atraso
+      <flow id="3ef3270d-4a32-4564-8975-ab642ed273e4">Sistema identifica que o material já está em atraso [Fonte: Art. 24].</flow>
+      <flow id="787f6742-ab2c-4d71-96fd-99683c6d4749">Sistema bloqueia a renovação, informando que ela só pode ocorrer mediante devolução do material e pagamento de multa [Fonte: Art. 24].</flow>
+    </alternative_flow>
+    <alternative_flow id="87fbe1c6-f6fd-4d11-84a0-2bc2da6b8299" ext:parent_phrase_id="1234058e-9a44-45e0-89f8-581b05366acf" ext:kind="alternative">
+      Exceção: Atingido o máximo de 5 renovações consecutivas
+      <flow id="e41a6f08-f0a1-49dd-98f6-961ae45d027f">Sistema identifica que o empréstimo já atingiu 5 (cinco) renovações consecutivas [Fonte: Art. 21].</flow>
+      <flow id="342a898c-c5a7-4fb6-a248-a65b98fb6cf2">Sistema bloqueia novas renovações e informa que o material deve ser devolvido para realização de novo empréstimo [Fonte: Art. 21, Parágrafo único].</flow>
+    </alternative_flow>
+    <alternative_flow id="523d289e-03c8-4ce0-b9a0-a6fb73bbd8ab" ext:parent_phrase_id="403333bb-ba66-474e-b11b-86789fbecf81" ext:kind="variation">
+      Variação: Renovação realizada presencialmente por impossibilidade de acesso online
+      <flow id="fc1bbdcd-de27-4bc3-bde8-04a03b8bd4c1">Usuário solicita renovação pessoalmente na Biblioteca quando houver impossibilidade de acesso online [Fonte: Art. 23, Parágrafo único].</flow>
+    </alternative_flow>
+    <alternative_flow id="bdaaae39-0b1f-4675-967c-77bc88c034bc" ext:parent_phrase_id="effb52b2-57b2-40c5-86eb-33d853e157c7" ext:kind="alternative">
+      Exceção: E-mail de aviso de devolução não enviado
+      <flow id="7ac7b362-6f24-4ebb-bab2-40fbeb02f82d">Sistema registra que o não envio da mensagem de aviso de devolução (independentemente do motivo) não isenta o usuário da cobrança pelo atraso [Fonte: Art. 22].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="5d08d51b-c6e7-4346-8ad3-104edc651e09" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="319db1e9-131a-4e83-94f7-d18973b60339">
+    Registrar Devolução de Livro
+    <main_flow>
+      <phrase id="abba93c7-8fb9-4aa4-a023-a704dd775de9">Usuário devolve o livro emprestado na data estipulada (ou antes) [Fonte: Art. 8º].</phrase>
+      <phrase id="68687f75-c2f8-4ada-aa1d-fc0717fc08f7">Sistema registra a devolução e encerra o empréstimo [Fonte: Art. 8º].</phrase>
+      <phrase id="038a1199-a67d-4f2f-ad53-5a481f063b53">Sistema mantém/atualiza a situação cadastral do usuário em dia para novos empréstimos, desde que não haja débito/multa pendente [Fonte: Art. 10; Art. 25, §1º].</phrase>
+    </main_flow>
+    <alternative_flow id="4a958aca-55bd-49b1-9968-5930fefd7fd3" ext:parent_phrase_id="abba93c7-8fb9-4aa4-a023-a704dd775de9" ext:kind="alternative">
+      Exceção: Devolução em atraso (gera multa social)
+      <flow id="f7d4166a-5a5f-4311-a46e-7e362a1b5df0">Sistema identifica atraso na devolução e calcula penalidade de R$ 1,50 (um real e cinquenta centavos) por item emprestado por dia corrido de atraso [Fonte: Art. 25º].</flow>
+      <flow id="3c7fbcb8-1fa8-485f-8ff1-f963d53fff28">Sistema registra o débito/multa pendente e bloqueia novos empréstimos enquanto houver débito com a Biblioteca [Fonte: Art. 25, §1º; Art. 10].</flow>
+    </alternative_flow>
+    <alternative_flow id="2fcfa352-458b-48d8-af56-1d0e64dbbe0a" ext:parent_phrase_id="abba93c7-8fb9-4aa4-a023-a704dd775de9" ext:kind="variation">
+      Variação: Biblioteca do SESI na Educação Infantil (sem penalidade por atraso)
+      <flow id="b28c2e64-283a-4ebe-9e80-a1564c405468">Sistema não gera penalidade por atraso de materiais na Educação Infantil (SESI), mantendo penalidade apenas para extravio ou dano ao material físico [Fonte: Art. 25, §4º].</flow>
+    </alternative_flow>
+    <alternative_flow id="444f2722-4d08-489c-972d-9201164a2c4a" ext:parent_phrase_id="abba93c7-8fb9-4aa4-a023-a704dd775de9" ext:kind="variation">
+      Variação: Fundamental I (1º ao 5º ano) com multa facultativa
+      <flow id="68680a5e-8b1f-421d-8f68-752140bfb422">Sistema indica que, do 1º ao 5º ano (Fundamental I), o pagamento da multa é facultativo [Fonte: Art. 25, §5º].</flow>
+    </alternative_flow>
+    <alternative_flow id="e6cf037e-8a97-4531-98d0-e4e11d218aea" ext:parent_phrase_id="abba93c7-8fb9-4aa4-a023-a704dd775de9" ext:kind="variation">
+      Variação: Fundamental II (6º ao 9º ano) e Ensino Médio com multa não facultativa
+      <flow id="ca66826d-1b1a-4d41-aafe-d8fe788eee8c">Sistema indica que, do 6º ao 9º ano (Fundamental II) e no Ensino Médio, o pagamento da multa deixa de ser facultativo [Fonte: Art. 25, §6º].</flow>
+      <flow id="c87243d2-60bc-4118-9f90-fc7613134a59">Sistema exige quitação de débito/multa para permitir novos empréstimos [Fonte: Art. 10; Art. 25, §1º].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="319db1e9-131a-4e83-94f7-d18973b60339" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="e1030b75-95ba-4b89-934a-62c42eab79a5">
+    Registrar Doação para Quitação de Multa Social
+    <main_flow>
+      <phrase id="82a8a564-62b4-4d14-86aa-b5b45f27d41c">Usuário solicita a quitação de multa por atraso por meio de doação de materiais/produtos, sendo vedado pagamento em espécie (dinheiro, pix ou depósitos) [Fonte: Art. 25º; Art. 25, §3º].</phrase>
+      <phrase id="6938dc31-6a91-4ca9-add6-55f292f57708">Sistema apresenta a regra de cálculo da multa social: R$ 1,50 por item emprestado por dias corridos de atraso [Fonte: Art. 25º].</phrase>
+      <phrase id="c2e22d45-d33c-4577-ba2c-35166a75b3b5">Sistema classifica o atraso nas faixas: até 7 dias; de 8 até 19 dias; de 20 até 180 dias; mais de 180 dias [Fonte: Art. 25º (MULTA SOCIAL, Itens 1 a 4)].</phrase>
+      <phrase id="b3a40b94-e97d-447d-a942-0da34b99a405">Usuário realiza doação/negociação conforme a faixa de atraso aplicável [Fonte: Art. 25º (MULTA SOCIAL, Itens 1 a 4)].</phrase>
+      <phrase id="5be87666-613f-40e2-a29a-59d3217c6dfe">Bibliotecário aprova o recebimento da doação vinculada à multa [Fonte: Art. 25, §2º].</phrase>
+      <phrase id="2dbd37aa-0436-471a-a7b1-c7477564aa11">Sistema registra a quitação do débito/multa e libera o usuário para novos empréstimos [Fonte: Art. 10; Art. 25, §1º].</phrase>
+    </main_flow>
+    <alternative_flow id="d670583d-e22c-4b77-aa8c-8513c68bc8f3" ext:parent_phrase_id="b3a40b94-e97d-447d-a942-0da34b99a405" ext:kind="variation">
+      Variação: Até 7 dias corridos de atraso
+      <flow id="f381122c-50f5-42ae-abcd-c4b7eda1a38b">Sistema permite doação à escolha do usuário ou por sugestão da Biblioteca para atraso de até 7 (sete) dias corridos [Fonte: Art. 25º (MULTA SOCIAL, Item 1)].</flow>
+    </alternative_flow>
+    <alternative_flow id="7970368f-188f-47e3-9db2-17a69f98d8d4" ext:parent_phrase_id="b3a40b94-e97d-447d-a942-0da34b99a405" ext:kind="variation">
+      Variação: De 8 até 19 dias corridos de atraso
+      <flow id="c9930fc7-c71d-470d-8d73-4b560de485ae">Sistema indica que o usuário negociará as penalidades por lista de materiais da Biblioteca ou produtos quando o atraso for de 8 (oito) a 19 (dezenove) dias corridos [Fonte: Art. 25º (MULTA SOCIAL, Item 2)].</flow>
+    </alternative_flow>
+    <alternative_flow id="a82f6691-fe84-4009-bd27-e4afef3728c1" ext:parent_phrase_id="b3a40b94-e97d-447d-a942-0da34b99a405" ext:kind="variation">
+      Variação: De 20 até 180 dias corridos de atraso
+      <flow id="363dbaca-6d28-4861-bd2e-6fbca414d62d">Sistema indica que o usuário negociará as penalidades por lista de materiais da Biblioteca ou produtos quando o atraso for de 20 (vinte) a 180 (cento e oitenta) dias corridos [Fonte: Art. 25º (MULTA SOCIAL, Item 3)].</flow>
+    </alternative_flow>
+    <alternative_flow id="358ebf14-54c8-47f0-a96d-b85e75197aa2" ext:parent_phrase_id="b3a40b94-e97d-447d-a942-0da34b99a405" ext:kind="variation">
+      Variação: Mais de 180 dias corridos de atraso
+      <flow id="3be8e33c-123f-4db8-b857-b731860d4312">Sistema indica que, com mais de 180 (cento e oitenta) dias de atraso, a negociação será direta com o bibliotecário(a) [Fonte: Art. 25º (MULTA SOCIAL, Item 4)].</flow>
+    </alternative_flow>
+    <alternative_flow id="f4b98938-94f9-42b4-b86f-f1d18c5f87a0" ext:parent_phrase_id="82a8a564-62b4-4d14-86aa-b5b45f27d41c" ext:kind="alternative">
+      Exceção: Tentativa de pagar multa em dinheiro/pix/depósito
+      <flow id="121cdeee-e171-493e-bee5-a08583dd5d6d">Sistema identifica tentativa de pagamento em espécie (dinheiro, pix ou depósitos) [Fonte: Art. 25, §3º].</flow>
+      <flow id="dcc4fe48-4d7d-47a7-a28e-60908e49fa41">Sistema rejeita a forma de pagamento e orienta quitação por doação de materiais/produtos [Fonte: Art. 25, §3º; Art. 25º].</flow>
+    </alternative_flow>
+    <alternative_flow id="245297e8-5808-43c3-bb2e-d7c5c3e0c598" ext:parent_phrase_id="5be87666-613f-40e2-a29a-59d3217c6dfe" ext:kind="alternative">
+      Exceção: Doação não aprovada pelo bibliotecário
+      <flow id="5551c51c-8887-4fec-bf6b-6e7877b02825">Sistema registra que a aprovação do recebimento do material/produto deve ser realizada pelo bibliotecário [Fonte: Art. 25, §2º].</flow>
+      <flow id="81a0e6e8-476b-4612-bc6e-3f015bf10511">Sistema mantém o débito/multa pendente quando a doação não for aprovada [Fonte: Art. 25, §2º].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="e1030b75-95ba-4b89-934a-62c42eab79a5" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="0c43076f-849f-4ae6-b8b0-bb3153417f25">
+    Reservar Livro Emprestado
+    <main_flow>
+      <phrase id="aa5a52e6-377a-48e8-975c-03dc9328db61">Usuário registra reserva de um livro que esteja emprestado a outro usuário, no sistema Pergamum [Fonte: Art. 7º; Art. 16º].</phrase>
+      <phrase id="1051c8c7-b41b-4f8e-99b5-aa1d040232a4">Sistema registra a reserva e a insere na lista em ordem cronológica [Fonte: Art. 16º].</phrase>
+    </main_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="0c43076f-849f-4ae6-b8b0-bb3153417f25" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="5575ab55-e9dd-4030-8628-ffdb7f77e15e">
+    Retirar Livro Reservado
+    <main_flow>
+      <phrase id="cb486153-8161-48e4-86b8-dfe6fe154f1d">Sistema disponibiliza o livro reservado ao usuário respeitando a ordem cronológica das reservas [Fonte: Art. 16º].</phrase>
+      <phrase id="ff9ce2ef-b8a1-41b2-aa6b-a0ffe674ec1b">Usuário retira o livro no prazo de 48 (quarenta e oito) horas (= 2 dias) para não perder seu lugar na lista [Fonte: Art. 16º, Parágrafo único].</phrase>
+      <phrase id="8befe711-aa40-4382-852f-f32dd6899f72">Sistema registra o empréstimo do livro retirado conforme regras de empréstimo domiciliar aplicáveis ao usuário e ao material [Fonte: Art. 11; Art. 16º].</phrase>
+    </main_flow>
+    <alternative_flow id="db32c961-f243-4d5f-9263-9e87e8c6efc7" ext:parent_phrase_id="ff9ce2ef-b8a1-41b2-aa6b-a0ffe674ec1b" ext:kind="alternative">
+      Exceção: Usuário não retira o livro em 48 horas
+      <flow id="ef47dd3b-63b0-4f42-abfe-6a986e91a8ab">Sistema identifica que o usuário não retirou a obra no prazo de 48 (quarenta e oito) horas (= 2 dias) [Fonte: Art. 16º, Parágrafo único].</flow>
+      <flow id="07693839-63d9-4b1b-9bf2-d3466be38d73">Sistema remove o usuário da posição de reserva (perde o lugar na lista) e segue a ordem cronológica das reservas [Fonte: Art. 16º; Art. 16º, Parágrafo único].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="5575ab55-e9dd-4030-8628-ffdb7f77e15e" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="cd7e86b8-bbe0-444b-a77c-df677f3b98c2">
+    Solicitar Empréstimo Interbibliotecas de Livro
+    <main_flow>
+      <phrase id="d530ea5d-dba8-4ef9-8bee-f5565530cb6d">Usuário solicita empréstimo interbibliotecas à distância para sua unidade local [Fonte: Art. 17º].</phrase>
+      <phrase id="c82d9390-66f5-4126-9431-84c0a1b4e7aa">Sistema registra a solicitação e encaminha para intermediação entre colaboradores das unidades envolvidas [Fonte: Art. 17º].</phrase>
+      <phrase id="dddcaf20-9692-448e-9ee8-fbdc165bb600">Sistema registra a resposta conforme disponibilidade do material, a critério da Biblioteca atendente [Fonte: Art. 18º].</phrase>
+      <phrase id="c9c86e38-4268-4d33-b400-612f4735c8e6">Sistema registra o empréstimo interbibliotecas sob as condições de prazo e renovação definidas pela unidade atendente (valores não definidos no trecho) [Fonte: Art. 19º].</phrase>
+    </main_flow>
+    <alternative_flow id="5961aaf0-fda3-4a41-8d66-8f501f21d198" ext:parent_phrase_id="dddcaf20-9692-448e-9ee8-fbdc165bb600" ext:kind="alternative">
+      Exceção: Material indisponível ou não atendido (critério da biblioteca atendente)
+      <flow id="6e6fcdb5-9d52-4df7-b7aa-1626458141e1">Sistema identifica que o material não está disponível e/ou que a Biblioteca atendente não atenderá a solicitação a seu critério [Fonte: Art. 18º].</flow>
+      <flow id="8b50e0af-0c0b-49ca-b6d8-e29b07058f66">Sistema nega a solicitação e registra o motivo (indisponibilidade/critério da biblioteca atendente) [Fonte: Art. 18º].</flow>
+    </alternative_flow>
+    <alternative_flow id="3b441487-72a5-4b2c-83d5-9df86088c68e" ext:parent_phrase_id="c9c86e38-4268-4d33-b400-612f4735c8e6" ext:kind="alternative">
+      Exceção: Atraso na devolução em empréstimo interbibliotecas
+      <flow id="f62fa390-7f3e-4ca2-a8b9-3af992f278a2">Sistema registra que a penalidade por atraso é gerada independente da categoria do usuário e que o valor deve ser cobrado pela Biblioteca atendente (valor não especificado neste artigo) [Fonte: Art. 20º].</flow>
+      <flow id="f7a63a1c-5f35-41c8-9a18-2db83b9cc5aa">Sistema registra que a multa permanece na Biblioteca de devolução e deve ser encaminhada conforme necessidade do PAC e, na ausência, para instituições do programa “Eu Voluntário” [Fonte: Art. 20º].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="cd7e86b8-bbe0-444b-a77c-df677f3b98c2" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="d696c640-925d-40c9-8368-c6b712a242ef">
+    Retirar Livro para Consulta nas Dependências ou em Sala de Aula
+    <main_flow>
+      <phrase id="364cf5d0-87a6-43f2-ab00-3b818b375640">Usuário solicita retirada de obra para consulta nas dependências da Unidade ou em sala de aula [Fonte: Art. 13º].</phrase>
+      <phrase id="46e0b815-c89e-4c63-9a82-ba09094be364">Sistema permite retirada sem limite de quantidade, inclusive de obra não circulante/de consulta interna, sujeita a critério da Biblioteca e disponibilidade dos materiais [Fonte: Art. 13º].</phrase>
+      <phrase id="0dd723fc-8942-4650-be2d-ac310af48ab2">Sistema registra a retirada para controle interno (prazo/condição de devolução não especificados no trecho) [Fonte: Art. 13º].</phrase>
+    </main_flow>
+    <alternative_flow id="b7bac2f1-9577-4781-bca6-25181327b3bd" ext:parent_phrase_id="46e0b815-c89e-4c63-9a82-ba09094be364" ext:kind="alternative">
+      Exceção: Biblioteca nega retirada por critério e/ou indisponibilidade
+      <flow id="737ed76e-4646-42bc-8b03-0d8db4b55234">Sistema identifica que a Biblioteca não autoriza a retirada e/ou que o material não está disponível [Fonte: Art. 13º].</flow>
+      <flow id="39aa2aa6-0fc5-41c2-99dd-b901366ad15b">Sistema nega a retirada e registra o motivo [Fonte: Art. 13º].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="d696c640-925d-40c9-8368-c6b712a242ef" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

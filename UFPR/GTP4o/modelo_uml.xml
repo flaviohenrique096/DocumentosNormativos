@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="92511973-46e5-453e-a656-6dd187eadd8a">
+    Realizar Empréstimo de Livro
+    <main_flow>
+      <phrase id="e57ab49a-3f29-4fc8-a28e-d18b738eb712">Usuário solicita empréstimo de livro no balcão de atendimento [Fonte: Art. 13, VI].</phrase>
+      <phrase id="8b360d14-071a-4cb9-87d8-e7fc726f06d4">Sistema verifica a regularidade do cadastro do usuário [Fonte: Art. 14, Parágrafo único].</phrase>
+      <phrase id="afe243d4-91c8-4c7b-84e7-7ecd1d031b8a">Sistema verifica a disponibilidade do livro solicitado [Fonte: Art. 13, VI].</phrase>
+      <phrase id="657ff1cc-d98b-4810-a2bb-feb791b23a6a">Sistema registra o empréstimo e atualiza o status do livro para &apos;emprestado&apos; [Fonte: Art. 13, VI].</phrase>
+      <phrase id="de314043-0007-4da6-9ac6-68af698781a3">Sistema emite comprovante de empréstimo para o usuário [Fonte: Art. 13, VI].</phrase>
+    </main_flow>
+    <alternative_flow id="fd58dd57-e4dd-46d2-9377-04da93d93081" ext:parent_phrase_id="8b360d14-071a-4cb9-87d8-e7fc726f06d4" ext:kind="alternative">
+      Exceção: Cadastro Irregular
+      <flow id="22c7d7ab-b2cb-4984-904b-53ff6237d37d">Sistema identifica cadastro irregular do usuário [Fonte: Art. 14, Parágrafo único].</flow>
+      <flow id="cd27b6b8-50dd-4ea7-89d9-45a094c090a3">Sistema bloqueia a operação de empréstimo e informa o usuário sobre a necessidade de regularização [Fonte: Art. 14, Parágrafo único].</flow>
+    </alternative_flow>
+    <alternative_flow id="0380707c-9203-4937-b546-0c3ea5d30187" ext:parent_phrase_id="afe243d4-91c8-4c7b-84e7-7ecd1d031b8a" ext:kind="alternative">
+      Exceção: Livro Indisponível
+      <flow id="7a2eb0ec-5be4-44d0-973e-7560be3d7206">Sistema informa ao usuário que o livro solicitado está indisponível [Fonte: Art. 13, VI].</flow>
+      <flow id="c1d85f25-29ee-4529-a150-46dffd49216e">Sistema oferece a opção de reserva do livro [Fonte: Art. 13, VI].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="92511973-46e5-453e-a656-6dd187eadd8a" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

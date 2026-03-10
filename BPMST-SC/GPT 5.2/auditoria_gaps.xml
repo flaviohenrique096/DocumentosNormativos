@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audit_report date="2026-03-10T16:37:07.855Z">
+  <status>HAS_FINDINGS</status>
+  <counts gaps="4" ambiguities="7"/>
+  <gaps>
+    <gap_item id="GAP_01">
+      <context>Pagamento de multa e regularização de pendências [Art. 19, §5º; Art. 19, §3º]</context>
+      <technical_finding>O regulamento define multa de R$ 0,80 ao dia e por obra em atraso e que o não pagamento bloqueia a carteira até regularização, mas não descreve como/onde o pagamento é efetuado e registrado.</technical_finding>
+      <client_question>Quais são os meios/canais de pagamento aceitos para a multa (ex.: dinheiro, boleto, PIX), onde o pagamento é realizado (balcão/online) e qual comprovante/registro deve ser emitido?</client_question>
+      <expected_type>enum</expected_type>
+      <suggested_location>Seção de procedimentos administrativos/financeiros da biblioteca ou normativo complementar (decreto/regimento interno).</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_02">
+      <context>Reposição por dano/extravio: &apos;valor equivalente&apos; [Art. 19, §6º; Art. 19, §11]</context>
+      <technical_finding>O regulamento permite reposição do material ou pagamento do valor equivalente, mas não define como o valor equivalente é determinado.</technical_finding>
+      <client_question>Qual critério deve ser usado para calcular o &apos;valor equivalente&apos; (preço de capa, nota fiscal, cotação de mercado, tabela interna) e como tratar obras fora de catálogo?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Anexo/tabela de valores, política de reposição do acervo ou instrução normativa interna.</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_03">
+      <context>Identificação de itens não emprestáveis: &apos;obras de referência&apos; e &apos;outras estipuladas pela biblioteca&apos; [Art. 16, Parágrafo único]</context>
+      <technical_finding>O regulamento lista exemplos de obras de referência e menciona &apos;outras estipuladas pela biblioteca&apos; como não emprestáveis, mas não fornece lista completa nem critérios de classificação.</technical_finding>
+      <client_question>Quais obras (ou classes do acervo) são consideradas &apos;obras de referência&apos; ou &apos;outras estipuladas pela biblioteca&apos; e como o sistema deve identificar/etiquetar esses itens?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Política de desenvolvimento de coleções, catálogo/parametrização do acervo no sistema ou ato interno da coordenação.</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+    <gap_item id="GAP_04">
+      <context>Reserva de material: regras de solicitação e fila [Art. 17, §1º; Art. 17, §2º; Art. 17, §3º]</context>
+      <technical_finding>O regulamento trata da liberação de reserva, notificação e prazo de 48 horas, mas não descreve como a reserva é solicitada, como funciona a fila e quais estados a reserva pode assumir.</technical_finding>
+      <client_question>Como o usuário solicita uma reserva (balcão/on-line), qual a regra de ordenação de fila, quantas reservas simultâneas são permitidas e o que ocorre quando o usuário é contatado mas não retira o material em 48 horas?</client_question>
+      <expected_type>text</expected_type>
+      <suggested_location>Seção específica de reservas no regulamento completo (não presente no trecho) ou manual do sistema/serviços on-line.</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+  </gaps>
+  <ambiguities>
+    <amb_item id="AMB_01">
+      <context>Renovação: abrangência e exceções [Art. 17, §1º; Art. 18]</context>
+      <issue>Possível conflito/ambiguidade: Art. 18 indica que a renovação do material emprestado pode ser feita (telefone/on-line/balcão) &apos;uma única vez&apos;, enquanto Art. 17, §1º exclui revistas e literaturas de vestibular da renovação.</issue>
+      <client_question>A regra do Art. 18 se aplica a todos os materiais ou deve respeitar as exceções do Art. 17, §1º (revistas e literaturas de vestibular sem renovação)?</client_question>
+      <impacted_use_cases>Renovar Empréstimo de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_02">
+      <context>Limites por tipo de livro e cumulatividade [Art. 17, I; Art. 17, V]</context>
+      <issue>Ambiguidade sobre cumulatividade: há limite de até 3 livros para &apos;coleção geral&apos; e também até 3 para &apos;literaturas de vestibular&apos;, mas não está explícito se os limites são independentes (3+3) ou se existe um limite total de livros por usuário.</issue>
+      <client_question>O usuário pode ter simultaneamente até 3 livros da coleção geral e até 3 de literatura de vestibular (total 6), ou existe um limite total de livros independente do tipo?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_03">
+      <context>Contagem de prazos (devolução e renovação) [Art. 17, I; Art. 17, §1º]</context>
+      <issue>Ambiguidade operacional: o regulamento informa &apos;prazo de devolução de 10 dias&apos; e renovação &apos;por igual período&apos;, mas não explicita se os dias são corridos ou úteis e a partir de qual marco temporal o prazo é contado/estendido.</issue>
+      <client_question>Os 10 dias são dias corridos ou úteis, e o prazo conta a partir da data/hora do empréstimo? Na renovação, o acréscimo de 10 dias conta a partir da data da renovação ou da data de vencimento anterior?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Renovar Empréstimo de Livro; Registrar Devolução de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_04">
+      <context>Reserva: critério de perda do direito e obrigação de tentativas de contato [Art. 17, §2º; Art. 17, §3º]</context>
+      <issue>Condição incompleta: a perda do direito está vinculada a &apos;não conseguir entrar em contato por e-mail ou telefone&apos; após 48 horas, mas não define se é obrigatório tentar ambos canais, nem o que ocorre se houve contato bem-sucedido e o usuário não retirar em 48 horas.</issue>
+      <client_question>A biblioteca deve tentar contato por e-mail e por telefone obrigatoriamente? Se o usuário foi contatado com sucesso, ele ainda perde o direito se não retirar o material em 48 horas?</client_question>
+      <impacted_use_cases>Gerenciar Disponibilização de Livro Reservado</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_05">
+      <context>Suspensão até &apos;efetiva reposição&apos; vs pagamento de valor equivalente [Art. 19, §6º; Art. 19, §11]</context>
+      <issue>Ambiguidade: o texto prevê reposição do material ou pagamento do valor equivalente, mas a suspensão é descrita como vigente &apos;até a efetiva reposição&apos;, sem explicitar se a quitação do valor equivalente encerra a suspensão.</issue>
+      <client_question>O pagamento do valor equivalente encerra a suspensão do usuário dos serviços de empréstimo da mesma forma que a reposição física do material?</client_question>
+      <impacted_use_cases>Registrar Dano ou Extravio de Livro Emprestado</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_06">
+      <context>Uso de sacola no empréstimo [Art. 19, §1º; Art. 19, §2º; Art. 19, §9º]</context>
+      <issue>Ambiguidade operacional: o regulamento afirma que &apos;no empréstimo será utilizada sacola&apos; e que deve ser devolvida, mas não define se a sacola é obrigatória para todo empréstimo de livro, nem regras de quantidade (uma por obra ou por operação).</issue>
+      <client_question>A sacola é obrigatória em todo empréstimo domiciliar de livro? A sacola é uma por empréstimo (operação) ou por obra? Como o sistema deve registrar a associação sacola↔empréstimo?</client_question>
+      <impacted_use_cases>Realizar Empréstimo Domiciliar de Livro; Registrar Devolução de Livro</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+    <amb_item id="AMB_07">
+      <context>Cobrança de devoluções/multas: momento e periodicidade [Art. 20]</context>
+      <issue>Vagueza: o regulamento lista providências de cobrança (telefonemas, e-mail, correio) &apos;conjunta ou isoladamente&apos;, mas não define quando iniciar cobrança, frequência, quantidade de tentativas ou critérios de escalonamento.</issue>
+      <client_question>Em que prazo após o vencimento a cobrança deve iniciar e qual a periodicidade/quantidade mínima/máxima de tentativas por canal?</client_question>
+      <impacted_use_cases>Cobrar Devolução Atrasada e Multas Pendentes de Empréstimo</impacted_use_cases>
+      <priority>MEDIUM</priority>
+    </amb_item>
+  </ambiguities>
+</audit_report>

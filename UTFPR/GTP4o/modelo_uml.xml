@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="00f40bc6-b564-4913-9c9a-7ce9e28c6813">
+    Realizar Empréstimo de Material
+    <main_flow>
+      <phrase id="54874e0f-40b6-4924-bb18-94c27fbf161a">Usuário apresenta crachá de identificação da UTFPR [Fonte: Art. 7.1].</phrase>
+      <phrase id="f93cf71b-467d-4f53-8cf2-76b02cf87c05">Sistema verifica se o crachá é válido e se o usuário está inscrito [Fonte: Art. 7.1.1].</phrase>
+      <phrase id="11c8b2ba-4662-44a1-ac00-8a311a5c3dc6">Usuário solicita empréstimo de material na Biblioteca do Câmpus ou em qualquer outra Biblioteca da UTFPR [Fonte: Art. 7.1.3].</phrase>
+      <phrase id="9508c9cb-7a50-4fff-b807-fdb3528529d9">Sistema registra o empréstimo no nome do usuário e informa o prazo de devolução [Fonte: Art. 7.1.2].</phrase>
+    </main_flow>
+    <alternative_flow id="ef3d9d0a-3476-48fb-a9af-6805a673948a" ext:parent_phrase_id="54874e0f-40b6-4924-bb18-94c27fbf161a" ext:kind="variation">
+      Variação: Categoria 1
+      <flow id="b81d0b1c-09d0-41af-8094-19322caf87e2">Sistema permite empréstimo de até 5 materiais por 7 dias [Fonte: Quadro - Informações sobre empréstimo de materiais].</flow>
+    </alternative_flow>
+    <alternative_flow id="ab00c3d2-d120-4a36-a315-a414be27c4cb" ext:parent_phrase_id="54874e0f-40b6-4924-bb18-94c27fbf161a" ext:kind="variation">
+      Variação: Categoria 2
+      <flow id="604e6d0e-9432-43db-aeaa-48eef9d42cd3">Sistema permite empréstimo de até 5 materiais por 14 dias [Fonte: Quadro - Informações sobre empréstimo de materiais].</flow>
+    </alternative_flow>
+    <alternative_flow id="3579e771-468f-4fa9-8882-20914a24447f" ext:parent_phrase_id="54874e0f-40b6-4924-bb18-94c27fbf161a" ext:kind="variation">
+      Variação: Categoria 3
+      <flow id="f3d759df-f23f-43b9-b8ac-7dee67cd4779">Sistema permite empréstimo de até 8 materiais por 28 dias [Fonte: Quadro - Informações sobre empréstimo de materiais].</flow>
+    </alternative_flow>
+    <alternative_flow id="fb63a43f-a000-4791-8aba-ed4c5ac18aa2" ext:parent_phrase_id="f93cf71b-467d-4f53-8cf2-76b02cf87c05" ext:kind="alternative">
+      Exceção: Crachá Inválido
+      <flow id="c3f40382-d838-46f0-a621-58669b2ac243">Sistema identifica crachá inválido ou usuário não inscrito [Fonte: Art. 7.1.1].</flow>
+      <flow id="5841ba2a-371d-4eab-a5e8-4ef0f8e9ceef">Sistema bloqueia o empréstimo e notifica o usuário [Fonte: Art. 7.1.1].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="00f40bc6-b564-4913-9c9a-7ce9e28c6813" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="34f412a4-cef1-423e-bc75-ed234a799c24">
+    Renovar Empréstimo de Material
+    <main_flow>
+      <phrase id="d3d512db-4afe-4ad1-9335-d872bb546d90">Usuário solicita renovação do empréstimo na Biblioteca ou via Internet [Fonte: Art. 8.1].</phrase>
+      <phrase id="9b491802-10e7-466c-bbce-a873e84d69f4">Sistema verifica inexistência de reservas para o material e pendências do usuário [Fonte: Art. 8.1.2].</phrase>
+      <phrase id="31283b20-cda3-45fc-83c2-245250ad1809">Sistema efetua a renovação por igual prazo, até 3 vezes [Fonte: Art. 8.1].</phrase>
+    </main_flow>
+    <alternative_flow id="1265f767-7c82-407f-95a9-5a20a21f1636" ext:parent_phrase_id="9b491802-10e7-466c-bbce-a873e84d69f4" ext:kind="alternative">
+      Exceção: Material Reservado ou Pendências
+      <flow id="e6a5ad0f-a5ad-4a92-a9ac-cef05a211b5c">Sistema identifica material reservado ou pendências do usuário [Fonte: Art. 8.1.2].</flow>
+      <flow id="f10043bc-7e91-4bb3-a94c-d195922ba520">Sistema bloqueia a renovação e notifica o usuário [Fonte: Art. 8.1.2].</flow>
+    </alternative_flow>
+    <alternative_flow id="e6597674-3493-4d84-952b-02eecb403b27" ext:parent_phrase_id="31283b20-cda3-45fc-83c2-245250ad1809" ext:kind="alternative">
+      Exceção: Limite de Renovações
+      <flow id="20727674-f1a7-4608-9829-e37ef3005bce">Sistema identifica que o limite de 3 renovações foi atingido [Fonte: Art. 8.1.4].</flow>
+      <flow id="5504200c-32a4-4e05-bece-ffd79e35872c">Sistema bloqueia nova renovação e informa que o usuário poderá emprestar o mesmo exemplar após 48 horas da devolução [Fonte: Art. 8.1.4].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="34f412a4-cef1-423e-bc75-ed234a799c24" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root xmlns:ext="urn:umlweb:v1">
+  <use_case id="ce683f73-0e9d-4f3f-8b65-c87f0ac53e98">
+    Realizar Empréstimo de Livros
+    <main_flow>
+      <phrase id="1d5e876c-123d-43d7-95a3-e83a64fa418b">Usuário apresenta a carteira de usuário atualizada para solicitar empréstimo [Fonte: Art. 16].</phrase> OK
+      <phrase id="e10bd139-1992-4dd5-a4f1-a6ae3c64414e">Sistema verifica a validade da carteira de usuário [Fonte: Art. 16].</phrase>
+      <phrase id="88feb186-44df-451e-8aac-d61c5b2d2aa6">Usuário seleciona até 3 livros da coleção geral para empréstimo [Fonte: Art. 17, Inc. I].</phrase>OK
+      <phrase id="f142d4f7-9dde-4175-9cbd-6c15abca1289">Sistema registra o empréstimo com prazo de devolução de 10 dias [Fonte: Art. 17, Inc. I].</phrase> OK
+    </main_flow>
+    <alternative_flow id="846845a4-dcb1-4c76-85f9-da29804afeca" ext:parent_phrase_id="88feb186-44df-451e-8aac-d61c5b2d2aa6" ext:kind="variation">
+      Variação: Empréstimo de Revistas
+      <flow id="0e4c811c-56bc-414d-b3a5-cb3f0523c938">Usuário seleciona até 3 revistas para empréstimo [Fonte: Art. 17, Inc. II].</flow>
+      <flow id="9b863eb8-3e49-4f96-a7ca-a10bd150fcb2">Sistema registra o empréstimo com prazo de devolução de 2 dias [Fonte: Art. 17, Inc. II].</flow>
+    </alternative_flow>
+    <alternative_flow id="03bd0a51-fd87-4008-97c9-1910d1e288cd" ext:parent_phrase_id="88feb186-44df-451e-8aac-d61c5b2d2aa6" ext:kind="variation">
+      Variação: Empréstimo de Audiovisuais
+      <flow id="1c375587-a56e-48cd-82b2-794d574244db">Usuário seleciona até 3 audiovisuais para empréstimo [Fonte: Art. 17, Inc. III].</flow>
+      <flow id="775ebe49-703b-4e26-82ed-3d45a3532e97">Sistema registra o empréstimo com prazo de devolução de 2 dias [Fonte: Art. 17, Inc. III].</flow>
+    </alternative_flow>
+    <alternative_flow id="115fe446-b326-40a9-845e-90f254699c1c" ext:parent_phrase_id="88feb186-44df-451e-8aac-d61c5b2d2aa6" ext:kind="variation">
+      Variação: Empréstimo de Gibis
+      <flow id="7acc2c4f-7c32-457d-bdda-d4c33c3c9391">Usuário seleciona até 3 gibis para empréstimo [Fonte: Art. 17, Inc. IV].</flow>
+      <flow id="ed86d9e1-732e-48d4-a5f3-9ecf1ebc3a0b">Sistema registra o empréstimo com prazo de devolução de 2 dias [Fonte: Art. 17, Inc. IV].</flow>
+    </alternative_flow>
+    <alternative_flow id="5344c880-fab9-45eb-880d-56e2a2aa3c7d" ext:parent_phrase_id="88feb186-44df-451e-8aac-d61c5b2d2aa6" ext:kind="variation">
+      Variação: Empréstimo de Literaturas de Vestibular
+      <flow id="9b776771-7916-4715-9ed7-e68bec3148ec">Usuário seleciona até 3 livros de literaturas de vestibular para empréstimo [Fonte: Art. 17, Inc. V].</flow>
+      <flow id="d03da59c-8007-493a-aaae-eba5be35a8f7">Sistema registra o empréstimo com prazo de devolução de 10 dias [Fonte: Art. 17, Inc. V].</flow>
+    </alternative_flow>
+    <alternative_flow id="1a1e3f09-c82d-476c-81e4-b216b2759a56" ext:parent_phrase_id="f142d4f7-9dde-4175-9cbd-6c15abca1289" ext:kind="alternative">
+      Exceção: Obra Reservada
+      <flow id="b2cb14a9-de1e-4986-9d57-cfad3d28603f">Sistema identifica que a obra está reservada e não permite a renovação [Fonte: Art. 17, §1º].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="ce683f73-0e9d-4f3f-8b65-c87f0ac53e98" x="100" y="100"/>
+  </ext:layout>
+  <use_case id="5334f30c-3edb-486a-afe7-85414771b00c">
+    Renovar Empréstimo de Livros
+    <main_flow>
+      <phrase id="412316f0-1528-4690-9cd4-426f219851ba">Usuário solicita renovação do empréstimo por telefone, on-line ou no balcão [Fonte: Art. 18].</phrase>
+      <phrase id="c923924a-e8f3-406a-9d0c-88117bec8988">Sistema verifica se a obra não está reservada [Fonte: Art. 17, §1º].</phrase>
+      <phrase id="0fc26e38-b790-4092-84e5-f1fbf3675a20">Sistema renova o empréstimo por igual período [Fonte: Art. 17, §1º].</phrase>
+    </main_flow>
+    <alternative_flow id="f02847c1-712e-4fc0-8682-faaf3089cd67" ext:parent_phrase_id="c923924a-e8f3-406a-9d0c-88117bec8988" ext:kind="alternative">
+      Exceção: Obra Reservada
+      <flow id="cb44af4c-ece0-4433-adc4-f1ef60c55f37">Sistema informa que a obra está reservada e não permite a renovação [Fonte: Art. 17, §1º].</flow>
+    </alternative_flow>
+  </use_case>
+  <ext:layout>
+    <ext:position refType="node" refId="5334f30c-3edb-486a-afe7-85414771b00c" x="100" y="100"/>
+  </ext:layout>
+  <ext:meta exportedBy="uml-web" version="1.0"/>
+</root>

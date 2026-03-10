@@ -1,0 +1,874 @@
+{
+  "useCases": [
+    {
+      "name": "Realizar Empréstimo de Livro (Domiciliar)",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário (Categoria 1) apresenta o crachá de identificação da UTFPR e solicita empréstimo domiciliar de livro(s) em seu próprio nome. [Fonte: 7.1; 7.1.2; 7.4.1 (Categoria 1)].",
+          "source": "7.1; 7.1.2; 7.4.1",
+          "generatedId": "c2eab846-b1aa-4944-ab4f-08670ddd6d83"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que o usuário está inscrito nas Bibliotecas da UTFPR e pertence a uma das categorias de usuários com permissão para realizar empréstimo (item 3.1). [Fonte: 7.1; 3.1].",
+          "source": "7.1; 3.1",
+          "generatedId": "1defe24a-9b60-4a2b-8da7-ee26ba099d73"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema valida que o crachá apresentado é obrigatório para o empréstimo e registra que o crachá é de uso pessoal e intransferível. [Fonte: 7.1; 7.1.1].",
+          "source": "7.1; 7.1.1",
+          "generatedId": "7726df09-b5c7-4320-b9e3-f3c49a33cce1"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema valida que o empréstimo será registrado somente no nome do usuário solicitante e registra a responsabilidade do usuário pelo uso de sua senha. [Fonte: 7.1.2].",
+          "source": "7.1.2",
+          "generatedId": "3b9648a6-2eb0-4541-91f1-6c8000c6530f"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Sistema valida que não será emprestado mais de um exemplar do mesmo título para o mesmo usuário, exceto no caso de volumes diferentes. [Fonte: 7.4.2].",
+          "source": "7.4.2",
+          "generatedId": "84936e8c-5f34-44b5-82ac-0b336d9c7bc8"
+        },
+        {
+          "stepIndex": 6,
+          "text": "Sistema registra o empréstimo domiciliar de livro, aplicando quantidade máxima 5 e prazo 7 dias (Categoria 1). [Fonte: 7.4; Quadro - Informações sobre empréstimo de materiais (Categoria 1, Livro, Domiciliar)].",
+          "source": "7.4; Quadro - Informações sobre empréstimo de materiais (Categoria 1, Livro, Domiciliar)",
+          "generatedId": "e0632840-2519-40d0-95df-c2e898b8cd5f"
+        },
+        {
+          "stepIndex": 7,
+          "text": "Sistema permite que o empréstimo seja realizado na Biblioteca do Câmpus do usuário ou em qualquer outra Biblioteca da UTFPR. [Fonte: 7.1.3].",
+          "source": "7.1.3",
+          "generatedId": "8ce60fb4-8988-44a8-bc54-7bdc09897407"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 6,
+          "name": "Variação: Usuário Categoria 2 (Livro, Domiciliar)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra o empréstimo domiciliar de livro, aplicando quantidade máxima 5 e prazo 14 dias (Categoria 2). [Fonte: 7.4; 7.4.1; Quadro - Informações sobre empréstimo de materiais (Categoria 2, Livro, Domiciliar)].",
+              "source": "7.4; 7.4.1; Quadro - Informações sobre empréstimo de materiais (Categoria 2, Livro, Domiciliar)",
+              "generatedId": "addd74bf-e95a-4473-a454-62064339a9e9"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 6,
+          "name": "Variação: Usuário Categoria 3 (Livro, Domiciliar)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra o empréstimo domiciliar de livro, aplicando quantidade máxima 8 e prazo 28 dias (Categoria 3). [Fonte: 7.4; 7.4.1; Quadro - Informações sobre empréstimo de materiais (Categoria 3, Livro, Domiciliar)].",
+              "source": "7.4; 7.4.1; Quadro - Informações sobre empréstimo de materiais (Categoria 3, Livro, Domiciliar)",
+              "generatedId": "1d462658-877e-41de-8e79-2c6c5679eea4"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 2,
+          "name": "Exceção: Usuário não possui permissão de empréstimo (comunidade externa)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o solicitante é da comunidade externa e não pode realizar empréstimo de materiais. [Fonte: 3.1.1].",
+              "source": "3.1.1",
+              "generatedId": "03f186e8-3718-43df-96d1-666835718900"
+            },
+            {
+              "text": "Sistema nega o empréstimo e registra o motivo da negativa. [Fonte: 3.1.1; 7.1].",
+              "source": "3.1.1; 7.1",
+              "generatedId": "2a046014-2157-4772-a3bb-884afb68487e"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Crachá não apresentado",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica ausência de apresentação do crachá de identificação da UTFPR (obrigatório para empréstimo). [Fonte: 7.1].",
+              "source": "7.1",
+              "generatedId": "ff564722-5aa4-4889-b03b-06a7c27c70d4"
+            },
+            {
+              "text": "Sistema nega o empréstimo e registra o motivo da negativa. [Fonte: 7.1].",
+              "source": "7.1",
+              "generatedId": "4b0e6aae-41fc-4acf-a17c-32c09fd637f4"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Exceção: Já existe exemplar do mesmo título emprestado ao usuário (mesmo volume)",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o usuário já possui emprestado um exemplar do mesmo título (exceto volumes diferentes). [Fonte: 7.4.2].",
+              "source": "7.4.2",
+              "generatedId": "94bf4582-efc1-4c5f-82b3-92e8d1ae069e"
+            },
+            {
+              "text": "Sistema nega o empréstimo do exemplar adicional do mesmo título e registra o motivo. [Fonte: 7.4.2].",
+              "source": "7.4.2",
+              "generatedId": "eed4c2b0-aa8c-4817-82c3-0a8763718b60"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Tentativa de realizar empréstimo em nome de outro usuário",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que a solicitação não será registrada no nome do usuário autenticado e bloqueia a operação. [Fonte: 7.1.2].",
+              "source": "7.1.2",
+              "generatedId": "e33b5045-f5d7-4ad7-be44-8095f85c1e58"
+            },
+            {
+              "text": "Sistema registra o impedimento, pois o usuário somente pode realizar empréstimo no próprio nome. [Fonte: 7.1.2].",
+              "source": "7.1.2",
+              "generatedId": "20d3e912-5683-4508-97bd-3694e3ab1d16"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 6,
+          "name": "Exceção: Bloqueio de 48 horas para novo empréstimo do mesmo exemplar após 3 renovações",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o usuário tentou emprestar o mesmo exemplar antes de decorridas 48 (quarenta e oito) horas após a devolução, quando houve 3 (três) renovações anteriores desse exemplar. [Fonte: 8.1.4].",
+              "source": "8.1.4",
+              "generatedId": "ed21c1f8-8d87-4825-9966-05792c7dba6e"
+            },
+            {
+              "text": "Sistema bloqueia o empréstimo do mesmo exemplar até completar 48 (quarenta e oito) horas após a devolução e registra o motivo. [Fonte: 8.1.4].",
+              "source": "8.1.4",
+              "generatedId": "5de56bdd-ec23-4d8c-9730-5718df7f2037"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 6,
+          "name": "Exceção: Indisponibilidade de acesso ao sistema de empréstimo",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica indisponibilidade de acesso ao sistema de empréstimo. [Fonte: 7.6].",
+              "source": "7.6",
+              "generatedId": "bf53a838-a5f8-41b6-b190-5f3d8327680d"
+            },
+            {
+              "text": "Sistema suspende o serviço de empréstimo até a regularização do sistema. [Fonte: 7.6].",
+              "source": "7.6",
+              "generatedId": "4ed01c97-6904-418d-8f2f-307bde3790ad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Realizar Empréstimo de Livro (EEC - Entre Câmpus)",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário (Categoria 1), estando na Biblioteca de seu Câmpus, apresenta o crachá de identificação da UTFPR e solicita empréstimo entre Câmpus (EEC) de livro de outra Biblioteca da UTFPR. [Fonte: 7.1; 7.1.4; 7.2; 7.4.1 (Categoria 1)].",
+          "source": "7.1; 7.1.4; 7.2; 7.4.1",
+          "generatedId": "da3d4e79-e99d-43b5-a75b-37b2533ceff9"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que o usuário está inscrito e pertence às categorias de usuários com permissão para realizar empréstimo (item 3.1). [Fonte: 7.1; 3.1].",
+          "source": "7.1; 3.1",
+          "generatedId": "cf0feb8e-5b45-44e1-9906-0651a0912d01"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra a solicitação de Empréstimo entre Câmpus (EEC) para o livro indicado. [Fonte: 7.1.4; 7.2].",
+          "source": "7.1.4; 7.2",
+          "generatedId": "e80d9ea8-39b7-428b-9033-45649dad9e4b"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema avisa o usuário por e-mail assim que o livro solicitado de outro Câmpus tiver chegado e controla o prazo de 24 (vinte e quatro) horas para o usuário comparecer e realizar o empréstimo; caso contrário, o livro é devolvido para a Biblioteca de origem. [Fonte: 10.4].",
+          "source": "10.4",
+          "generatedId": "b436405f-e457-4d04-9883-c0d1e81ea4b6"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Quando o usuário comparece dentro das 24 (vinte e quatro) horas, o Sistema efetiva o empréstimo EEC aplicando quantidade máxima 5 e prazo 7 dias (Categoria 1), conforme a categoria do usuário. [Fonte: Quadro - Informações sobre empréstimo de materiais (EEC, Livro); Quadro - Informações sobre empréstimo de materiais (Categoria 1, Livro, Domiciliar)].",
+          "source": "Quadro - Informações sobre empréstimo de materiais (EEC, Livro); Quadro - Informações sobre empréstimo de materiais (Categoria 1, Livro, Domiciliar)",
+          "generatedId": "517d80d4-8389-438f-b149-e66664ee3be3"
+        },
+        {
+          "stepIndex": 6,
+          "text": "Sistema aplica a regra de que a quantidade de livros emprestados via EEC não interfere na quantidade de materiais que pode ser emprestada na Biblioteca do Câmpus do usuário. [Fonte: 7.4.3].",
+          "source": "7.4.3",
+          "generatedId": "f98a813c-74b8-4736-8d96-f17cee522b5a"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Usuário Categoria 2 (Livro, EEC)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema efetiva o empréstimo EEC aplicando quantidade máxima 5 e prazo 14 dias (Categoria 2), conforme a categoria do usuário. [Fonte: Quadro - Informações sobre empréstimo de materiais (EEC, Livro); Quadro - Informações sobre empréstimo de materiais (Categoria 2, Livro, Domiciliar)].",
+              "source": "Quadro - Informações sobre empréstimo de materiais (EEC, Livro); Quadro - Informações sobre empréstimo de materiais (Categoria 2, Livro, Domiciliar)",
+              "generatedId": "a7714685-d795-4e1f-a795-2bfb6cd74dbd"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Usuário Categoria 3 (Livro, EEC)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema efetiva o empréstimo EEC aplicando quantidade máxima 8 e prazo 28 dias (Categoria 3), conforme a categoria do usuário. [Fonte: Quadro - Informações sobre empréstimo de materiais (EEC, Livro); Quadro - Informações sobre empréstimo de materiais (Categoria 3, Livro, Domiciliar)].",
+              "source": "Quadro - Informações sobre empréstimo de materiais (EEC, Livro); Quadro - Informações sobre empréstimo de materiais (Categoria 3, Livro, Domiciliar)",
+              "generatedId": "1b84af0b-3303-4e8f-878d-3c05e662babe"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Usuário não comparece em 24 horas para retirar o livro do outro Câmpus",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o prazo de 24 (vinte e quatro) horas para comparecimento expirou sem que o usuário tenha realizado o empréstimo. [Fonte: 10.4].",
+              "source": "10.4",
+              "generatedId": "148f47ee-3aa6-4a8e-a8bd-e03a232e816f"
+            },
+            {
+              "text": "Sistema devolve o livro para a Biblioteca de origem. [Fonte: 10.4].",
+              "source": "10.4",
+              "generatedId": "dfc8aa5a-6363-4b90-b96c-818b11cc615a"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Indisponibilidade de acesso ao sistema de empréstimo",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica indisponibilidade de acesso ao sistema de empréstimo. [Fonte: 7.6].",
+              "source": "7.6",
+              "generatedId": "3772cc9b-d537-4a9c-bff4-201f5e363b69"
+            },
+            {
+              "text": "Sistema suspende o serviço de empréstimo até a regularização do sistema. [Fonte: 7.6].",
+              "source": "7.6",
+              "generatedId": "11966851-9e43-4e41-b853-b105faf9425f"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Realizar Empréstimo de Livro (EEB - Entre Bibliotecas)",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário apresenta o crachá de identificação da UTFPR e solicita empréstimo entre Bibliotecas (EEB) de livro. [Fonte: 7.1; 7.2].",
+          "source": "7.1; 7.2",
+          "generatedId": "ae87f21e-39d4-4b9c-a79e-5cda31091825"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que o usuário está inscrito e pertence às categorias de usuários com permissão para realizar empréstimo (item 3.1). [Fonte: 7.1; 3.1].",
+          "source": "7.1; 3.1",
+          "generatedId": "e9c6eb7b-7e8a-4683-a272-f1bb77932663"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra o empréstimo EEB de livro aplicando quantidade máxima 5 e prazo 14 dias. [Fonte: Quadro - Informações sobre empréstimo de materiais (EEB, Livro)].",
+          "source": "Quadro - Informações sobre empréstimo de materiais (EEB, Livro)",
+          "generatedId": "2c863153-1db6-4b80-b940-4514e9523a41"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema aplica a regra de que a quantidade de livros emprestados via EEB não interfere na quantidade de materiais que pode ser emprestada na Biblioteca do Câmpus do usuário. [Fonte: 7.4.3].",
+          "source": "7.4.3",
+          "generatedId": "7c0b515f-cf64-472c-bf1a-f92545b74a57"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 1,
+          "name": "Variação: EEB para Biblioteca de outra instituição (solicitação institucional)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema registra que o empréstimo para Bibliotecas de outras instituições é realizado mediante solicitação e autorização do bibliotecário responsável naquelas instituições. [Fonte: 7.5].",
+              "source": "7.5",
+              "generatedId": "b8bc027d-b9e7-489a-bed9-3e2a6359905b"
+            },
+            {
+              "text": "Sistema valida que a Biblioteca solicitante possui cadastro junto às Bibliotecas da UTFPR, realizado por preenchimento de formulário na página institucional da Biblioteca do Câmpus em que será solicitado o empréstimo. [Fonte: 7.5.1].",
+              "source": "7.5.1",
+              "generatedId": "e5a1667a-24e3-4d83-be2f-1fcc53bd9e6b"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Indisponibilidade de acesso ao sistema de empréstimo",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica indisponibilidade de acesso ao sistema de empréstimo. [Fonte: 7.6].",
+              "source": "7.6",
+              "generatedId": "ff37635d-574c-4c2c-b2c2-7ea2f9ab4808"
+            },
+            {
+              "text": "Sistema suspende o serviço de empréstimo até a regularização do sistema. [Fonte: 7.6].",
+              "source": "7.6",
+              "generatedId": "d53c7e93-5e78-47a6-98fe-0deabea24ea5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cadastrar Biblioteca Solicitante para Empréstimo de Livro (EEB Externo)",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Biblioteca solicitante preenche formulário de cadastro na página institucional da Biblioteca do Câmpus em que será solicitado o empréstimo. [Fonte: 7.5.1].",
+          "source": "7.5.1",
+          "generatedId": "e256ca7a-d3d7-4f93-9d9d-fabcccd12774"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema registra o cadastro da Biblioteca solicitante junto às Bibliotecas da UTFPR, habilitando a condição exigida para efetuar empréstimo para Bibliotecas de outras instituições. [Fonte: 7.5; 7.5.1].",
+          "source": "7.5; 7.5.1",
+          "generatedId": "91ff94a1-308d-4e0d-9260-8a6111c2e20c"
+        }
+      ],
+      "alternativeFlows": []
+    },
+    {
+      "name": "Renovar Empréstimo de Livro (Domiciliar)",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário (Categoria 1) solicita renovação de empréstimo domiciliar de livro na Biblioteca ou via Internet. [Fonte: 8.1; 7.4.1 (Categoria 1)].",
+          "source": "8.1; 7.4.1",
+          "generatedId": "1b116871-422f-4ec1-aef1-1bb98edee8bc"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que a renovação solicitada refere-se a empréstimo do tipo domiciliar (único tipo com renovação prevista). [Fonte: 8.1].",
+          "source": "8.1",
+          "generatedId": "13e70fc5-f6e3-4f80-afb2-003b5f4cf147"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema valida inexistência de reservas para o livro e inexistência de pendências em nome do usuário (multas, data de validade do crachá vencida ou afastamentos por material pendente). [Fonte: 8.1.2].",
+          "source": "8.1.2",
+          "generatedId": "87cddd84-4b56-46f5-a4cc-b8a950e993ff"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema valida que o livro não está em atraso (materiais em atraso não podem ser renovados). [Fonte: 8.1.3].",
+          "source": "8.1.3",
+          "generatedId": "fcf63bad-8f42-441f-81ad-e8686c66040c"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Sistema efetiva a renovação por igual prazo de 7 dias (Categoria 1), permitindo no máximo 3 (três) renovações. [Fonte: 8.1; Quadro - Informações sobre empréstimo de materiais (Categoria 1, Livro, Domiciliar)].",
+          "source": "8.1; Quadro - Informações sobre empréstimo de materiais (Categoria 1, Livro, Domiciliar)",
+          "generatedId": "8e463c38-7d47-4b2f-bd3d-8dbe4a01dc49"
+        },
+        {
+          "stepIndex": 6,
+          "text": "Sistema registra o comprovante/recibo de renovação e o associa ao usuário. [Fonte: 14.1.4; 8.1.7].",
+          "source": "14.1.4; 8.1.7",
+          "generatedId": "8a1887ef-687a-4cc0-8fe8-cb4ceae984f2"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Usuário Categoria 2 (Livro, Renovação Domiciliar)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema efetiva a renovação por igual prazo de 14 dias (Categoria 2), permitindo no máximo 3 (três) renovações. [Fonte: 8.1; Quadro - Informações sobre empréstimo de materiais (Categoria 2, Livro, Domiciliar)].",
+              "source": "8.1; Quadro - Informações sobre empréstimo de materiais (Categoria 2, Livro, Domiciliar)",
+              "generatedId": "5d9ed671-ac10-481f-a1a3-c0fab6e1f905"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Variação: Usuário Categoria 3 (Livro, Renovação Domiciliar)",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema efetiva a renovação por igual prazo de 28 dias (Categoria 3), permitindo no máximo 3 (três) renovações. [Fonte: 8.1; Quadro - Informações sobre empréstimo de materiais (Categoria 3, Livro, Domiciliar)].",
+              "source": "8.1; Quadro - Informações sobre empréstimo de materiais (Categoria 3, Livro, Domiciliar)",
+              "generatedId": "fc54ea94-69e0-4de1-a44b-5bbfe84e2047"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Indisponibilidade de acesso ao sistema para renovação via Internet",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica impossibilidade de acesso ao sistema para renovação via Internet. [Fonte: 8.1.1].",
+              "source": "8.1.1",
+              "generatedId": "75708634-a5bc-4b4f-a794-9181c84ed0d6"
+            },
+            {
+              "text": "Sistema orienta que o usuário deve dirigir-se à Biblioteca até a data prevista para renovação ou devolução do livro. [Fonte: 8.1.1].",
+              "source": "8.1.1",
+              "generatedId": "a25f3876-e1c1-4d7b-99b6-b9356da3130b"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Existe reserva para o livro",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica existência de reserva para o livro e bloqueia a efetivação da renovação. [Fonte: 8.1.2].",
+              "source": "8.1.2",
+              "generatedId": "7e612f73-b55c-4129-a55c-f59c492542ea"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Usuário possui pendências/débitos",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica pendências em nome do usuário (incluindo multas, data de validade do crachá vencida ou afastamentos por material pendente) e bloqueia a efetivação da renovação. [Fonte: 8.1.2].",
+              "source": "8.1.2",
+              "generatedId": "bc362612-6a86-47ed-9dc6-5f6024e03115"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Livro em atraso",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o livro está em atraso e impede a renovação. [Fonte: 8.1.3].",
+              "source": "8.1.3",
+              "generatedId": "9afc697c-d8fc-4c3b-b2d8-8377e056b918"
+            },
+            {
+              "text": "Sistema orienta que o usuário deve efetuar a devolução do livro na Biblioteca. [Fonte: 8.1.3].",
+              "source": "8.1.3",
+              "generatedId": "ed7ba924-fcb2-4a55-b4a4-9154c63569f8"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Tentativa de renovar em nome de outro usuário",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica solicitação de renovação em nome de outro usuário e bloqueia a operação. [Fonte: 8.1.5].",
+              "source": "8.1.5",
+              "generatedId": "94ff557a-5a2b-4059-9192-a6f543d8017e"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 5,
+          "name": "Exceção: Tentativa de exceder 3 renovações",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que já foram efetuadas 3 (três) renovações para o empréstimo e bloqueia nova renovação. [Fonte: 8.1; 8.1.4].",
+              "source": "8.1; 8.1.4",
+              "generatedId": "2103081c-2163-4a47-ad66-4562c477cb50"
+            },
+            {
+              "text": "Sistema registra que o usuário somente poderá emprestar o mesmo exemplar 48 (quarenta e oito) horas após a devolução. [Fonte: 8.1.4].",
+              "source": "8.1.4",
+              "generatedId": "69b10314-c9e5-4b08-9d9d-e4610b7552bf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Devolver Livro Emprestado",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário devolve o livro entregando-o no balcão de atendimento de uma das Bibliotecas da UTFPR. [Fonte: 9.2].",
+          "source": "9.2",
+          "generatedId": "86c477b0-233a-4737-a4fd-cc804a2ac332"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema aceita a devolução do livro na Biblioteca do Câmpus de origem do usuário ou em qualquer outra Biblioteca da UTFPR. [Fonte: 9.1].",
+          "source": "9.1",
+          "generatedId": "920d2729-93bc-442a-875f-3e00feb76de9"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema registra a devolução no sistema (Pergamum). [Fonte: 9.3].",
+          "source": "9.3",
+          "generatedId": "f177eb41-01f8-42f9-8cc3-f7a115ce30b7"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema registra que o usuário é responsável pelo livro emprestado até a devolução efetuada conforme o item 9.2. [Fonte: 9.3.2; 9.2].",
+          "source": "9.3.2; 9.2",
+          "generatedId": "0e9e5ee9-7597-4cd8-aaf6-03503ce8c744"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 1,
+          "name": "Exceção: Livro deixado nas dependências sem devolução no balcão",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o usuário deixou o livro nas dependências da Biblioteca sem realizar a devolução no balcão. [Fonte: 9.3; 9.2].",
+              "source": "9.3; 9.2",
+              "generatedId": "ac37b48e-ceee-4413-aa5c-1c19252b7322"
+            },
+            {
+              "text": "Sistema registra que o livro não será considerado devolvido e suspende o usuário no sistema Pergamum. [Fonte: 9.3; 9.3.1].",
+              "source": "9.3; 9.3.1",
+              "generatedId": "e4fb6467-46e6-4602-ab41-d6a5c901b4ab"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 2,
+          "name": "Variação: Devolução em EEB entre instituições do mesmo município",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema aplica a regra de que o usuário deve realizar o empréstimo e a devolução do livro na instituição fornecedora quando o EEB ocorrer entre instituições do mesmo município. [Fonte: 9.1.1].",
+              "source": "9.1.1",
+              "generatedId": "db24aa60-b12c-4e0d-85e3-b7a00aeef193"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 2,
+          "name": "Variação: Devolução em EEB quando a instituição fornecedora está em outro município",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema aplica a regra de que o processo de empréstimo e devolução ocorre por meio da biblioteca do câmpus solicitante quando a instituição fornecedora estiver localizada em outro município. [Fonte: 9.1.1].",
+              "source": "9.1.1",
+              "generatedId": "81c7bfc2-8c1c-46b3-bb23-e55ca50248a0"
+            },
+            {
+              "text": "Sistema registra que os custos de taxa de envio para empréstimo e devolução são de responsabilidade do usuário solicitante. [Fonte: 9.1.2].",
+              "source": "9.1.2",
+              "generatedId": "83bd9d76-5568-4ecc-8d46-d02bf89622b2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reservar Livro",
+      "mainFlow": [
+        {
+          "stepIndex": 1,
+          "text": "Usuário solicita reserva de livro na Biblioteca ou via Internet. [Fonte: 10.1].",
+          "source": "10.1",
+          "generatedId": "c1d5f97d-aa89-45af-b9f0-663075090b43"
+        },
+        {
+          "stepIndex": 2,
+          "text": "Sistema valida que não há exemplar do livro disponível para empréstimo na Biblioteca do Câmpus do usuário. [Fonte: 10.1].",
+          "source": "10.1",
+          "generatedId": "8c784e6f-1594-4366-8350-806d5d4b555f"
+        },
+        {
+          "stepIndex": 3,
+          "text": "Sistema valida que o usuário não está tentando reservar um livro que já esteja emprestado em seu nome. [Fonte: 10.2 (OBS)].",
+          "source": "10.2 (OBS)",
+          "generatedId": "9a3184b9-cbd9-401a-b963-6651382d5c16"
+        },
+        {
+          "stepIndex": 4,
+          "text": "Sistema valida que não existem pendências (livros não devolvidos) ou débitos (multas) em nome do usuário. [Fonte: 10.3.1].",
+          "source": "10.3.1",
+          "generatedId": "7ea17053-6c5f-4712-bd4b-07882a03e42a"
+        },
+        {
+          "stepIndex": 5,
+          "text": "Sistema registra a reserva, limitando o usuário a até 5 (cinco) materiais reservados. [Fonte: 10.2].",
+          "source": "10.2",
+          "generatedId": "a1aa37d4-e496-45a3-9621-38144a50429e"
+        },
+        {
+          "stepIndex": 6,
+          "text": "Sistema avisa o usuário por e-mail assim que o livro estiver liberado para ele. [Fonte: 10.3.2].",
+          "source": "10.3.2",
+          "generatedId": "bdbcf317-6a3d-41fe-a43e-ea3987fd526b"
+        },
+        {
+          "stepIndex": 7,
+          "text": "Sistema mantém o livro reservado à disposição do usuário por 24 (vinte e quatro) horas, até o horário de fechamento da Biblioteca. [Fonte: 10.3].",
+          "source": "10.3",
+          "generatedId": "ff6e719d-64ac-41d4-a7eb-4cf71c2bdd66"
+        }
+      ],
+      "alternativeFlows": [
+        {
+          "triggerStepIndex": 5,
+          "name": "Exceção: Limite de 5 reservas atingido",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o usuário já possui 5 (cinco) materiais reservados e bloqueia o registro de nova reserva. [Fonte: 10.2].",
+              "source": "10.2",
+              "generatedId": "bb4484e1-1bfb-4743-8511-7f009812772a"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 3,
+          "name": "Exceção: Livro já emprestado em nome do usuário",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o livro já está emprestado em nome do usuário e bloqueia a reserva. [Fonte: 10.2 (OBS)].",
+              "source": "10.2 (OBS)",
+              "generatedId": "cc7270c6-2b56-400b-8623-144e213a384d"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 4,
+          "name": "Exceção: Usuário com pendências ou débitos",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica pendências (livros não devolvidos) ou débitos (multas) do usuário e bloqueia a realização da reserva. [Fonte: 10.3.1].",
+              "source": "10.3.1",
+              "generatedId": "50e53902-10eb-44a0-84e8-2e502d3743aa"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 7,
+          "name": "Exceção: Usuário não comparece no prazo de 24 horas para realizar o empréstimo do reservado",
+          "type": "Error",
+          "steps": [
+            {
+              "text": "Sistema identifica que o usuário não se apresentou dentro de 24 (vinte e quatro) horas (até o horário de fechamento) para realizar o empréstimo do livro reservado. [Fonte: 10.3].",
+              "source": "10.3",
+              "generatedId": "998b15dc-3c7b-4e1d-8033-df0ff2b3935c"
+            },
+            {
+              "text": "Sistema disponibiliza o livro para o próximo usuário da lista de reserva ou devolve o livro ao acervo caso não haja mais reservas. [Fonte: 10.3].",
+              "source": "10.3",
+              "generatedId": "e888d75d-dae8-407c-b761-e5cab3de6136"
+            }
+          ]
+        },
+        {
+          "triggerStepIndex": 6,
+          "name": "Variação: Reserva/solicitação de livro de outro Câmpus",
+          "type": "Variation",
+          "steps": [
+            {
+              "text": "Sistema avisa o usuário por e-mail assim que o livro solicitado de outro Câmpus tiver chegado e controla o prazo de 24 (vinte e quatro) horas para comparecimento e empréstimo; caso contrário, o livro é devolvido para a biblioteca de origem. [Fonte: 10.4].",
+              "source": "10.4",
+              "generatedId": "96d6559f-b667-4b9a-b8ac-4979a890e52e"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing_info": [
+    {
+      "id": "GAP_01",
+      "context": "Multa diária por atraso na devolução de material (inclui sábados, domingos e feriados) [Fonte: 14.1; 14.1.1].",
+      "affirmation": "O regulamento estabelece multa diária por atraso na devolução e informa que os valores constam na Tabela de Arrecadação da UTFPR aprovada pelo COUNI, mas o valor numérico não está presente no trecho fornecido.",
+      "question": "Qual é o valor da multa diária por atraso na devolução de livros (e se há valores diferentes por categoria de usuário, tipo de material ou faixa de dias)?",
+      "expected_type": "money",
+      "suggested_location": "Tabela de Arrecadação da UTFPR (aprovada pelo COUNI) citada no Art. 14.1.1"
+    },
+    {
+      "id": "GAP_02",
+      "context": "Custos/taxa de envio para empréstimo e devolução em EEB entre municípios [Fonte: 9.1.2].",
+      "affirmation": "O regulamento determina que os custos de taxa de envio para empréstimo e devolução são de responsabilidade do usuário solicitante, mas não informa valores nem critérios de cálculo.",
+      "question": "Quais são os valores/forma de cálculo e as condições de cobrança da taxa de envio (por peso, distância, transportadora, etc.) para empréstimo e devolução no EEB entre municípios?",
+      "expected_type": "money",
+      "suggested_location": "Procedimento/Norma operacional de EEB ou tabela de taxas associada ao serviço de envio (não incluída no trecho)"
+    }
+  ],
+  "ambiguous_info": [
+    {
+      "id": "AMB_01",
+      "context": "Referência cruzada de item para empréstimo a outras instituições [Fonte: 7.1.5; 7.5; 7.6].",
+      "issue": "Possível inconsistência de numeração/referência: o item 7.1.5 remete a 'item 7.6' para empréstimo a outras instituições, porém o conteúdo específico aparece no item 7.5 e o item 7.6 trata de indisponibilidade do sistema.",
+      "question": "A referência correta em 7.1.5 deveria ser ao item 7.5 (empréstimo para Bibliotecas de outras instituições) em vez do item 7.6?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo de Livro (EEB - Entre Bibliotecas)"
+      ]
+    },
+    {
+      "id": "AMB_02",
+      "context": "Condição de renovação: 'afastamentos por material pendente' [Fonte: 8.1.2].",
+      "issue": "Termo vago/critério incompleto: não está definido o que caracteriza 'afastamentos por material pendente', sua origem (automática/manual), duração, nem como o sistema identifica/encerra esse status.",
+      "question": "Quais eventos geram 'afastamento por material pendente', qual a duração e quais regras o sistema deve aplicar para bloquear/desbloquear renovação e empréstimo?",
+      "impacted_use_cases": [
+        "Renovar Empréstimo de Livro (Domiciliar)",
+        "Realizar Empréstimo de Livro (Domiciliar)"
+      ]
+    },
+    {
+      "id": "AMB_03",
+      "context": "Autorização para empréstimo a Bibliotecas de outras instituições [Fonte: 7.5].",
+      "issue": "Condição incompleta: não está claro quem é o 'bibliotecário responsável naquelas instituições' (instituição solicitante ou fornecedora) e como essa autorização é comprovada/registrada no processo.",
+      "question": "A autorização exigida em 7.5 deve ser emitida por qual instituição (solicitante ou fornecedora) e qual evidência/campo o sistema deve armazenar (nome, matrícula, documento, data/hora, canal)?",
+      "impacted_use_cases": [
+        "Realizar Empréstimo de Livro (EEB - Entre Bibliotecas)",
+        "Cadastrar Biblioteca Solicitante para Empréstimo de Livro (EEB Externo)"
+      ]
+    },
+    {
+      "id": "AMB_04",
+      "context": "Normas complementares relativas às multas [Fonte: 14.1.5].",
+      "issue": "Regra aberta: o regulamento permite estabelecer normas complementares para multas, mas não explicita quais são, nem como prevalecem sobre o regulamento.",
+      "question": "Quais normas complementares vigentes existem para multas (valores, tetos, isenções, formas de pagamento, prazos) e como o sistema deve versioná-las/aplicá-las?",
+      "impacted_use_cases": [
+        "Devolver Livro Emprestado",
+        "Renovar Empréstimo de Livro (Domiciliar)",
+        "Reservar Livro"
+      ]
+    }
+  ],
+  "extracted_rules": [
+    {
+      "rule_id": "RULE_01",
+      "name": "Limite de livros (Categoria 1, Domiciliar)",
+      "value": 5,
+      "unit": "items",
+      "condition": "Usuário Categoria 1; material=Livro; tipo de empréstimo=Domiciliar",
+      "source": "Quadro - Informações sobre empréstimo de materiais (Categoria 1, Livro, Domiciliar)"
+    },
+    {
+      "rule_id": "RULE_02",
+      "name": "Prazo de empréstimo de livros (Categoria 1, Domiciliar)",
+      "value": 7,
+      "unit": "days",
+      "condition": "Usuário Categoria 1; material=Livro; tipo de empréstimo=Domiciliar",
+      "source": "Quadro - Informações sobre empréstimo de materiais (Categoria 1, Livro, Domiciliar)"
+    },
+    {
+      "rule_id": "RULE_03",
+      "name": "Limite de livros (Categoria 2, Domiciliar)",
+      "value": 5,
+      "unit": "items",
+      "condition": "Usuário Categoria 2; material=Livro; tipo de empréstimo=Domiciliar",
+      "source": "Quadro - Informações sobre empréstimo de materiais (Categoria 2, Livro, Domiciliar)"
+    },
+    {
+      "rule_id": "RULE_04",
+      "name": "Prazo de empréstimo de livros (Categoria 2, Domiciliar)",
+      "value": 14,
+      "unit": "days",
+      "condition": "Usuário Categoria 2; material=Livro; tipo de empréstimo=Domiciliar",
+      "source": "Quadro - Informações sobre empréstimo de materiais (Categoria 2, Livro, Domiciliar)"
+    },
+    {
+      "rule_id": "RULE_05",
+      "name": "Limite de livros (Categoria 3, Domiciliar)",
+      "value": 8,
+      "unit": "items",
+      "condition": "Usuário Categoria 3; material=Livro; tipo de empréstimo=Domiciliar",
+      "source": "Quadro - Informações sobre empréstimo de materiais (Categoria 3, Livro, Domiciliar)"
+    },
+    {
+      "rule_id": "RULE_06",
+      "name": "Prazo de empréstimo de livros (Categoria 3, Domiciliar)",
+      "value": 28,
+      "unit": "days",
+      "condition": "Usuário Categoria 3; material=Livro; tipo de empréstimo=Domiciliar",
+      "source": "Quadro - Informações sobre empréstimo de materiais (Categoria 3, Livro, Domiciliar)"
+    },
+    {
+      "rule_id": "RULE_07",
+      "name": "Limite de livros (EEB)",
+      "value": 5,
+      "unit": "items",
+      "condition": "Material=Livro; tipo de empréstimo=EEB",
+      "source": "Quadro - Informações sobre empréstimo de materiais (EEB, Livro)"
+    },
+    {
+      "rule_id": "RULE_08",
+      "name": "Prazo de empréstimo de livros (EEB)",
+      "value": 14,
+      "unit": "days",
+      "condition": "Material=Livro; tipo de empréstimo=EEB",
+      "source": "Quadro - Informações sobre empréstimo de materiais (EEB, Livro)"
+    },
+    {
+      "rule_id": "RULE_09",
+      "name": "Máximo de renovações (Domiciliar)",
+      "value": 3,
+      "unit": "times",
+      "condition": "Renovação permitida apenas para empréstimo domiciliar",
+      "source": "8.1"
+    },
+    {
+      "rule_id": "RULE_10",
+      "name": "Carência para novo empréstimo do mesmo exemplar após 3 renovações",
+      "value": 48,
+      "unit": "hours",
+      "condition": "Após 3 renovações e devolução do exemplar, usuário só pode emprestar o mesmo exemplar após 48 horas",
+      "source": "8.1.4"
+    },
+    {
+      "rule_id": "RULE_11",
+      "name": "Limite de reservas por usuário",
+      "value": 5,
+      "unit": "items",
+      "condition": "Reserva de material (aplicável a livro)",
+      "source": "10.2"
+    },
+    {
+      "rule_id": "RULE_12",
+      "name": "Prazo para retirada de material reservado (reserva liberada)",
+      "value": 24,
+      "unit": "hours",
+      "condition": "Após liberação de material reservado, fica à disposição por 24 horas até o fechamento da Biblioteca",
+      "source": "10.3"
+    },
+    {
+      "rule_id": "RULE_13",
+      "name": "Prazo para retirada de material solicitado de outro câmpus",
+      "value": 24,
+      "unit": "hours",
+      "condition": "Após chegada do material solicitado de outro câmpus, usuário tem 24h para comparecer; senão retorna à origem",
+      "source": "10.4"
+    }
+  ]
+}

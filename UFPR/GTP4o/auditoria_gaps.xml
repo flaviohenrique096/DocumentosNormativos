@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<audit_report date="2026-02-23T13:54:23.873Z">
+  <status>HAS_FINDINGS</status>
+  <counts gaps="1" ambiguities="0"/>
+  <gaps>
+    <gap_item id="GAP_01">
+      <context>Condições de Empréstimo [Fonte: Art. 14, Parágrafo único]</context>
+      <technical_finding>O regulamento menciona condições de empréstimo, mas não especifica prazos ou limites.</technical_finding>
+      <client_question>Quais são os prazos e limites de empréstimo para cada categoria de usuário?</client_question>
+      <expected_type>duration</expected_type>
+      <suggested_location>Regulamento de Circulação</suggested_location>
+      <priority>HIGH</priority>
+    </gap_item>
+  </gaps>
+  <ambiguities>
+  </ambiguities>
+</audit_report>
